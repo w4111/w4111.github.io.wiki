@@ -14,7 +14,7 @@ It is probably a good idea to discuss your idea with Professor Wu during his off
 
 ## Grading and Due Dates
 
-To submit, simply create a new Wiki page and edit it.   No edits will be accepted after 12/9 11:59PM EST.
+To submit, simply create a new Wiki page and edit it.   No edits will be accepted after 12/8 11:59PM EST.
 
 Extra credit can range from 0% to >3% of the total class grade.  It is in your interest to make it easy for the staff to determine what you contributed. Grading is **subjectively** determined by the staff based on:
 

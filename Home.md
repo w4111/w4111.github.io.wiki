@@ -57,8 +57,10 @@ Data Tools
 * [Apache Arrow](https://arrow.apache.org/)
 * [Steampipe](https://steampipe.io/)
 
-SQL Features/Extensions
+SQL Dialects/Features/Extensions
 
+* [PRQL](prql-lang.org)
+* [Google's SQL Pipe Syntax](https://research.google/pubs/sql-has-problems-we-can-fix-them-pipe-syntax-in-sql/)
 * SQL user defined functions
 * SQL Window Functions
 * SQL foreign data wrappers
@@ -70,6 +72,7 @@ DBMSes/Query Engines
 * [Convex](https://convex.dev)
 * [kuzu graph database](https://kuzudb.com)
 * [motherduck](https://motherduck.com)
+* [Feldera](https://www.feldera.com/)
 * [Materialize](https://materialize.com/)
 * [RelationalAI](https://relational.ai/)
 * [MonetDB](https://www.monetdb.org/)
@@ -77,6 +80,7 @@ DBMSes/Query Engines
 * [quickstep](https://github.com/UWQuickstep/quickstep)
 * [datafusion](https://docs.rs/datafusion/latest/datafusion/)
 * [cozo](https://github.com/cozodb/cozo)
+* Lots of interesting cloud, embedded, specialized database systems!
 
 Scalable Pandas
 

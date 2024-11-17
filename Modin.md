@@ -91,13 +91,6 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 
    On operations supported by all systems, Modin provides substantial speedups. Further, Modin provides substantial speedups even on operators not supported by DaskDF and Koalas. Thanks to its flexible partitioning schemes, Modin provides benefits on  a variety of operations, such as joins.  
 
-
-### Sources
-1. [Modin Documentation](https://modin.readthedocs.io/en/latest/getting_started/why_modin/modin_vs_dask_vs_koalas.html#)  
-2. [Dask Documentation](https://docs.dask.org/en/stable/user-interfaces.html)  
-3. [Koalas Documentation](https://koalas.readthedocs.io/en/latest/)  
----
-
 #### Example
 
 While working on Project 1, reading in data was something that needed to be considered. While our team eventually opted to use generated data, the question of efficient data intake remains. The Python Pandas library allows for user friendly data work. Modin spoofs this library, providing the same functionality at a faster rate. While in class we discussed optimization techniques such as projection pushdown, being careful about ourer loop vs inner loop joins, and different, optimized queries, Modin takes another approach to improve overall runtime. It works by parallelizing operations, allowing multiple operations to run simultaniously. This is useful, especially when reading in large CSV files, as one might do for Project 1. Below is a tutorial of how Modin is used, and how simple it is to switch from Pandas to this library.
@@ -109,3 +102,9 @@ Here is a short tutorial that both shows the speedup from Pandas to Modin, in th
  [Colab Modin Disease Info Intake Example](https://colab.research.google.com/drive/1Cc2hDk2_dAtDbLcVuFmhcIiaFU8KpTog?usp=sharing)
 
  Note that the diseases.csv file may need to be replaced if the Colab file is opened in a new runtime. The file was too large to attach to the GitHub, so feel free to reach out if needed, and I can provide the CSV file for testing as well! To recreate, the rows are: Disease_ID, Name, and Category. A smaller version of the CSV file is attached in the REPO, but this example may be too small to see major differences in runtime betewen Pandas and Modin.
+
+### Sources
+1. [Modin Documentation](https://modin.readthedocs.io/en/latest/getting_started/why_modin/modin_vs_dask_vs_koalas.html#)  
+2. [Dask Documentation](https://docs.dask.org/en/stable/user-interfaces.html)  
+3. [Koalas Documentation](https://koalas.readthedocs.io/en/latest/)  
+---

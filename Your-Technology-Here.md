@@ -1,4 +1,7 @@
 *** jy3460 Jiayi Yang**
+
+***
+
 **Name of the Technology**
 SQL Window Functions
 **The Problem**
@@ -14,12 +17,12 @@ Achieving such tasks using standard SQL requires complex queries involving neste
 
 Window functions allow you to perform calculations across a subset of rows (a "window") while retaining all rows in the result set. This is different from aggregate functions, which typically collapse rows into a single value per group.
 Example Problem: You want to calculate the cumulative salary of employees within each department but still need to keep all employee records.
-* SELECT 
-*     department_id, 
-*     employee_id, 
-*     salary, 
-*     SUM(salary) OVER (PARTITION BY department_id ORDER BY employee_id) AS cumulative_salary
-* FROM employees;
+ * SELECT 
+ *     department_id, 
+ *     employee_id, 
+ *     salary, 
+ *     SUM(salary) OVER (PARTITION BY department_id ORDER BY employee_id) AS cumulative_salary
+ * FROM employees;
 Here, the SUM(salary) computes the cumulative salary of employees within the same department (PARTITION BY department_id) while ordering the rows by employee_id. Unlike a GROUP BY query, which would collapse rows into aggregated values, the result retains each employee's detailed record and adds a column showing the cumulative salary.
 
 2. Flexible Partitioning and Ordering
@@ -29,12 +32,12 @@ Example Problem: You need to rank products based on their sales within each regi
 
 Solution Using Window Functions:
 
-SELECT 
-    region_id, 
-    product_id, 
-    sales_amount, 
-    RANK() OVER (PARTITION BY region_id ORDER BY sales_amount DESC) AS sales_rank
-FROM sales;
+* SELECT 
+*     region_id, 
+*     product_id, 
+*     sales_amount, 
+*     RANK() OVER (PARTITION BY region_id ORDER BY sales_amount DESC) AS sales_rank
+* FROM sales;
 Here, the RANK() function assigns a rank to each product within each region (PARTITION BY region_id) based on their sales (ORDER BY sales_amount DESC). All rows are retained, and the ranks are dynamically calculated for each region.
 
 3. Advanced Analytical Operations
@@ -47,13 +50,13 @@ Example Problem: You want to compare each employee's salary with the previous em
 
 Solution Using Window Functions:
 
-SELECT 
-    department_id, 
-    employee_id, 
-    salary, 
-    LAG(salary) OVER (PARTITION BY department_id ORDER BY employee_id) AS previous_salary,
-    salary - LAG(salary) OVER (PARTITION BY department_id ORDER BY employee_id) AS salary_difference
-FROM employees;
+* SELECT 
+*     department_id, 
+*     employee_id, 
+*     salary, 
+*     LAG(salary) OVER (PARTITION BY department_id ORDER BY employee_id) AS previous_salary,
+*     salary - LAG(salary) OVER (PARTITION BY department_id ORDER BY employee_id) AS salary_difference
+* FROM employees;
 The LAG(salary) function retrieves the salary of the previous employee in the same department (PARTITION BY department_id), ordered by employee_id. The salary_difference column calculates the difference between the current and previous employee's salaries.
 
 **Alternatives and Comparison**
@@ -65,6 +68,7 @@ Nested Queries often slower due to repeated subqueries
 What Makes Window Functions Unique?
 1. Calculations like cumulative sums and rankings are optimized directly within the database engine, reducing query execution time compared to nested queries.
 2. Unlike client-side tools, Window Functions leverage the DBMS's optimizations and can handle large datasets efficiently without requiring data extraction.
+
 ** Relation to W4111 Concepts**
 1. Relational Model and SQL Features
 
@@ -93,17 +97,17 @@ SELECT
 FROM 
     Rating;
 result:
-User_ID	Book_ID	Rating_Value	Rating_Rank
-1	101	5	1
-1	107	4	2
-2	102	4	1
-2	106	2	2
-3	103	3	1
-3	109	3	2
-4	101	3	1
-5	105	4	1
-6	106	2	1
-7	107	1	1
+_User_ID	Book_ID	Rating_Value	Rating_Rank_
+_1	101	5	1_
+_1	107	4	2_
+_2	102	4	1_
+_2	106	2	2_
+_3	103	3	1_
+_3	109	3	2_
+_4	101	3	1_
+_5	105	4	1_
+_6	106	2	1_
+_7	107	1	1_
 
 Explanation:
 

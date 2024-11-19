@@ -1,4 +1,4 @@
-* jy3460 Jiayi Yang
+*** jy3460 Jiayi Yang**
 **Name of the Technology**
 SQL Window Functions
 **The Problem**
@@ -14,12 +14,12 @@ Achieving such tasks using standard SQL requires complex queries involving neste
 
 Window functions allow you to perform calculations across a subset of rows (a "window") while retaining all rows in the result set. This is different from aggregate functions, which typically collapse rows into a single value per group.
 Example Problem: You want to calculate the cumulative salary of employees within each department but still need to keep all employee records.
-SELECT 
-    department_id, 
-    employee_id, 
-    salary, 
-    SUM(salary) OVER (PARTITION BY department_id ORDER BY employee_id) AS cumulative_salary
-FROM employees;
+* SELECT 
+*     department_id, 
+*     employee_id, 
+*     salary, 
+*     SUM(salary) OVER (PARTITION BY department_id ORDER BY employee_id) AS cumulative_salary
+* FROM employees;
 Here, the SUM(salary) computes the cumulative salary of employees within the same department (PARTITION BY department_id) while ordering the rows by employee_id. Unlike a GROUP BY query, which would collapse rows into aggregated values, the result retains each employee's detailed record and adds a column showing the cumulative salary.
 
 2. Flexible Partitioning and Ordering

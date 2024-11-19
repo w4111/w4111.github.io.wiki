@@ -33,6 +33,7 @@ Add links to tutorial pages here.  When you add a new page, [you should follow t
 
 * [[Template]]
 * [[Modin]]
+* [[Polars]]
 * [[Your Technology Here]]
 
 

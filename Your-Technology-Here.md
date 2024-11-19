@@ -97,18 +97,17 @@ SELECT
 FROM 
     Rating;
 result:
-_User_ID	Book_ID	Rating_Value	Rating_Rank_
-_1	101	5	1_
-_1	107	4	2_
-_2	102	4	1_
-_2	106	2	2_
-_3	103	3	1_
-_3	109	3	2_
-_4	101	3	1_
-_5	105	4	1_
-_6	106	2	1_
-_7	107	1	1_
-
+User_ID	Book_ID	Rating_Value	Rating_Rank_
+1	101	5	1
+1	107	4	2
+2	102	4	1
+2	106	2	2
+3	103	3	1
+3	109	3	2
+4	101	3	1
+5	105	4	1
+6	106	2	1
+7	107	1	1
 Explanation:
 
 What It Does: Assigns a ranking to each user's book ratings in descending order of Rating_Value.
@@ -179,12 +178,12 @@ Book_ID	User_ID	Rating_Date	Rating_Value
 109	3	2024-01-23	3
 110	10	2024-01-24	4
 Explanation:
-What It Does: Finds the latest rating for each book by assigning row numbers to ratings, ordered by date.
-Key Functions:
-ROW_NUMBER(): Assigns a unique rank to each row based on Rating_Date descending.
-PARTITION BY Book_ID: Ensures rankings are calculated independently for each book.
-Comparison with W4111 Concepts:
-GROUP BY : A GROUP BY query can find the maximum date for each book but cannot retrieve the corresponding user and rating value.
-Example: A JOIN would be required to combine the latest date with other columns.
-Nested Query : Requires a correlated subquery to find the latest date for each book, followed by a join.
+* What It Does: Finds the latest rating for each book by assigning row numbers to ratings, ordered by date.
+* Key Functions:
+* ROW_NUMBER(): Assigns a unique rank to each row based on Rating_Date descending.
+* PARTITION BY Book_ID: Ensures rankings are calculated independently for each book.
+* Comparison with W4111 Concepts:
+* GROUP BY : A GROUP BY query can find the maximum date for each book but cannot retrieve the corresponding user and rating value.
+* Example: A JOIN would be required to combine the latest date with other columns.
+* Nested Query : Requires a correlated subquery to find the latest date for each book, followed by a join.
 

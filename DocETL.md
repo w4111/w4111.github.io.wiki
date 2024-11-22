@@ -1,5 +1,8 @@
 * yx2950 Lorraine Xu
-  * wrote the template 
+  * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+    * Alternative 1
+    * Alternative 2
+  * Example
 * zt2373 Zeyi Tong
   * Explain the problem that it solves.
   * How does the technology solve the problem?

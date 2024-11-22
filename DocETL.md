@@ -1,9 +1,12 @@
 * yx2950 Lorraine Xu
   * wrote the template 
 * zt2373 Zeyi Tong
-  * Wrote the problem, alternatives, and relationship with 4111
+  * Explain the problem that it solves.
+  * How does the technology solve the problem?
+  * How it relates to concpts from 4111.
+  * Tutorials
 
-## Name of the Technology/Tool
+## DocETL
 
 ### The Problem and Solution
 

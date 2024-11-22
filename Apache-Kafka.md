@@ -1,5 +1,7 @@
 * qy2314 John Yang
   * Set up the page
+  * The key challenges
+  * How Kafka solve the problem
 
 # Apache Kafka
 

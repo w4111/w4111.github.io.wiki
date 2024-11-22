@@ -2,6 +2,7 @@
   * Set up the page
   * The key challenges
   * How did Kafka solve the problem
+  * Tutorial: A client streaming data using Kafka API
 
 # The Problem and Solution
 

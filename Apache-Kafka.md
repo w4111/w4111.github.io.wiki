@@ -33,73 +33,69 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 ### Tutorial
 
 **Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
-Tutorial 1: A client streaming data using Kafka API
-What Tutorial 1 does: Setting up a Kafka consumer(application), subscribing to a topic (where a producer publish data to), and process the information
+
+** Tutorial 1: A client streaming data using Kafka API
+What Tutorial 1 does: 
+Setting up a Kafka consumer(application), subscribing to a topic (where a producer publishes data to), and processing the information
 Step 1: Install confluent-kafka in Python:
 You will need to install the confluent-kafka package in your Python environment to get started.
-pip install confluent-kafka
+`pip install confluent-kafka`
 
+**Step 2: Set up a consumer **
+_Once it starts running, a Kafka consumer continuously listens for new messages from the topic it subscribes to. This is different from traditional database like Postgre which read by executing a SELECT query to retrieve data _
 
-Step 2: Set up a consumer 
-Once it starts running, a Kafka consumer continuously listens for new messages from the topic it subscribes to. This is different from traditional database like Postgre which read by executing a SELECT query to retrieve data 
-<
-from confluent_kafka import Consumer, KafkaError
-#Set up Kafka consumer configuration
-consumer_conf = {
-    'bootstrap.servers': 'YOUR_BROKER', 
-    'group.id': 'YOUR_CONSUMER_GROUP',   
-    'auto.offset.reset': 'earliest'    
-}
-consumer = Consumer(consumer_conf)
->
-Step 3: Subscribing to a topic 
-Topic is where a Kafka producer publish data to. Multiple consumers can subscribe to the same topic at the same time with no Concurrency issue because the published data is divided into different partitions (see illustration above for reference)
+`from confluent_kafka import Consumer, KafkaError`
+`#Set up Kafka consumer configuration`
+`consumer_conf = {`
+    `'bootstrap.servers': 'YOUR_BROKER', `
+    `'group.id': 'YOUR_CONSUMER_GROUP',   `
+    `'auto.offset.reset': 'earliest'    `
+`}`
+`consumer = Consumer(consumer_conf)`
 
+**Step 3: Subscribing to a topic **
+_The topic is where a Kafka producer publishes data to. Multiple consumers can subscribe to the same topic at the same time with no Concurrency issue because the published data is divided into different partitions (see illustration above for reference)_
 
-<topic = 'YOUR_TOPIC'
-consumer.subscribe([topic])
-print("Consumer Is Listening for messages…")>
+`topic = 'YOUR_TOPIC'`
+`consumer.subscribe([topic])`
+`print("Consumer Is Listening for messages…")`
 
+**Step 4: Stream messages from the topic and process the message**
+_As a simple example, this application receives an integer from every message and adds one to the received message. If it receives a non-integer message, the Kafka consumer will log the error and keep going. In this way, streaming is not interrupted._
+`try:`
+    `while True:`
+        `msg = consumer.poll(1.0)  #Poll for a message, Poll timeout of 1 second`
+        `if msg is None:`
+            `continue`
+        `if msg.error():`
+            `if msg.error().code() == KafkaError._PARTITION_EOF:              `
+                `continue`
+            `else:`
+                `print(f"Consumer error: {msg.error()}")`
+                `continue`
+        `try:`
+            `value = int(msg.value().decode('utf-8')) `
+            `result = value + 1  # Add 1 to the integer`
+            `print(f"Received: {value}, Processed: {result}")`
+        `except ValueError:`
+            `print(f"Invalid message format: {msg.value()}")  `
+`except KeyboardInterrupt:`
+    `print("Consumer aborted. Exiting...") #Consumer can stop streaming by ctrl+c`
+`finally:`
+    `consumer.close()  #Remember to close connection just like how we do in project 1 part 3 to release resource`
 
-Step 4: Stream messages from the topic and process the message
-As a simple example, this application receive an integer from every message and add one to the received message. If it receive a non-integer message, the Kafka consumer will log the error and keep going. In this way streaming is not interrupted.
-<
-try:
-    while True:
-        msg = consumer.poll(1.0)  #Poll for a message, Poll timeout of 1 second
-        if msg is None:
-            continue
-        if msg.error():
-            if msg.error().code() == KafkaError._PARTITION_EOF:              
-                continue
-            else:
-                print(f"Consumer error: {msg.error()}")
-                continue
-        try:
-            value = int(msg.value().decode('utf-8')) 
-            result = value + 1  # Add 1 to the integer
-            print(f"Received: {value}, Processed: {result}")
-        except ValueError:
-            print(f"Invalid message format: {msg.value()}")  
-except KeyboardInterrupt:
-    print("Consumer aborted. Exiting...") #Consumer can stop streaming by ctrl+c
-finally:
-    consumer.close()  #Remember to close connection just like how we do in project 1 part 3 to release resource
->
-Example message and application output
-If there’s a producer sending message:
-<
-42
-100
-23
->
+**Example message and application output**
+If there’s a producer sending a message:
+
+`42`
+`100`
+`23`
+
 Assuming the Kafka consumer is running, these messages will be directly sent by Kafka to the consumer, and it will process the message and output:
-Consumer Is Listening for messages…
-<
-Received: 42, Processed: 43
-Received: 100, Processed: 101
-Received: 23, Processed: 24
->
+`Consumer Is Listening for messages…`
+`Received: 42, Processed: 43`
+`Received: 100, Processed: 101`
+`Received: 23, Processed: 24`
 
 
 #### Example

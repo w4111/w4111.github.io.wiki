@@ -35,22 +35,22 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 **Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
 
 
-# **Tutorial 1: A Client Streaming Data Using Kafka API**
+## **Tutorial 1: A Client Streaming Data Using Kafka API**
 
-## What Tutorial 1 Does:  
+### What Tutorial 1 Does:  
 Setting up a Kafka consumer (application), subscribing to a topic (where a producer publishes data to), and processing the information.
 
 ---
 
-## **Step 1: Install confluent-kafka in Python**  
-You will need to install the `confluent-kafka` package in your Python environment to get started.  
+### **Step 1: Install confluent-kafka in Python**  
+_You will need to install the `confluent-kafka` package in your Python environment to get started._ 
 ```bash
 pip install confluent-kafka
 ```
 
 ---
 
-## **Step 2: Set up a Consumer**  
+### **Step 2: Set up a Consumer**  
 _Once it starts running, a Kafka consumer continuously listens for new messages from the topic it subscribes to. This is different from a traditional database like PostgreSQL, which reads by executing a SELECT query to retrieve data._
 
 ```python
@@ -67,7 +67,7 @@ consumer = Consumer(consumer_conf)
 
 ---
 
-## **Step 3: Subscribing to a Topic**  
+### **Step 3: Subscribing to a Topic**  
 _The topic is where a Kafka producer publishes data to. Multiple consumers can subscribe to the same topic at the same time with no concurrency issue because the published data is divided into different partitions._
 
 ```python
@@ -78,7 +78,7 @@ print("Consumer Is Listening for messages…")
 
 ---
 
-## **Step 4: Stream Messages from the Topic and Process Them**  
+### **Step 4: Stream Messages from the Topic and Process Them**  
 _As a simple example, this application receives an integer from every message and adds 1 to the received message. If it receives a non-integer message, the Kafka consumer will log the error and keep going. In this way, streaming is not interrupted._
 
 ```python
@@ -107,8 +107,7 @@ finally:
 
 ---
 
-## **Example Message and Application Output**  
-### **Producer Messages (Input)**  
+### **Example Message and Application Output**  
 If there’s a producer sending a message:  
 ```
 42  
@@ -116,7 +115,7 @@ If there’s a producer sending a message:
 23  
 ```
 
-### **Consumer Output**  
+**Consumer Output**  
 Assuming the Kafka consumer is running, these messages will be directly sent by Kafka to the consumer, and it will process the message and output:  
 ```
 Consumer Is Listening for messages…  
@@ -124,7 +123,7 @@ Received: 42, Processed: 43
 Received: 100, Processed: 101  
 Received: 23, Processed: 24  
 ```
-
+---
 
 #### Example
 

@@ -113,9 +113,7 @@ If there’s a producer sending a message:
 42  
 100  
 23  
-```
-
-**Consumer Output**  
+``` 
 Assuming the Kafka consumer is running, these messages will be directly sent by Kafka to the consumer, and it will process the message and output:  
 ```
 Consumer Is Listening for messages…  

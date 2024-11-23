@@ -21,10 +21,10 @@ There are two main challenges traditional databases face when addressing modern 
 
   To solve the second challenge—concurrency of data sharing across different systems—Kafka uses a [**public-subscribe model**](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) that decouples data producers (systems generating data) from consumers (applications using the data). Producers send data to Kafka topics, and multiple consumers can subscribe to these topics and process the data independently without getting in each other’s way. This design reduces the performance hit seen in traditional databases related to concurrency, where multiple systems trying to access the same data/tables can create bottlenecks. Kafka is designed to support many consumers reading from the same stream. Thus, it allows applications like a recommendation engine, a fraud detection tool, and an analytics dashboard to all use the same data at the same time. Its scalability means Kafka can continue to perform well even as more systems are added.
 ![Kafka Architecture](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*qH6bx8wESbc4IyrGWIZdkg.png)
-Credit: [Emre Akın](https://medium.com/@cobch7?source=post_page---byline--43333849e0f4--------------------------------)
+Credit for visual illustration: [Emre Akın](https://medium.com/@cobch7?source=post_page---byline--43333849e0f4--------------------------------)
 
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
-* How it relates to concpts from 4111.  
+* How it relates to concepts from 4111.  
 * **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
 
 Remember, the more detailed and thorough you contrast the technology with the topics in class the better.

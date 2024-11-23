@@ -35,6 +35,7 @@ Add links to tutorial pages here.  When you add a new page, [you should follow t
 * [[Modin]]
 * [[Polars]]
 * [[Apache Kafka]]
+* [[DocETL]]
 * [[Your Technology Here]]
 
 

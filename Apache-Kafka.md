@@ -34,68 +34,96 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 
 **Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
 
-** Tutorial 1: A client streaming data using Kafka API
-What Tutorial 1 does: 
-Setting up a Kafka consumer(application), subscribing to a topic (where a producer publishes data to), and processing the information
-Step 1: Install confluent-kafka in Python:
-You will need to install the confluent-kafka package in your Python environment to get started.
-`pip install confluent-kafka`
 
-**Step 2: Set up a consumer **
-_Once it starts running, a Kafka consumer continuously listens for new messages from the topic it subscribes to. This is different from traditional database like Postgre which read by executing a SELECT query to retrieve data _
+# **Tutorial 1: A Client Streaming Data Using Kafka API**
 
-`from confluent_kafka import Consumer, KafkaError`
-`#Set up Kafka consumer configuration`
-`consumer_conf = {`
-    `'bootstrap.servers': 'YOUR_BROKER', `
-    `'group.id': 'YOUR_CONSUMER_GROUP',   `
-    `'auto.offset.reset': 'earliest'    `
-`}`
-`consumer = Consumer(consumer_conf)`
+## What Tutorial 1 Does:  
+Setting up a Kafka consumer (application), subscribing to a topic (where a producer publishes data to), and processing the information.
 
-**Step 3: Subscribing to a topic **
-_The topic is where a Kafka producer publishes data to. Multiple consumers can subscribe to the same topic at the same time with no Concurrency issue because the published data is divided into different partitions (see illustration above for reference)_
+---
 
-`topic = 'YOUR_TOPIC'`
-`consumer.subscribe([topic])`
-`print("Consumer Is Listening for messages…")`
+## **Step 1: Install confluent-kafka in Python**  
+You will need to install the `confluent-kafka` package in your Python environment to get started.  
+```bash
+pip install confluent-kafka
+```
 
-**Step 4: Stream messages from the topic and process the message**
-_As a simple example, this application receives an integer from every message and adds one to the received message. If it receives a non-integer message, the Kafka consumer will log the error and keep going. In this way, streaming is not interrupted._
-`try:`
-    `while True:`
-        `msg = consumer.poll(1.0)  #Poll for a message, Poll timeout of 1 second`
-        `if msg is None:`
-            `continue`
-        `if msg.error():`
-            `if msg.error().code() == KafkaError._PARTITION_EOF:              `
-                `continue`
-            `else:`
-                `print(f"Consumer error: {msg.error()}")`
-                `continue`
-        `try:`
-            `value = int(msg.value().decode('utf-8')) `
-            `result = value + 1  # Add 1 to the integer`
-            `print(f"Received: {value}, Processed: {result}")`
-        `except ValueError:`
-            `print(f"Invalid message format: {msg.value()}")  `
-`except KeyboardInterrupt:`
-    `print("Consumer aborted. Exiting...") #Consumer can stop streaming by ctrl+c`
-`finally:`
-    `consumer.close()  #Remember to close connection just like how we do in project 1 part 3 to release resource`
+---
 
-**Example message and application output**
-If there’s a producer sending a message:
+## **Step 2: Set up a Consumer**  
+_Once it starts running, a Kafka consumer continuously listens for new messages from the topic it subscribes to. This is different from a traditional database like PostgreSQL, which reads by executing a SELECT query to retrieve data._
 
-`42`
-`100`
-`23`
+```python
+from confluent_kafka import Consumer, KafkaError
 
-Assuming the Kafka consumer is running, these messages will be directly sent by Kafka to the consumer, and it will process the message and output:
-`Consumer Is Listening for messages…`
-`Received: 42, Processed: 43`
-`Received: 100, Processed: 101`
-`Received: 23, Processed: 24`
+# Set up Kafka consumer configuration
+consumer_conf = {
+    'bootstrap.servers': 'YOUR_BROKER',
+    'group.id': 'YOUR_CONSUMER_GROUP',
+    'auto.offset.reset': 'earliest'
+}
+consumer = Consumer(consumer_conf)
+```
+
+---
+
+## **Step 3: Subscribing to a Topic**  
+_The topic is where a Kafka producer publishes data to. Multiple consumers can subscribe to the same topic at the same time with no concurrency issue because the published data is divided into different partitions._
+
+```python
+topic = 'YOUR_TOPIC'
+consumer.subscribe([topic])
+print("Consumer Is Listening for messages…")
+```
+
+---
+
+## **Step 4: Stream Messages from the Topic and Process Them**  
+_As a simple example, this application receives an integer from every message and adds 1 to the received message. If it receives a non-integer message, the Kafka consumer will log the error and keep going. In this way, streaming is not interrupted._
+
+```python
+try:
+    while True:
+        msg = consumer.poll(1.0)  # Poll for a message, poll timeout of 1 second
+        if msg is None:
+            continue
+        if msg.error():
+            if msg.error().code() == KafkaError._PARTITION_EOF:
+                continue
+            else:
+                print(f"Consumer error: {msg.error()}")
+                continue
+        try:
+            value = int(msg.value().decode('utf-8'))
+            result = value + 1  # Add 1 to the integer
+            print(f"Received: {value}, Processed: {result}")
+        except ValueError:
+            print(f"Invalid message format: {msg.value()}")
+except KeyboardInterrupt:
+    print("Consumer aborted. Exiting...")  # Consumer can stop streaming by Ctrl+C
+finally:
+    consumer.close()  # Remember to close connection to release resources
+```
+
+---
+
+## **Example Message and Application Output**  
+### **Producer Messages (Input)**  
+If there’s a producer sending a message:  
+```
+42  
+100  
+23  
+```
+
+### **Consumer Output**  
+Assuming the Kafka consumer is running, these messages will be directly sent by Kafka to the consumer, and it will process the message and output:  
+```
+Consumer Is Listening for messages…  
+Received: 42, Processed: 43  
+Received: 100, Processed: 101  
+Received: 23, Processed: 24  
+```
 
 
 #### Example

@@ -1,9 +1,7 @@
 ccs2199 - all
 
-***
-
-# Google’s SQL Pipe Syntax
-## The Problem and Solution
+## Google’s SQL Pipe Syntax
+### The Problem and Solution
 **Overview**
 
 Scholars at Google have found a way to improve SQL. Key word being improve. SQL is a complicated language to write, learn and understand. For years it has been at the base of many database systems and throughout its lifetime, has had many attempted adjustments to no avail. Since its creation in the 1970s, scholars have tried to combat the difficult nature of SQL through creating other languages. These new languages, however, have lacked the ability to be widely adopted by users, who feel that while SQL is hard, it is better than adopting a new language. That is where the Google scholars come into play. These scholars have adapted SQL not by creating a new language but by extending it. By adding a piped data flow syntax to the language they have made SQL easier to learn and write and, by retaining the same base language, they have also retained SQL’s existing user base. More than that, Google SQL Pipe Syntax maintains full backwards compatibility and interoperability. 
@@ -26,10 +24,10 @@ Looking at what we did in class with translating relational algebra to SQL, Goog
 Using the pipe data flow syntax, reading the relational algebra expression right to left matches reading the corresponding SQL top to bottom due to the extended SQL’s ability to reduce redundancy, correct the order of data flow, and create a 1:1 relationship between pipe operators and relational operations.
 ![1F43FF08-98A0-4653-BD7C-467F33BF8AFF_1_201_a](https://github.com/user-attachments/assets/6bce8f53-a0c7-4063-b8ec-e779950fb42e)
 
-## Tutorial
+### Tutorial
 
-### Example
+#### Example
 Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
 
-### Tutorial
+#### Tutorial
 Write a short tutorial on how to use the technology to solve the example. It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.

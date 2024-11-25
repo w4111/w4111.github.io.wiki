@@ -31,3 +31,7 @@ Construct and describe a compelling example for the technology that is motivated
 
 #### Tutorial
 Write a short tutorial on how to use the technology to solve the example. It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+
+### Sources
+[Google Cloud](https://cloud.google.com/bigquery/docs/pipe-syntax)
+[Google Research](https://research.google/pubs/sql-has-problems-we-can-fix-them-pipe-syntax-in-sql/)

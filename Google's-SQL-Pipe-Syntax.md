@@ -26,6 +26,8 @@ Looking at what we did in class with translating relational algebra to SQL, Goog
 Using the pipe data flow syntax, reading the relational algebra expression right to left matches reading the corresponding SQL top to bottom due to the extended SQL’s ability to reduce redundancy, correct the order of data flow, and create a 1:1 relationship between pipe operators and relational operations.
 ![1F43FF08-98A0-4653-BD7C-467F33BF8AFF_1_201_a](https://github.com/user-attachments/assets/6bce8f53-a0c7-4063-b8ec-e779950fb42e)
 
+## Tutorial
+
 ### Example
 Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
 

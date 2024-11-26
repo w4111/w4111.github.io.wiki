@@ -44,10 +44,20 @@ We know that SQL transactions ensure consistency and isolation. Since UDFs are r
 
 ## **Tutorial**
 ### Example
-We would use our own project 1 as an example. https://colab.research.google.com/drive/1pXPxKprYpFgWSMcBl_yk0vWG2QoPItmY
+We would use our own project 1 as an example. 
+FYI, https://colab.research.google.com/drive/1pXPxKprYpFgWSMcBl_yk0vWG2QoPItmY
 
-Considering the user's specific health goals, we want to filter recipes based on the user's allergies, ensuring that the total calorie content of the recommended recipes does not exceed their remaining daily calorie limits.
+Considering the user's specific health goals, we want to filter recipes based on the user's allergies.
 ### Tutorial
+
+#### step 1: create the UDF
+
+<img width="704" alt="image" src="https://github.com/user-attachments/assets/b8ec2214-3104-45a4-94e3-8725e40a22d7">
+
+#### step 2: query using the UDF
+
+<img width="683" alt="image" src="https://github.com/user-attachments/assets/54c68d6c-c4cb-4370-9702-19b8a6f20fd8">
+
 
 
 

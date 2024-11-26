@@ -21,17 +21,29 @@ PRQL is another technology that bears similarities to SQL and Google’s Pipe Fl
 **Connection to COMSW4111**
 
 Looking at what we did in class with translating relational algebra to SQL, Google’s extended version will make that job much easier. For example, when using the old SQL, the order of the relational algebra expression when read from right to left (starting at the innermost part of the expression) did not match its corresponding SQL code when read from top to bottom. 
-Using the pipe data flow syntax, reading the relational algebra expression right to left matches reading the corresponding SQL top to bottom due to the extended SQL’s ability to reduce redundancy, correct the order of data flow, and create a 1:1 relationship between pipe operators and relational operations.
-![1F43FF08-98A0-4653-BD7C-467F33BF8AFF_1_201_a](https://github.com/user-attachments/assets/6bce8f53-a0c7-4063-b8ec-e779950fb42e)
+Using the pipe data flow syntax, reading the relational algebra expression right to left matches reading the corresponding SQL top to bottom due to the extended SQL’s ability to reduce redundancy, correct the order of data flow, and create a 1:1 relationship between pipe operators and rela
+![5F6F739B-A6EB-447F-BA80-B4E77761B43C_4_5005_c](https://github.com/user-attachments/assets/5f225e61-56bb-4bd3-8503-b3b955b9c546)
+tional operations.
 
 ### Tutorial
 
 #### Example
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
+For this example, I have chosen one of the queries written for Project 1. This example asks you to rewrite the following SQL query in Google’s SQL Pipe Syntax.
+![DB80FFB1-8BBC-43C4-B735-131C5670F6FB_1_201_a](https://github.com/user-attachments/assets/34b35af7-1d2f-470f-8b4a-a6c0b21c883c)
 
 #### Tutorial
-Write a short tutorial on how to use the technology to solve the example. It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+Setting up and installing Google’s pipe syntax is not readily available at this time. That being said, if you wish to use if for a project, follow this link LINK and it will take you to a form that enables you to enroll your project in the first preview of the syntax in BigQuery. The tutorial steps below demonstrate how the above SQL code can be written in pipe syntax following clear and easy instructions for even the most basic SQL user.
+
+**Step 1:** Write the SQL query’s relational algebra expression.
+![2CD93F74-D642-4EC6-8323-979702D64705_1_201_a](https://github.com/user-attachments/assets/ca4b7a43-f648-4750-b28c-075bc6a600a7)
+
+**Step 2:** Map the order of commands from the inside out.
+![A46C5013-8AA9-4D90-9B4E-451D595875F4_1_201_a](https://github.com/user-attachments/assets/3daeb7b4-d1f4-4a86-ac03-1f145fe2c9f7)
+
+**Step 3:** Begin from the FROM clause and using the |> syntax for each following lines and the attached table of pipe clauses, re-write the SQL following the order of the mapped relational algebra (step 2).
+![E9F15F93-40FB-4C31-A716-1CA0B9E2F017_1_201_a](https://github.com/user-attachments/assets/2ecc2066-0702-4542-ac4f-c397399c68fe)
 
 ### Sources
-[Google Cloud](https://cloud.google.com/bigquery/docs/pipe-syntax)
-[Google Research](https://research.google/pubs/sql-has-problems-we-can-fix-them-pipe-syntax-in-sql/)
+- [Google Cloud](https://cloud.google.com/bigquery/docs/pipe-syntax)
+
+- [Google Research](https://research.google/pubs/sql-has-problems-we-can-fix-them-pipe-syntax-in-sql/)

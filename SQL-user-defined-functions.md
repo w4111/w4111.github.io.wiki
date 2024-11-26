@@ -12,6 +12,25 @@ In the database, there are often many places where built-in functions cannot mee
 ### The solution
 SQL User Defined Functions (UDFs) allow users to create custom functions that accept columns of input, perform actions on the input, and return the result as a value. By encapsulating logic into reusable functions, UDFs improve maintainability and readability of SQL queries. They can be defined as either persistent or temporary, making them flexible for both recurring and ad hoc tasks. 
 
+Basic format to define a new function in SQL:
+
+_**Scalar-valued functions**_
+
+<img width="565" alt="image" src="https://github.com/user-attachments/assets/8fa3d5c7-9021-4989-8f84-cdfc76f8e9aa">
+
+* `Function_name`: User-defined function name. The function name must conform to the identifier specification. The name must be unique in the database for its owner.
+* `@parameter_name`: The parameter name of a user-defined function. One or more parameters can be declared in a create function statement. The @ symbol is used as the first character to specify the parameter name. 
+* `data_type`: The return type of the user-defined function. It can be a basic scalar type supported by SQL Server, except text, text, image, and time. 
+* Between `begin` and `end` is the function body, and it must include a return statement to return a value.
+
+_**Inline table-valued functions**_
+
+<img width="620" alt="image" src="https://github.com/user-attachments/assets/b9d841d4-492b-4d8d-926c-b63ff844403d">
+
+* `Function_name`: User-defined function name. The function name must conform to the identifier specification. The name must be unique in the database for its owner.
+* `RETURNS table`: This sentence contains only the keyword table, indicating that this function returns a table.
+* `RETURN (select_stmt)`: The function body of an embedded table-valued function has only one return statement, and returns the embedded value through the select statement specified by the parameter select_stmt.
+
 ### Alternatives and Comparison
 Another alternative to SQL user-defined functions (UDFs) is to use a programming language such as Python or R. This approach involves extracting data from the database, performing transformations and calculations in an external application, and then returning the results to the database. UDF is unique in that it can operate within the database, seamlessly embedded in queries, and maintain high performance and consistency. Although external queries allow to use more powerful computing tools, the increased latency due to data transmission and reliance on external code would become one of the unavoidable disadvantages.
 
@@ -24,6 +43,6 @@ Scalar UDFs are executed row-by-row, which means that for each row of data, the 
 We know that SQL transactions ensure consistency and isolation. Since UDFs are read-only, they don’t modify the database, so they don’t interfere with transactions. This makes them safe to use in situations where maintaining transaction isolation is critical.
 
 ## **Tutorial**
-Basic format to define a new function in SQL:
- * CREATE FUNCTION function_name(@parameter_name parameter_data_type)
+
+
 

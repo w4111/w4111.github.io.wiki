@@ -58,9 +58,12 @@ Considering the user's specific health goals, we want to filter recipes based on
 
 #### step 1: create the UDF
 
+In this function, we return a boolean value to determine whether a recipe is suitable for a certain user.
+
 <img width="704" alt="image" src="https://github.com/user-attachments/assets/b8ec2214-3104-45a4-94e3-8725e40a22d7">
 
 #### step 2: query using the UDF
+We can get the result of whether a recipe is suitable for a user more quickly by calling the function directly. When using this function, we can choose to have a certain user correspond to a certain recipe, or a certain user correspond to all recipes.
 
 <img width="683" alt="image" src="https://github.com/user-attachments/assets/54c68d6c-c4cb-4370-9702-19b8a6f20fd8">
 

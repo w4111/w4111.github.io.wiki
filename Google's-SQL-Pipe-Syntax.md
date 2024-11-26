@@ -21,9 +21,8 @@ PRQL is another technology that bears similarities to SQL and Google’s Pipe Fl
 **Connection to COMSW4111**
 
 Looking at what we did in class with translating relational algebra to SQL, Google’s extended version will make that job much easier. For example, when using the old SQL, the order of the relational algebra expression when read from right to left (starting at the innermost part of the expression) did not match its corresponding SQL code when read from top to bottom. 
-Using the pipe data flow syntax, reading the relational algebra expression right to left matches reading the corresponding SQL top to bottom due to the extended SQL’s ability to reduce redundancy, correct the order of data flow, and create a 1:1 relationship between pipe operators and rela
+Using the pipe data flow syntax, reading the relational algebra expression right to left matches reading the corresponding SQL top to bottom due to the extended SQL’s ability to reduce redundancy, correct the order of data flow, and create a 1:1 relationship between pipe operators and relational operations.
 ![5F6F739B-A6EB-447F-BA80-B4E77761B43C_4_5005_c](https://github.com/user-attachments/assets/5f225e61-56bb-4bd3-8503-b3b955b9c546)
-tional operations.
 
 ### Tutorial
 

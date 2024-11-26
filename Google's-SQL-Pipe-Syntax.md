@@ -48,7 +48,7 @@ Setting up and installing Google’s pipe syntax is not readily available at thi
 Image from "SQL Has Problems. We Can Fix Them: Pipe Syntax In SQL" by Jeff Shute et al.
 ![E9F15F93-40FB-4C31-A716-1CA0B9E2F017_1_201_a](https://github.com/user-attachments/assets/2ecc2066-0702-4542-ac4f-c397399c68fe)
 
-### Sources and 
+### Sources
 - [Google Cloud](https://cloud.google.com/bigquery/docs/pipe-syntax)
 
 - [Google Research](https://research.google/pubs/sql-has-problems-we-can-fix-them-pipe-syntax-in-sql/)

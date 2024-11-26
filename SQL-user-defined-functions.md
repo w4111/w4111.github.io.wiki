@@ -44,7 +44,7 @@ We know that SQL transactions ensure consistency and isolation. Since UDFs are r
 
 ## **Tutorial**
 ### Example
-We would use our own project 1 as an example. FYI, https://colab.research.google.com/drive/1pXPxKprYpFgWSMcBl_yk0vWG2QoPItmY
+We would use our own project 1 as an example. https://colab.research.google.com/drive/1pXPxKprYpFgWSMcBl_yk0vWG2QoPItmY
 
 Considering the user's specific health goals, we want to filter recipes based on the user's allergies, ensuring that the total calorie content of the recommended recipes does not exceed their remaining daily calorie limits.
 ### Tutorial

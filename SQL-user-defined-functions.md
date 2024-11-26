@@ -2,7 +2,8 @@
 * js6594 Jiaying Shen
 
 ## **SQL user defined functions**
-**The problem** In the database, there are often many places where built-in functions cannot meet the needs, complex logic needs to be implemented, or code repetitiveness needs to be simplified. Here are some examples:
+**The problem**
+In the database, there are often many places where built-in functions cannot meet the needs, complex logic needs to be implemented, or code repetitiveness needs to be simplified. Here are some examples:
 1. Formatting complex strings (e.g., cleaning phone numbers)
 2. Handling complex date logic (e.g., normalizing confusing date formats)
 3. Formulas in specific fields (e.g., compound interest calculation in the financial industry)

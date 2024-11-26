@@ -20,7 +20,7 @@ SQL User Defined Functions (UDFs) allow users to create custom functions that ac
 
 Basic format to define a new function in SQL:
 
-_**Scalar-valued functions**_
+_**Scalar functions**_
 
 <img width="565" alt="image" src="https://github.com/user-attachments/assets/8fa3d5c7-9021-4989-8f84-cdfc76f8e9aa">
 

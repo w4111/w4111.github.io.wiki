@@ -1,5 +1,11 @@
 * qh2292 Qi Han
+   * wrote the problem
+   * wrote the solution and basic format to define a new function in SQL
+   * wrote the example and tutorial (together)
 * js6594 Jiaying Shen
+   * wrote the Alternatives and Comparison 
+   * wrote How UDFs Relate to Concepts from 4111
+   * wrote the example and tutorial (together)
 
 ## **SQL user defined functions**
 ### The problem

@@ -13,6 +13,8 @@ The current issues with SQL that the scholars wanted to address were the strict 
 **How does the technology solve the problem?**
 
 Pipe syntax, allows for operations to be composed arbitrarily and in any order. Similarly, while the syntactic clause order doesn't match semantic evaluation order in SQL, the extended version creates a syntactic clause that matches the semantic evaluation. It also reduces redundancy and the need for many subqueries through its extension and the addition of multiple new functions including an AGGREGATE function. Creating a language that allows for a logical flow of language by use of functions and by eliminating the need for new queries to get around past issues, these scholars have made SQL a much easier language to learn and write.
+<img width="478" alt="Screenshot 2024-11-26 at 9 42 11 AM" src="https://github.com/user-attachments/assets/31e208aa-8a59-4a43-bd0b-4e86c95e69f1">
+
 
 **Other Technology & Pros/Cons**
 
@@ -40,6 +42,7 @@ Setting up and installing Google’s pipe syntax is not readily available at thi
 ![A46C5013-8AA9-4D90-9B4E-451D595875F4_1_201_a](https://github.com/user-attachments/assets/3daeb7b4-d1f4-4a86-ac03-1f145fe2c9f7)
 
 **Step 3:** Begin from the FROM clause and using the |> syntax for each following lines and the attached table of pipe clauses, re-write the SQL following the order of the mapped relational algebra (step 2).
+<img width="934" alt="Screenshot 2024-11-26 at 9 41 33 AM" src="https://github.com/user-attachments/assets/86980639-5756-4154-99df-9933578c789d">
 ![E9F15F93-40FB-4C31-A716-1CA0B9E2F017_1_201_a](https://github.com/user-attachments/assets/2ecc2066-0702-4542-ac4f-c397399c68fe)
 
 ### Sources

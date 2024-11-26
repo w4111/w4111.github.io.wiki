@@ -25,3 +25,5 @@ We know that SQL transactions ensure consistency and isolation. Since UDFs are r
 
 ## **Tutorial**
 Basic format to define a new function in SQL:
+ * CREATE FUNCTION function_name(@parameter_name parameter_data_type)
+

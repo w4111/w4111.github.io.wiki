@@ -1,0 +1,18 @@
+* qh2292 Qi Han
+* js6594 Jiaying Shen
+
+## **SQL user defined functions**
+**The problem** In the database, there are often many places where built-in functions cannot meet the needs, complex logic needs to be implemented, or code repetitiveness needs to be simplified. Here are some examples:
+1. Formatting complex strings (e.g., cleaning phone numbers)
+2. Handling complex date logic (e.g., normalizing confusing date formats)
+3. Formulas in specific fields (e.g., compound interest calculation in the financial industry)
+4. Extract, transform and generate new features (e.g., generating classification labels based on user behavior)
+
+**How to solve**
+SQL User Defined Functions (UDFs) allow users to create custom functions that accept columns of input, perform actions on the input, and return the result as a value. By encapsulating logic into reusable functions, UDFs improve maintainability and readability of SQL queries. They can be defined as either persistent or temporary, making them flexible for both recurring and ad hoc tasks. 
+
+**Alternatives and Comparison**
+Another alternative to SQL user-defined functions (UDFs) is to use a programming language such as Python or R. This approach involves extracting data from the database, performing transformations and calculations in an external application, and then returning the results to the database. UDF is unique in that it can operate within the database, seamlessly embedded in queries, and maintain high performance and consistency. Although external queries allow to use more powerful computing tools, the increased latency due to data transmission and reliance on external code would become one of the unavoidable disadvantages.
+
+## **Tutorial**
+Basic format to define a new function in SQL:

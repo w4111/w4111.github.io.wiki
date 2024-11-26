@@ -31,7 +31,7 @@ For this example, I have chosen one of the queries written for Project 1. This e
 ![DB80FFB1-8BBC-43C4-B735-131C5670F6FB_1_201_a](https://github.com/user-attachments/assets/34b35af7-1d2f-470f-8b4a-a6c0b21c883c)
 
 #### Tutorial
-Setting up and installing Google’s pipe syntax is not readily available at this time. That being said, if you wish to use if for a project, follow this link LINK and it will take you to a form that enables you to enroll your project in the first preview of the syntax in BigQuery. The tutorial steps below demonstrate how the above SQL code can be written in pipe syntax following clear and easy instructions for even the most basic SQL user.
+Setting up and installing Google’s pipe syntax is not readily available at this time. That being said, if you wish to use if for a project, follow this link [LINK](https://docs.google.com/forms/d/e/1FAIpQLSfEILymn_k1L-0K2qVTn6IbtftuBp_GnGxzVHyERNjiWUPXWQ/viewform) and it will take you to a form that enables you to enroll your project in the first preview of the syntax in BigQuery. The tutorial steps below demonstrate how the above SQL code can be written in pipe syntax following clear and easy instructions for even the most basic SQL user.
 
 **Step 1:** Write the SQL query’s relational algebra expression.
 ![2CD93F74-D642-4EC6-8323-979702D64705_1_201_a](https://github.com/user-attachments/assets/ca4b7a43-f648-4750-b28c-075bc6a600a7)

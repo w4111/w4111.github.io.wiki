@@ -18,7 +18,9 @@ Another alternative to SQL user-defined functions (UDFs) is to use a programming
 ### How It Relates to Concepts from 4111
 #### 1. Relational Model and Constraints
 In class, we learned how relational model use constraints like primary keys or check constraints to maintain data integrity. SQL User Defined Functions (UDFs) can provide additional functionality to the relational model and constraints by allowing custom rules or calculations. In traditional constraints (such as CHECK constraints), we can only define fixed rules, like "age must be between 18 and 60." However, in some cases, such static rules are insufficient, and dynamic calculations based on business logic are required.
-#### 2. Transactions
+#### 2. Query Execution and Optimization
+Scalar UDFs are executed row-by-row, which means that for each row of data, the UDF is run once separately. This can result in slower queries, especially when processing large amounts of data, because they are not batch-optimized like normal SQL queries.
+#### 3. Transactions
 We know that SQL transactions ensure consistency and isolation. Since UDFs are read-only, they don’t modify the database, so they don’t interfere with transactions. This makes them safe to use in situations where maintaining transaction isolation is critical.
 
 ## **Tutorial**

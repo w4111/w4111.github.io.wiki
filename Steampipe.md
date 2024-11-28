@@ -24,7 +24,8 @@
   
 * _What are the alternatives, and what are the pros and cons of the technology compared with alternatives?_
 
-
+  Alternative technologies include:
+  * CloudQuery
 
 * How it relates to concpts from 4111.  
 * **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**

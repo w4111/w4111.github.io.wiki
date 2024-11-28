@@ -37,7 +37,7 @@ Add links to tutorial pages here.  When you add a new page, [you should follow t
 * [[Apache Kafka]]
 * [[DocETL]]
 * [[Ibis]]
-* [[Steampipe]](https://github.com/w4111/w4111.github.io/wiki/Steampipe)
+* [[Steampipe]]
 * [[Your Technology Here]]
 
 

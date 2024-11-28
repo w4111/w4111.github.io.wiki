@@ -1,11 +1,11 @@
 * er2788 Emanuela Romanó
   * wrote the project
 
-## Hex
+## Steampipe
 
 ### The Problem and Solution
 
-* Explain the problem that it solves.
+* _What problem does Hex solve?_ Hex is used for exploratory data analysis, visualisation and 
 * How does the technology solve the problem?
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
 * How it relates to concpts from 4111.  

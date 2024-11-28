@@ -9,7 +9,7 @@
 
   Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. Traditionally, the process of obtaining information from various cloud platforms, SaaS applications, and other services would require access to multiple APIs, each with its own documentation and data formats. This complexity and time waste is significantly reduced with Steampipe.
 
-* How does the technology solve the problem?
+* _How does the technology solve the problem?_
 
   Steampipe provides a unified platform that enables you to fetch data from cloud services and APIs using SQL-based queries. It connects to data sources using a plugin model. These plugins make API calls to the data sources and the results are then stored into Postgres as ephemeral tables.
 

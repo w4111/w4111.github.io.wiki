@@ -6,7 +6,13 @@
 ### The Problem and Solution
 
 * _What problem does Steampipe solve?_ \n
-Steampipe enables you to fetch data directly from APIs and services, using SQL-based queries to explore dynamic data as if they were tables in a relational database. Data sources that it can query include cloud providers like AWS, Azure, Oracle Cloud, and Structured files like CSV, YML and Terraform. It further enables you to query network services like DNS & HTTP, and cloud-based services like GitHub, Salesforce and ServiceNow.
+Steampipe enables you to fetch data directly from APIs and services, using SQL-based queries to explore dynamic data as if they were tables in a relational database.  
+
+Data sources that it can query include:  
+- Cloud providers like AWS, Azure, Oracle Cloud  
+- Structured files like CSV, YML, and Terraform  
+- Network services like DNS and HTTP  
+- Cloud-based services like GitHub, Salesforce, and ServiceNow
 
 * How does the technology solve the problem?
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)

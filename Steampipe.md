@@ -20,7 +20,10 @@
   - Cloud-based services like GitHub, Salesforce, and ServiceNow
 
   
-* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+* _What are the alternatives, and what are the pros and cons of the technology compared with alternatives?_
+
+
+
 * How it relates to concpts from 4111.  
 * **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
 

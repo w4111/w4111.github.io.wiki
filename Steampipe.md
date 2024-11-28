@@ -5,7 +5,7 @@
 
 ### The Problem and Solution
 
-* _What problem does Hex solve?_ Hex is used for exploratory data analysis, visualisation and 
+* _What problem does Steampipe solve?_ Steampipe is used for exploratory data analysis, visualisation and 
 * How does the technology solve the problem?
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
 * How it relates to concpts from 4111.  

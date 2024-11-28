@@ -5,7 +5,9 @@
 
 ### The Problem and Solution
 
-* _What problem does Steampipe solve?_ \n
+* _What problem does Steampipe solve?_
+
+
 Steampipe enables you to fetch data directly from APIs and services, using SQL-based queries to explore dynamic data as if they were tables in a relational database.  
 
 Data sources that it can query include:  

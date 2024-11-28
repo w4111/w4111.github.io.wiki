@@ -1,7 +1,7 @@
-# Contributions
+###  Contributions
 
 * er2788 Emanuela Romanó 
-* > wrote the project
+> * wrote the project
 
 Name of the Technology/Tool
 

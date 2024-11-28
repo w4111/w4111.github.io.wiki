@@ -1,16 +1,7 @@
-**FOLLOW THIS TEMPLATE BY COPYING IT INTO YOUR OWN PAGE**
+* er2788 Emanuela Romanó
+  * wrote the project
 
-Up to five students can be part of a team that contributes to a page.
-List the UNI and names of your team members, and what each person contributed in sufficient detail that the staff can identify your contributions.
-
-* ew2493 Eugene Wu
-  * wrote the template 
-* ab1234 Alagash Brew
-  * Wrote the problem, alternatives, and relationship with 4111
-* yz9876 Yats Zee
-  * clarified second step in tutorial with a code snippet
-
-## Name of the Technology/Tool
+## Hex
 
 ### The Problem and Solution
 

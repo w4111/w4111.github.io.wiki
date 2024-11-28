@@ -7,8 +7,11 @@
 
 * _What problem does Steampipe solve?_
 
+  Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. Traditionally, the process of obtaining information from various cloud platforms, SaaS applications, and other services would require access to multiple APIs, each with its own documentation and data formats. This complexity and time waste is significantly reduced with Steampipe.
 
-  Steampipe enables you to fetch data directly from APIs and services, using SQL-based queries to explore dynamic data as if they were tables in a relational database.  
+* How does the technology solve the problem?
+
+  Steampipe provides a unified platform that enables you to fetch data from cloud services and APIs using SQL-based queries. It connects to data sources using a plugin model. These plugins make API calls to the data sources and the results are then stored into Postgres as ephemeral tables.
 
   Data sources that it can query include:  
   - Cloud providers like AWS, Azure, Oracle Cloud  
@@ -16,7 +19,7 @@
   - Network services like DNS and HTTP  
   - Cloud-based services like GitHub, Salesforce, and ServiceNow
 
-* How does the technology solve the problem?
+  
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
 * How it relates to concpts from 4111.  
 * **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**

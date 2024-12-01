@@ -12,7 +12,7 @@ List the UNI and names of your team members, and what each person contributed in
 
 ### Polars Solves the Problem of XYZ
 ### What is Polars?
-Polars delivers a DataFrame library that optimizes queries for efficient memory space, processes datasets of sizes larger than available RAM and follows a strict schema. Additionally, Polars’ core uses Rust programming language, enabling more control over query engine performance aspects. Given all its characteristics, Polars’ primary offering is its ability to conduct optimal out-of-memory data processing for high-performance applications.
+Polars delivers a DataFrame library that optimizes queries for efficient memory space, processes datasets of sizes larger than available RAM and follows a strict schema. Additionally, Polars' core uses Rust programming language, enabling more control over query engine performance aspects. Given all its characteristics, Polars' primary offering is its ability to conduct optimal out-of-memory data processing for high-performance applications.
 
 ### How is Polars efficient?
 * Polars aids with faster execution times during traditional data processing, and the effects are seen more greatly for larger datasets. 
@@ -23,14 +23,14 @@ Polars delivers a DataFrame library that optimizes queries for efficient memory 
 
 ### How does the technology solve the problem?
 
-### What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+### What are the alternatives, and what are the pros and cons of the technology compared with alternatives? (what makes it unique?)
 Some common alternatives to Polars include DuckDB and Modin:
 
 **1. DuckDB**
 * Overview: DuckDB is an analytical database management system that performs complex queries on large datasets.
 * Notable features
   * Persists data on a single file, promoting ease of use and sharing
-  * Stores data by columns (columnar storage) so that it’s optimal for tasks like aggregation, filtering, and sorting
+  * Stores data by columns (columnar storage) so that it's optimal for tasks like aggregation, filtering, and sorting
 * Performance: DuckDB processes data in batches at a time for efficient analytics. DuckDB is also compatible with in-memory data, making it ideal for real-time interactions.
 * Use cases:
   * Conducting SQL queries on data files without a database server
@@ -50,9 +50,9 @@ Some common alternatives to Polars include DuckDB and Modin:
 In comparison to DuckDB and Modin, Polars comes with several advantages:
 * Polars is built with Rust programming language, which promotes better memory safety and efficient performance.
 * Polars uses columnar storage like DuckDB, but Polars uniquely combines lazy evaluation, which avoids repeated assessment and allows for better resource allocation. Conversely, Modin uses row-based operations.
-* The Apache Arrow columnar data format and Rust language makes Polars highly memory-efficient. DuckDB may encounter memory issues when data is frequently manipulated, and Modin uses backends, which can introduce overheads.
+* The Apache Arrow columnar data format and Rust language makes Polars highly memory-efficient. DuckDB may encounter memory issues when frequently manipulating data, and Modin uses backends, which can introduce overheads.
 
-DuckDB and Modin may be more suitable options under different circumstances. DuckDB is preferred for SQL-heavy workflows that perform queries directly on large disk files. Modin is suitable for spreading operations across clusters and as a straightforward but more powerful substitute for Pandas.
+DuckDB and Modin may be more suitable options under different circumstances. DuckDB is preferable for SQL-heavy workflows that perform queries directly on large disk files. Modin is ideal for spreading operations across clusters and as a straightforward but more powerful substitute for Pandas.
 
 3. Pandas:
 4. Dask DataFrame:
@@ -74,8 +74,8 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 
 #### Example
 
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application.  The example and tutorial must be original.
+Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
 
 #### Tutorial
 
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+Write a short tutorial on how to use the technology to solve the example. It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.

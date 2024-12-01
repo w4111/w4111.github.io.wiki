@@ -21,6 +21,29 @@ List the UNI and names of your team members, and what each person contributed in
   * Polars aids in solving the problem of performance slow down and memory inefficiency when handling larger and larger datasets. These performance slow downs happen as computational bottlenecks emerge and memory consumption increases. This results in challenges within big data analysis, and increasing the time and challenge to process big data sets efficiently. 
 * How does the technology solve the problem?
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+
+Some common alternatives to Polars include DuckDB and Modin:
+
+DuckDB
+Overview: DuckDB is an analytical database management system that performs complex queries on large datasets.
+Notable features
+Persists data on a single file, promoting ease of use and sharing
+Stores data by columns (columnar storage) so that it’s optimal for tasks like aggregation, filtering, and sorting
+Performance: DuckDB processes data in batches at a time for efficient analytics. DuckDB is also compatible with in-memory data, making it ideal for real-time interactions.
+Use cases:
+Conducting SQL queries on data files without a database server
+Processing and executing analytical queries on large amounts of data
+
+Modin
+Overview: Modin delivers a highly scalable DataFrame library that leverages parallelism, executing various operations simultaneously for improved performance.
+Notable features
+Ease of use by replacing `import pandas` with `import modin.pandas`
+Handles larger-than-memory operations
+Performance: Due to its features, Modin works well across distributed systems and is more efficient for operations that require parallelism.
+Use cases:
+Processing larger datasets through distribution across clusters
+Pandas-like use but with enhanced performance and larger datasets
+
   * Pandas:
   * Dask DataFrame:
   * Apache Spark:

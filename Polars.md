@@ -47,6 +47,13 @@ Some common alternatives to Polars include DuckDB and Modin:
   * Processing larger datasets through distribution across clusters
   * Pandas-like use but with enhanced performance and larger datasets
 
+In comparison to DuckDB and Modin, Polars comes with several advantages:
+* Polars is built with Rust programming language, which promotes better memory safety and efficient performance.
+* Polars uses columnar storage like DuckDB, but Polars uniquely combines lazy evaluation, which avoids repeated assessment and allows for better resource allocation. Conversely, Modin uses row-based operations.
+* The Apache Arrow columnar data format and Rust language makes Polars highly memory-efficient. DuckDB may encounter memory issues when data is frequently manipulated, and Modin uses backends, which can introduce overheads.
+
+DuckDB and Modin may be more suitable options under different circumstances. DuckDB is preferred for SQL-heavy workflows that perform queries directly on large disk files. Modin is suitable for spreading operations across clusters and as a straightforward but more powerful substitute for Pandas.
+
 3. Pandas:
 4. Dask DataFrame:
 5. Apache Spark:

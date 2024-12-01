@@ -1,2 +1,45 @@
-Kezia Setokusumo - khs2133
-Brian Donovan - bcd2136
+Up to five students can be part of a team that contributes to a page.
+List the UNI and names of your team members, and what each person contributed in sufficient detail that the staff can identify your contributions.
+
+
+
+## Polars
+
+* 
+  * wrote the template 
+* bcd2136 Brian Donovan
+  * did XYZ
+
+### Polars Solves the Problem of XYZ
+* What is Polars?
+  * Polars is a data fram library avaiable in both Python and Rust, designed for efficient data manipulation and analysis.
+* How is Polars efficient?
+  * Polars aids with faster execution times during traditional data processing, and the effects are seen more greatly for larger datasets. 
+  * Polars achieves this through lazy evaluation, multi-threading, as well as a columnar data storage format. 
+* Explain the problem that it solves.
+  * Polars aids in solving the problem of performance slow down and memory inefficiency when handling larger and larger datasets. These performance slow downs happen as computational bottlenecks emerge and memory consumption increases. This results in challenges within big data analysis, and increasing the time and challenge to process big data sets efficiently. 
+* How does the technology solve the problem?
+* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+  * Pandas:
+  * Dask DataFrame:
+  * Apache Spark:
+* How it relates to concpts from 4111.  
+  * DataFrames utilize relational alegbra
+  * Query Optimization via lazy evaluation and predicate pushdown
+  * Schema and Type Enforcement:
+* **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
+
+Remember, the more detailed and thorough you contrast the technology with the topics in class the better.
+We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.
+
+### Tutorial of Polars and its Amazing Features Yay!
+
+**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
+
+#### Example
+
+Construct and describe a compelling example for the technology that is motivated by one member's project 1 application.  The example and tutorial must be original.
+
+#### Tutorial
+
+Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.

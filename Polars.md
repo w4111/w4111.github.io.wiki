@@ -51,8 +51,8 @@ Some common alternatives to Polars include DuckDB and Modin:
 4. Dask DataFrame:
 5. Apache Spark:
 
-### How it relates to concpts from 4111.  
-  * DataFrames utilize relational alegbra
+### How it relates to concepts from 4111.  
+  * DataFrames utilize relational algebra
   * Query Optimization via lazy evaluation and predicate pushdown
   * Schema and Type Enforcement:
 

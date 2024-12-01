@@ -11,19 +11,19 @@ List the UNI and names of your team members, and what each person contributed in
   * did XYZ
 
 ### Polars Solves the Problem of XYZ
-## What is Polars?
+### What is Polars?
 Polars delivers a DataFrame library that optimizes queries for efficient memory space, processes datasets of sizes larger than available RAM and follows a strict schema. Additionally, Polars’ core uses Rust programming language, enabling more control over query engine performance aspects. Given all its characteristics, Polars’ primary offering is its ability to conduct optimal out-of-memory data processing for high-performance applications.
 
-## How is Polars efficient?
+### How is Polars efficient?
 * Polars aids with faster execution times during traditional data processing, and the effects are seen more greatly for larger datasets. 
 * Polars achieves this through lazy evaluation, multi-threading, and a columnar data storage format. 
 
-## Explain the problem that it solves.
+### Explain the problem that it solves.
 * Polars aids in solving the problem of performance slowdown and memory inefficiency when handling larger and larger datasets. These performance slowdowns happen as computational bottlenecks emerge and memory consumption increases. This results in challenges within big data analysis and increases the time and challenge to process big data sets efficiently. 
 
-## How does the technology solve the problem?
+### How does the technology solve the problem?
 
-## What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+### What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
 Some common alternatives to Polars include DuckDB and Modin:
 1. DuckDB
 * Overview: DuckDB is an analytical database management system that performs complex queries on large datasets.
@@ -35,6 +35,7 @@ Some common alternatives to Polars include DuckDB and Modin:
   * Conducting SQL queries on data files without a database server
   * Processing and executing analytical queries on large amounts of data
 
+
 2. Modin
 * Overview: Modin delivers a highly scalable DataFrame library that leverages parallelism, executing various operations simultaneously for improved performance.
 * Notable features
@@ -45,13 +46,15 @@ Some common alternatives to Polars include DuckDB and Modin:
   * Processing larger datasets through distribution across clusters
   * Pandas-like use but with enhanced performance and larger datasets
 
-  * Pandas:
-  * Dask DataFrame:
-  * Apache Spark:
-* How it relates to concpts from 4111.  
+3. Pandas:
+4. Dask DataFrame:
+5. Apache Spark:
+
+### How it relates to concpts from 4111.  
   * DataFrames utilize relational alegbra
   * Query Optimization via lazy evaluation and predicate pushdown
   * Schema and Type Enforcement:
+
 * **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
 
 Remember, the more detailed and thorough you contrast the technology with the topics in class the better.

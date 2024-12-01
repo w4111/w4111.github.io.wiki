@@ -25,6 +25,7 @@ Polars delivers a DataFrame library that optimizes queries for efficient memory 
 
 ### What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
 Some common alternatives to Polars include DuckDB and Modin:
+
 **1. DuckDB**
 * Overview: DuckDB is an analytical database management system that performs complex queries on large datasets.
 * Notable features

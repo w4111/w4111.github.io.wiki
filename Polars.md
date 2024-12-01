@@ -19,7 +19,7 @@ Polars delivers a DataFrame library that optimizes queries for efficient memory 
 * Polars achieves this through lazy evaluation, multi-threading, and a columnar data storage format. 
 
 ### Explain the problem that it solves.
-* Polars aids in solving the problem of performance slowdown and memory inefficiency when handling larger and larger datasets. These performance slowdowns happen as computational bottlenecks emerge and memory consumption increases. This results in challenges within big data analysis and increases the time and challenge to process big data sets efficiently. 
+Polars aids in solving the problem of performance slowdown and memory inefficiency when handling larger and larger datasets. These performance slowdowns happen as computational bottlenecks emerge and memory consumption increases. This results in challenges within big data analysis and increases the time and challenge to process big data sets efficiently. 
 
 ### How does the technology solve the problem?
 

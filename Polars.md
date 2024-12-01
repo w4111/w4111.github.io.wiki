@@ -5,8 +5,8 @@ List the UNI and names of your team members, and what each person contributed in
 
 ## Polars
 
-* 
-  * wrote the template 
+* khs2133 Kezia Setokusumo
+  * /// 
 * bcd2136 Brian Donovan
   * did XYZ
 

@@ -12,7 +12,8 @@ List the UNI and names of your team members, and what each person contributed in
 
 ### Polars Solves the Problem of XYZ
 * What is Polars?
-  * Polars is a data fram library avaiable in both Python and Rust, designed for efficient data manipulation and analysis.
+  * Polars delivers a DataFrame library that optimizes queries for efficient memory space, processes datasets of sizes larger than available RAM and follows a strict schema. Additionally, Polars’ core uses Rust programming language, enabling more control over query engine performance aspects. Given all its characteristics, Polars’ primary offering is its ability to conduct optimal out-of-memory data processing for high-performance applications.
+
 * How is Polars efficient?
   * Polars aids with faster execution times during traditional data processing, and the effects are seen more greatly for larger datasets. 
   * Polars achieves this through lazy evaluation, multi-threading, as well as a columnar data storage format. 

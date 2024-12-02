@@ -7,8 +7,15 @@ Group Members:
 
 ## Name of the Technology/Tool
 
-### Database Comparison
+When developing and maintaining databases, developers often need to compare two SQLite databases to understand how they differ - whether that's comparing a production database to a development version, checking how a database changed after running migrations, or troubleshooting data inconsistencies between replicas.
+SQLDIFF is a command-line utility that comes with SQLite specifically designed to solve this database comparison problem. It examines two SQLite database files and identifies all the differences between them, including:
+Changes in the schema (table structures, indexes, triggers, and views)
+Differences in the actual data content within tables
+Row-level changes (insertions, deletions, and modifications)
+Here's a concrete example to illustrate its value: Imagine you're working on an e-commerce application and notice that the test environment's behavior doesn't match production. You suspect the database might be the culprit. Using SQLDIFF, you can compare the test and production database files:
 
+### Database Comparison
+When developing and maintaining databases, dev's need to compare databases to see/understand how they differ. It could be something from comparing a prod database to the dev version of that database, checking how a database changed after running a migration, or doing due diligence on data consistency. SQLDIFF is a command-line utility that comes with SQLite specifically designed to solve the issues of directly comparing SQLite databases. Similar to the comparison function EXCEPT in SQL, where EXCEPT compares the tables the rows between two tables, SQLDIFF will compare the difference in rows between two SQLite databases. Instead of having to manually check each table one-by-one which is time consuming, especially as databases get bigger, SQLDiff will allow you to find the exact rows that match and don't match between two databases. 
 
 
 

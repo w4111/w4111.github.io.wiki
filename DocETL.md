@@ -125,13 +125,13 @@ While DocETL excels in complex workflows, it can be overkill for simpler tasks, 
 
 Apache Tika and AWS Textract are better suited for straightforward workflows. Tika’s minimalistic approach is ideal for lightweight tasks, while Textract’s specialization in structured document processing allows users to achieve quick results without the complexity of a broader framework. These tools are more efficient when advanced features of DocETL are not required.
 
-### Example: Cooking Social APP
+### Example: Cooking Social App
 
-In this tutorial, we will build a data pipeline for your cooking social application that processes and optimizes interactions between users (chefs and eaters), surveys, posts, and reviews. This example demonstrates how DocETL can help streamline data extraction, processing, and interaction within your platform by using powerful transformation capabilities to handle complex user inputs and interactions.
+In this example, we’ll explore how DocETL can be used to build an efficient data pipeline for a cooking social app. The app connects chefs and eaters, allowing them to share meals, interact, and leave reviews. DocETL will simplify data extraction, transformation, validation, and filtering, ensuring the app runs smoothly and offers an optimal user experience.
 
-#### Step 1: Data Extraction
+#### Step 1: Extracting Data from Chef Surveys
 
-When chefs complete surveys, they provide details about their meal, such as:
+When chefs complete surveys, they enter various details about their meals, like:
 
 - Meal Title (e.g., "Chinese Banquet")
 - Time (e.g., "12/02/2024 19:00")
@@ -142,53 +142,31 @@ When chefs complete surveys, they provide details about their meal, such as:
 - Meal Types (e.g., "Keto")
 - In Return (e.g., "Doing dishes")
 
-Using DocETL, we create an extraction pipeline to gather this survey data. The extraction process includes parsing survey responses and structuring them into usable formats for later processing. DocETL’s data extraction operators will ensure the data is cleaned and normalized for consistent use.
+DocETL will take care of extracting this data from the survey responses. The system automatically parses each response, cleans it, and structures it into a format that’s ready for processing. This ensures all data is organized and consistent, without the need for manual intervention.
 
-#### Step 2: Data Transformation
+#### Step 2: Transforming Survey Data into Posts
 
-Once the survey data is extracted, it must be transformed into a usable format for the app. Here’s how this transformation works:
+Once the survey data is extracted, it needs to be turned into a post that other users can browse. DocETL handles this transformation by mapping data from the survey to the post attributes. For example, the Meal Type from the survey (e.g., "Keto") becomes a tag in the post, and the Location (state, city, address) is formatted into a readable address. DocETL also ensures the post is neat and user-friendly, formatting long lists like Menu Items or Dietary Restrictions properly for easy reading.
 
-- Survey to Post Conversion: Each completed survey is transformed into a post. DocETL’s transformation rules can map fields like "meal title," "meal type," and "in return" to appropriate post attributes.
+#### Step 3: Ensuring Data Accuracy
 
-  - For example, "Meal Type" from the survey is mapped to a tag on the post (e.g., "Keto").
-  - "Location" (state, city, address) is formatted into a readable address (e.g., "71 Morningside Drive, New York City, New York").
-  - "In Return" (e.g., "Doing dishes") is converted into a simple post feature.
+To ensure that the posts are accurate and complete, DocETL’s validation features come into play. If a chef forgets to input critical information, like the Number of People they are serving, DocETL can trigger a prompt asking for the missing detail. For example, if the Number of People is missing, DocETL could suggest:
 
-- Post Formatting: DocETL’s operators allow for specific formatting of posts, ensuring that large amounts of data (e.g., menu items or dietary restrictions) are neatly organized and presented.
+"It seems like you haven't entered the number of people for your meal. Based on your details, we suggest serving 4-6 people. Would you like to update this?"
 
-#### Step 3: Data Validation and Optimization
+This ensures that every post contains the necessary information before it's displayed to users, preventing incomplete posts from being published.
 
-To ensure accuracy and consistency, we use DocETL’s built-in validation tools. Here's how we apply it:
+#### Step 4: Optimizing Post Search and Filters
 
-- LLM-powered Optimizer: DocETL helps verify the integrity of survey data. If a chef forgets to input crucial details, like the number of people they will serve, the system can automatically prompt the chef for missing information or make a recommendation.
+Users should be able to find posts quickly based on various preferences. DocETL enhances the search and filtering process by pre-processing filter options. Users can search based on criteria like State, City, Dietary Restrictions, Meal Types, and In Return. As users apply filters, DocETL quickly processes the search queries and returns matching posts in real-time, ensuring fast and accurate results. For example, if a user searches for Keto meals in New York City with a Gluten-Free restriction, DocETL ensures the search query is processed efficiently, delivering the most relevant posts without delay.
 
-  Example: If a chef doesn’t input the number of people, the system might suggest, "For a meal of 5 people, we suggest a price range of $10-$20 per person."
+#### Step 5: Messaging System for User Interaction
 
-This ensures that each post is complete and consistent before it appears on the platform.
+Once users find posts they’re interested in, they can start conversations with chefs. DocETL helps automate and streamline this messaging feature. When a user finds a post they like, DocETL automatically generates a message to the chef. For instance, if a user is interested in a Keto meal, the message could be:
 
-#### Step 4: Filtering and Post Interaction
+"Hi, I’d love to try your Keto meal! Could we arrange a time for 7 PM tomorrow at Columbia University?"
 
-Users can search for posts based on a variety of filters, such as:
-
-- Start/End Time (e.g., 12/02/2024, 19:00)
-- State and City (e.g., "New York City")
-- Dietary Restrictions (e.g., "Gluten-Free")
-- Meal Types (e.g., "Keto")
-- In Return (e.g., "Doing dishes")
-
-DocETL processes these filters to optimize search queries and ensure that users can quickly find relevant posts. The system can handle real-time data filtering, ensuring posts match user preferences as soon as they are created or updated.
-
-Example: A user searching for "Keto" meals in "New York City" with "Gluten-Free" dietary restrictions will quickly retrieve matching posts.
-
-#### Step 5: Messaging System Integration
-
-Once users find posts they are interested in, they can initiate conversations with chefs. DocETL can optimize and automate messaging workflows:
-
-- Automated Messaging: When a user clicks on a post, DocETL can automatically generate a message to the chef. For example:
-
-  "Hi, I’d love to try your Keto meal! Can we arrange a time for 7 PM tomorrow at Columbia University?"
-
-This automated messaging system uses DocETL to ensure that messages are formatted and delivered with minimal delay.
+This messaging workflow is powered by DocETL, ensuring messages are sent promptly and in the correct format, minimizing delays in user communication.
 
 ### Tutorial
 

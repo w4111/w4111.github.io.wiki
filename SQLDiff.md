@@ -12,6 +12,7 @@ When developing and maintaining databases, dev's need to compare databases to se
 
 Developers often test new features in a developer database before changes are committed to the production database. Say a dev creates a feature that requires a phone number and so they add a 'phone_number' column to the USERS table. The features tests well and is committed to production. However the prod database wasn't updated to have a 'phone_number' column for the USERS table. Thus when the feature is accessed the application crashes since the feature is trying to pull from a column that doesn't exist. With a simple check using SQLDiff, it would've been immediate that there is no equivalent rows between the prod/dev database in the USERS table since the dev database has an extra column. This is a great example of how comparing two databases can be a useful check for developers.
 
+### Alternatives and Pros/Cons of SQLDIFF
 
 
 

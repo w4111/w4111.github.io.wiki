@@ -54,10 +54,6 @@ In comparison to DuckDB and Modin, Polars comes with several advantages:
 
 DuckDB and Modin may be more suitable options under different circumstances. DuckDB is preferable for SQL-heavy workflows that perform queries directly on large disk files. Modin is ideal for spreading operations across clusters and as a straightforward but more powerful substitute for Pandas.
 
-3. Pandas:
-4. Dask DataFrame:
-5. Apache Spark:
-
 ### How it relates to concepts from 4111.  
   * DataFrames utilize relational algebra
   * Query Optimization via lazy evaluation and predicate pushdown

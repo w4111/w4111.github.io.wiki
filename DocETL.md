@@ -32,30 +32,24 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 
 ### How does DocETL solve the problem?
 1. **Declarative Low-Code Interface**
-  * Traditional methods for processing unstructured data require extensive coding expertise and are hard to scale.
-  * DocETL uses a YAML-based declarative interface, allowing users to define processing pipelines without extensive coding. This simplifies the setup of data extraction, transformation, and loading tasks.
+Traditional methods for processing unstructured data require extensive coding expertise and are hard to scale. DocETL uses a YAML-based declarative interface, allowing users to define processing pipelines without extensive coding. This simplifies the setup of data extraction, transformation, and loading tasks.
 
 2. **Integration with Large Language Models (LLMs)**
-  * Extracting meaningful information from unstructured data like text documents is difficult with traditional data processing tools.
-  * DocETL integrates LLMs to handle nuanced language understanding tasks, such as text summarization, entity recognition, and contextual analysis. This significantly improves the accuracy and efficiency of document processing.
+Extracting meaningful information from unstructured data like text documents is difficult with traditional data processing tools. DocETL integrates LLMs to handle nuanced language understanding tasks, such as text summarization, entity recognition, and contextual analysis. This significantly improves the accuracy and efficiency of document processing.
 
 3. **Specialized Operators for Document Processing**
-  * Standard processing tools struggle with domain-specific requirements like preserving context or resolving ambiguities in complex documents.
-  * DocETL includes operators like:
+Standard processing tools struggle with domain-specific requirements like preserving context or resolving ambiguities in complex documents. DocETL includes operators like:
     * resolve: For entity resolution to disambiguate information across documents.
     * gather: To maintain context while splitting or organizing text fragments. These operators allow users to handle complex workflows specific to fields like medicine, law, and social sciences.
 
 4. **Scalability for Domain-Specific Tasks**
-  * Domain-specific data often requires unique handling rules that are difficult to generalize with traditional tools.
-  * DocETL is adaptable across various domains, making it a versatile tool for processing medical records, legal documents, or scientific papers.
+Domain-specific data often requires unique handling rules that are difficult to generalize with traditional tools. DocETL is adaptable across various domains, making it a versatile tool for processing medical records, legal documents, or scientific papers.
 
 5. **Simplified Workflow Management**
-  * Managing workflows for unstructured data processing can be tedious and error-prone.
-  * DocETL pipelines are modular and easy to configure, enabling seamless management of document ingestion, processing, and output generation.
+Managing workflows for unstructured data processing can be tedious and error-prone. DocETL pipelines are modular and easy to configure, enabling seamless management of document ingestion, processing, and output generation.
 
 6. **Enhanced Efficiency**
-  * Processing large volumes of documents manually is time-consuming and prone to errors.
-  * By automating key aspects of document processing with its pipeline structure and LLM integration, DocETL reduces manual effort while ensuring consistent, high-quality results.
+Processing large volumes of documents manually is time-consuming and prone to errors. By automating key aspects of document processing with its pipeline structure and LLM integration, DocETL reduces manual effort while ensuring consistent, high-quality results.
 
 ### What are the alternatives?
 

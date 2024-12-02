@@ -31,29 +31,29 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 **DocETL** addresses the challenge of processing complex, unstructured documents by providing a low-code, declarative system that integrates Large Language Models (LLMs) into data processing pipelines. Traditional methods often struggle with the intricacies of unstructured data, leading to inefficiencies and inaccuracies.
 
 ### How does DocETL solve the problem?
-1. Declarative Low-Code Interface
+1. **Declarative Low-Code Interface**
   * Traditional methods for processing unstructured data require extensive coding expertise and are hard to scale.
   * DocETL uses a YAML-based declarative interface, allowing users to define processing pipelines without extensive coding. This simplifies the setup of data extraction, transformation, and loading tasks.
 
-2. Integration with Large Language Models (LLMs)
+2. **Integration with Large Language Models (LLMs)**
   * Extracting meaningful information from unstructured data like text documents is difficult with traditional data processing tools.
   * DocETL integrates LLMs to handle nuanced language understanding tasks, such as text summarization, entity recognition, and contextual analysis. This significantly improves the accuracy and efficiency of document processing.
 
-3. Specialized Operators for Document Processing
+3. **Specialized Operators for Document Processing**
   * Standard processing tools struggle with domain-specific requirements like preserving context or resolving ambiguities in complex documents.
   * DocETL includes operators like:
     * resolve: For entity resolution to disambiguate information across documents.
     * gather: To maintain context while splitting or organizing text fragments. These operators allow users to handle complex workflows specific to fields like medicine, law, and social sciences.
 
-4. Scalability for Domain-Specific Tasks
+4. **Scalability for Domain-Specific Tasks**
   * Domain-specific data often requires unique handling rules that are difficult to generalize with traditional tools.
   * DocETL is adaptable across various domains, making it a versatile tool for processing medical records, legal documents, or scientific papers.
 
-5. Simplified Workflow Management
+5. **Simplified Workflow Management**
   * Managing workflows for unstructured data processing can be tedious and error-prone.
   * DocETL pipelines are modular and easy to configure, enabling seamless management of document ingestion, processing, and output generation.
 
-6. Enhanced Efficiency
+6. **Enhanced Efficiency**
   * Processing large volumes of documents manually is time-consuming and prone to errors.
   * By automating key aspects of document processing with its pipeline structure and LLM integration, DocETL reduces manual effort while ensuring consistent, high-quality results.
 
@@ -154,6 +154,29 @@ While DocETL excels in complex workflows, it can be overkill for simpler tasks, 
 ###### Apache Tika and AWS Textract
 
 Apache Tika and AWS Textract are better suited for straightforward workflows. Tika’s minimalistic approach is ideal for lightweight tasks, while Textract’s specialization in structured document processing allows users to achieve quick results without the complexity of a broader framework. These tools are more efficient when advanced features of DocETL are not required.
+
+### How Does DocETL Relate to COMS 4111 Concepts?
+
+#### 1. Data Modeling and Logical Design
+* **Concept from COMS 4111**: Understanding Entity-Relationship (ER) models and designing schemas for structured data.
+* **Relation to DocETL**:
+  * DocETL effectively maps unstructured text data (e.g., debate transcripts) into structured themes using LLMs, which can be seen as an automated logical design process.
+  * The pipeline’s ability to organize data into distinct themes mirrors the transformation of unstructured data into entities and attributes in an ER model.
+
+#### 2. SQL and Relational Query Processing
+* **Concept from COMS 4111**: Writing SQL queries, understanding joins, and executing group-by operations.
+* **Relation to DocETL**:
+  * DocETL’s intermediate stages, such as "Unnest Themes" and "Deduplicate and Merge Themes," simulate SQL-like operations such as flattening nested data structures and removing duplicates. These operations align with relational query processing in databases.
+
+#### 3. Query Optimization
+* **Concept from COMS 4111**: Optimizing query execution plans to improve efficiency and performance.
+* **Relation to DocETL**:
+  * By splitting large datasets into smaller, manageable components and only invoking LLMs where necessary, DocETL performs an optimization akin to minimizing costly operations in a query plan. This approach reduces costs (e.g., $0.29 to run) while preserving accuracy.
+
+#### 4. APIs and Integration
+* **Concept from COMS 4111**: Designing and using APIs to integrate applications with databases.
+* **Relation to DocETL**:
+  * DocETL acts as a bridge between unstructured data sources (e.g., text documents) and analytical applications. Its declarative pipelines provide an API-like interface for integrating LLM-powered and non-LLM operations seamlessly.
 
 ### Example: Cooking Social App
 

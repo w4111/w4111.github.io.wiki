@@ -19,7 +19,10 @@ Although SQLDIFF does solve a unique problem to Database comparison, it's scope 
 
 ** RedGate SQL Data Compare **  is a powerful enterprise tool that works for SQL Server. Data Compare does a multi-layered analysis that looks at table structures, column definitions, relationships between tables, stored procedures and security settings. Each element is examined to find the differences between two databases in a visual interface that shows exactly where the differences are. It goes beyond just comparing row by row per table and actually looks at the fundamental structure of the database. Of course, this is an enterprise tool so it's going to be significantly more robust than a small add-on like SQLite DIFF or an included functionality like SQL DIFF.
 
-The two examples highlight the type of alternatives to SQLite's SQLDIFF, on one hand you have small applications like SQLite DIFF that are a bit more robust and make it easier to spot differences in data. On the other hand, you have a fully-blown enterprise level tool that not only shows you the difference between table data but also goes ahead one step further and shows the full difference between internal table structure. 
+The two examples highlight the type of alternatives to SQLite's SQLDIFF, on one hand you have small applications like SQLite DIFF that are a bit more robust and make it easier to spot differences in data. On the other hand, you have a fully-blown enterprise level tool that not only shows you the difference between table data but also goes ahead one step further and shows the full difference between internal table structure. Most popular databases either have some form of built-in functionality like SQLDiff or have paid enterprise applications that do what SQLDiff does and more. Overall, database comparison tools all can point to differences in data, and the use case as always will determine the exact tool we choose. If we are just purely looking for differences in records than SQLDIFF is the most straightforward and easiest to work with, but if more functionality such as a analysis or visualization  is needed then it makes more sense to use a paid tool/feature.
+
+###SQLDIFF and 4111
+
 
 
 

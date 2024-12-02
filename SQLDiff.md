@@ -15,25 +15,20 @@ Developers often test new features in a developer database before changes are co
 ### Alternatives and Pros/Cons of SQLDIFF
 Although SQLDIFF does solve a unique problem to Database comparison, it's scope is quite limited as it is completely restricted to SQLite. Thus, we will analyze competitors in SQLite and for general databases. 
 
-**SQLite DIFF ** is essentially a paid version of SQLDIFF that is way more robust. Some key differences are 1) schema is also compared in addition to the data. So it's not just rows that are being compared but rather tables AND columns, Triggers, Views and Indexes. SQLite Diff gives a much more in-depth true comparison between two database files. 2) There is also a graphical component, changed/updated schema and data are displayed with yellow highlighting to show the difference between two files in a user interface. 
+* SQLite DIFF is essentially a paid version of SQLDIFF that is way more robust. Some key differences are 1) schema is also compared in addition to the data. So it's not just rows that are being compared but rather tables AND columns, Triggers, Views and Indexes. SQLite Diff gives a much more in-depth true comparison between two database files. 2) There is also a graphical component, changed/updated schema and data are displayed with yellow highlighting to show the difference between two files in a user interface. 
 
-** RedGate SQL Data Compare **  is a powerful enterprise tool that works for SQL Server. Data Compare does a multi-layered analysis that looks at table structures, column definitions, relationships between tables, stored procedures and security settings. Each element is examined to find the differences between two databases in a visual interface that shows exactly where the differences are. It goes beyond just comparing row by row per table and actually looks at the fundamental structure of the database. Of course, this is an enterprise tool so it's going to be significantly more robust than a small add-on like SQLite DIFF or an included functionality like SQL DIFF.
+* RedGate SQL Data Compare  is a powerful enterprise tool that works for SQL Server. Data Compare does a multi-layered analysis that looks at table structures, column definitions, relationships between tables, stored procedures and security settings. Each element is examined to find the differences between two databases in a visual interface that shows exactly where the differences are. It goes beyond just comparing row by row per table and actually looks at the fundamental structure of the database. Of course, this is an enterprise tool so it's going to be significantly more robust than a small add-on like SQLite DIFF or an included functionality like SQL DIFF.
 
 The two examples highlight the type of alternatives to SQLite's SQLDIFF, on one hand you have small applications like SQLite DIFF that are a bit more robust and make it easier to spot differences in data. On the other hand, you have a fully-blown enterprise level tool that not only shows you the difference between table data but also goes ahead one step further and shows the full difference between internal table structure. Most popular databases either have some form of built-in functionality like SQLDiff or have paid enterprise applications that do what SQLDiff does and more. Overall, database comparison tools all can point to differences in data, and the use case as always will determine the exact tool we choose. If we are just purely looking for differences in records than SQLDIFF is the most straightforward and easiest to work with, but if more functionality such as a analysis or visualization  is needed then it makes more sense to use a paid tool/feature.
 
 ### SQLDIFF and 4111
 
+* The core functionality of SQLDIFF is built upon the idea of set difference similar to EXCEPT, although in this case the set difference is comparing the whole database file as opposed to tables.
 
+* The actual matching mechanism SQLDIFF is using can be either the row ID of table or a primary key, SQLDIFF will compare the values of the rowid/primary key of records from both databases. As discussed in class, this ensures that the rows being matched are unique ensuring that the match is accurate. Once the SQLDIFF matches either the specified rowid/primary key from both records it will then check the contents of both records to determine a match. This approach applies the concept of record equivalence we discussed in class, where two records are compared field by field to determine if they truly contain the same information are indeed equivalent. In addition, concept of entity integrity is baked in because SQLDIFF assumes that each record will have a unique identifier. (Although records generally will have unique identifiers it is not always 100% true that records will have a primary key) 
 
+* ACID PRINCIPLES 
 
-* Explain the problem that it solves.
-* How does the technology solve the problem?
-* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
-* How it relates to concpts from 4111.  
-* **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
-
-Remember, the more detailed and thorough you contrast the technology with the topics in class the better.
-We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.
 
 ### Tutorial
 

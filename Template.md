@@ -29,6 +29,8 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 
 #### Example
 
+Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
+
 #### Tutorial
 
 Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.

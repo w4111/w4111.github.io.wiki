@@ -125,11 +125,11 @@ While DocETL excels in complex workflows, it can be overkill for simpler tasks, 
 
 Apache Tika and AWS Textract are better suited for straightforward workflows. Tika’s minimalistic approach is ideal for lightweight tasks, while Textract’s specialization in structured document processing allows users to achieve quick results without the complexity of a broader framework. These tools are more efficient when advanced features of DocETL are not required.
 
-#### Example: Cooking Social APP
+### Example: Cooking Social APP
 
 In this tutorial, we will build a data pipeline for your cooking social application that processes and optimizes interactions between users (chefs and eaters), surveys, posts, and reviews. This example demonstrates how DocETL can help streamline data extraction, processing, and interaction within your platform by using powerful transformation capabilities to handle complex user inputs and interactions.
 
-##### Step 1: Data Extraction
+#### Step 1: Data Extraction
 
 When chefs complete surveys, they provide details about their meal, such as:
 
@@ -144,7 +144,7 @@ When chefs complete surveys, they provide details about their meal, such as:
 
 Using DocETL, we create an extraction pipeline to gather this survey data. The extraction process includes parsing survey responses and structuring them into usable formats for later processing. DocETL’s data extraction operators will ensure the data is cleaned and normalized for consistent use.
 
-##### Step 2: Data Transformation
+#### Step 2: Data Transformation
 
 Once the survey data is extracted, it must be transformed into a usable format for the app. Here’s how this transformation works:
 
@@ -156,7 +156,7 @@ Once the survey data is extracted, it must be transformed into a usable format f
 
 - Post Formatting: DocETL’s operators allow for specific formatting of posts, ensuring that large amounts of data (e.g., menu items or dietary restrictions) are neatly organized and presented.
 
-##### Step 3: Data Validation and Optimization
+#### Step 3: Data Validation and Optimization
 
 To ensure accuracy and consistency, we use DocETL’s built-in validation tools. Here's how we apply it:
 
@@ -166,7 +166,7 @@ To ensure accuracy and consistency, we use DocETL’s built-in validation tools.
 
 This ensures that each post is complete and consistent before it appears on the platform.
 
-##### Step 4: Filtering and Post Interaction
+#### Step 4: Filtering and Post Interaction
 
 Users can search for posts based on a variety of filters, such as:
 
@@ -180,7 +180,7 @@ DocETL processes these filters to optimize search queries and ensure that users 
 
 Example: A user searching for "Keto" meals in "New York City" with "Gluten-Free" dietary restrictions will quickly retrieve matching posts.
 
-##### Step 5: Messaging System Integration
+#### Step 5: Messaging System Integration
 
 Once users find posts they are interested in, they can initiate conversations with chefs. DocETL can optimize and automate messaging workflows:
 
@@ -190,6 +190,6 @@ Once users find posts they are interested in, they can initiate conversations wi
 
 This automated messaging system uses DocETL to ensure that messages are formatted and delivered with minimal delay.
 
-#### Tutorial
+### Tutorial
 
 Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.

@@ -1,6 +1,6 @@
 Group Members:
 * ah4100 Robin Hwang
-  * wrote the template 
+  * wrote Problem and Tech's solution, Alternatives + Pro/Cons, 4111 Relevance
 * cr3157 Christian Romero
   * Wrote the problem, alternatives, and relationship with 4111
 

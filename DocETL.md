@@ -35,7 +35,7 @@ DocETL is a specialized system for LLM-powered data processing pipelines, focusi
 
 Apache Tika is an open-source library designed for metadata extraction and text parsing from a broad range of document formats, including PDFs, Word documents, images, and more. Its primary focus is content extraction, making it suitable for lightweight, straightforward workflows. Tika is particularly popular for its compatibility with Java and seamless integration into larger pipelines. However, it lacks advanced document processing features like contextual reasoning or multi-step workflow management. Tika is ideal for projects that need reliable extraction tools without extensive transformation capabilities.
 
-####AWS Textract
+#### AWS Textract
 
 AWS Textract is a cloud-native OCR tool optimized for extracting text, tables, and structured data from scanned or digital documents. It integrates deeply into the AWS ecosystem, enabling users to incorporate extracted data into AWS workflows and applications. Textract is effective for structured document analysis, such as invoices or forms, and supports scalable processing for large document volumes. However, it focuses primarily on structured data extraction and lacks the flexibility needed for unstructured or complex multi-step tasks. This makes Textract suitable for environments where AWS services are already in use and where scalability is key.
 

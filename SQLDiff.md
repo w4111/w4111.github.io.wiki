@@ -37,7 +37,7 @@ SQLite is a transactional database where all changes/queries are Atomic, Consist
 
 1. Isolation - This property ensures that SQLDIFF gets a stable, non-changing view of the two compared databases during the time it is reading records. Although databases are always being adjusted, isolation guarantees that when SQLDIFF is taking place both databases are non-changing for the time of the execution. Without isolation, SQLDIFF can't make an accurate comparison as records could potentially be changing dynamically.
 
-1. Durability - Conversely, SQLDIFF can help us confirm this concept by examining the differences between databases after a crash to see the differences in data. However, similar to above, durability does assure that the committed transactions are persistent giving us the current-most accurate state of the database regardless of failures and crashes of the compared databases.
+1. Durability - Conversely, SQLDIFF can help us confirm this concept by examining the differences between databases after a crash to see the differences in data. However, similar to above, durability does assure that the committed transactions are persistent giving us the current-most accurate state of the database regardless of failures and crashes of the compared databases. Allowing SQLDIFF to make the most accurate up-to-date reads regardless of crashes and failures. 
 
 So in turn, SQLDIFF is built on various ideas and concepts we have learned in class. These concepts ensure that the databases being compared will be accurate during the time of the application ensuring that SQLDIFF can also produce the necessary and correct results. 
 

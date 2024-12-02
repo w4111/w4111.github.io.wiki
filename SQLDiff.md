@@ -15,6 +15,12 @@ Developers often test new features in a developer database before changes are co
 ### Alternatives and Pros/Cons of SQLDIFF
 Although SQLDIFF does solve a unique problem to Database comparison, it's scope is quite limited as it is completely restricted to SQLite. Thus, we will analyze competitors in SQLite and for general databases. 
 
+**SQLite DIFF ** is essentially a paid version of SQLDIFF that is way more robust. Some key differences are 1) schema is also compared in addition to the data. So it's not just rows that are being compared but rather tables AND columns, Triggers, Views and Indexes. SQLite Diff gives a much more in-depth true comparison between two database files. 2) There is also a graphical component, changed/updated schema and data are displayed with yellow highlighting to show the difference between two files in a user interface. 
+
+** RedGate SQL Data Compare **  is a powerful enterprise tool that works for SQL Server. Data Compare does a multi-layered analysis that looks at table structures, column definitions, relationships between tables, stored procedures and security settings. Each element is examined to find the differences between two databases in a visual interface that shows exactly where the differences are. It goes beyond just comparing row by row per table and actually looks at the fundamental structure of the database. Of course, this is an enterprise tool so it's going to be significantly more robust than a small add-on like SQLite DIFF or an included functionality like SQL DIFF.
+
+The two examples highlight the type of alternatives to SQLite's SQLDIFF, on one hand you have small applications like SQLite DIFF that are a bit more robust and make it easier to spot differences in data. On the other hand, you have a fully-blown enterprise level tool that not only shows you the difference between table data but also goes ahead one step further and shows the full difference between internal table structure. 
+
 
 
 * Explain the problem that it solves.

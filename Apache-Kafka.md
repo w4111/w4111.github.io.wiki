@@ -39,14 +39,17 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 # Relating Kafka to COMS4111
 ## API
 In class, we talked about API and how servers interact with clients. Kafka also has servers and clients interact through TCP network protocol, but in contrast, it operates in a distributed manner. More specifically, the servers in Kafka run as a cluster, which is distributed among data centers and cloud. In the traditional server machine described in class, there might be potential concern regarding the scalability and fault-tolerability. However, the servers in Kafka are partitioned and replicated across different machines and cloud, such that it is highly scalable and fault-tolerant.
+![](https://kafka.apache.org/images/streams-and-tables-p1_p4.png)
+Figure. Overview of Kafka API
 
 ## Transaction and ACID Guarantees
+
+Kafka uses a log-based architecture and uses the concept of events to indicate that something happened. An event in kafka contains a key, value, and timestamp. For example, an event A can have key “Alice”, value “Made a payment of $200 to Bob”, and timestamp “6/25/2020 at 2:06 PM”.  Kafka also maintains a log that records events. In Kafka, it utilizes the concept of topic as the “log” to store ordered collections of events in a durable way. 
+
 There are two main characters of clients, the producers and the consumers. The producers are client applications that write events to Kafka, and consumers are the ones that read and process events from Kafka. Kafka is designed to ensure that these transactions between producers and consumers with the server meets the ACID guarantees that were described in class. They include atomicity, in which the user never sees in-between transaction state, and only sees transaction effects once committed. We also mentioned durability, such that if a transaction commits, its effect must persist. Furthermore, Kafka also ensures isolation, such that from a transaction’s point of view, it is the only transaction running.
 
 ![](https://github.com/amdjli557/comsw4111Files/blob/main/IMG_0797.jpg)
-Figure. Overview of Kafka
-
-Kafka uses the concept of events to indicate that something happened. An event in kafka contains a key, value, and timestamp. For example, an event A can have key “Alice”, value “Made a payment of $200 to Bob”, and timestamp “6/25/2020 at 2:06 PM”.  Kafka also maintains a log that records events. In Kafka, it utilizes the concept of topic as the “log” to store ordered collections of events in a durable way. 
+Figure. Overview of Kafka architecture
 
 ## Recovery
 In class, we talked about several scenarios of crashes and we want to ensure the proper recovery of the DBMS. Kafka ensures that the data to be processed and delivered to the consumers once and only once, even under crashes. Below, we will discussed crash and recovery scenarios under the assumption of a perfect broker (a layer of topics in Kafka). 

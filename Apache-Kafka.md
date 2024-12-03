@@ -59,6 +59,7 @@ The design of the Kafka system needs to know what has been processed and read. T
 In class, when we discussed recovery, we compared the different resulting scenarios of failure dependent on the transaction operation order and the timing of crashes and how the corresponding recovery method depends on these scenarios. Kafka’s design of ensuring durability on consumer’s perspective is also optimized based on the aforementioned considerations. 
 
 As discussed, in Kafka, a consumer reads and processes messages published by producers with recorded positions in the log. There are a few orders of operation:
+
 1.) read message, saves position in log, and process message
 In the first order of operation, if a crash happens after saving its position and before saving the output of message processing, then the backup process (because there are replica) that took over after crash might start at the new position even though the output of the last processed message is not fully saved
 
@@ -74,7 +75,7 @@ As mentioned before, another way that Kafka ensures durability is through replic
 
 ## Concurrency Control
 In class, we discussed the concept of concurrency control, in which we do not want to overshare operation capabilities between different transactions that will eventually violate the ACID guarantee. In Kafka, consumers can read from different partitions, but can only send write requests to the leader. After the write requests are completed, the result is updated to every follower. Moreover, a message is only considered “committed” if it has finished replicating to all followers, which ensures the atomicity guarantee, for either all happened, or none happened. This way, different consumers reading from different followers will obtain the same data, and the users only sees committed data. The durability guarantee is also met, because committed messages are never lost due to the replications.
-
+###
 
 ### Tutorial
 

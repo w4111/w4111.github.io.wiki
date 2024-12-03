@@ -1,8 +1,8 @@
 Group Members:
 * ah4100 Robin Hwang
   * wrote Problem and Tech's solution, Alternatives + Pro/Cons, 4111 Relevance
-* cr3157 Christian Romero
-  * Wrote the ****
+* cr2157 Christian Romero
+  * Wrote the tutorial
 
 
 ## Name of the Technology/Tool

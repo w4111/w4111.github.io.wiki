@@ -71,15 +71,15 @@ In class, when we discussed recovery, we compared the different resulting scenar
 
 As discussed, in Kafka, a consumer reads and processes messages published by producers with recorded positions in the log. There are a few orders of operation:
 
-1.) read message -> saves position in log -> process message
+1.) read message -> saves position in log -> (_crash_) process message
 
 In the first order of operation, if a crash happens after saving its position and before saving the output of message processing, then the backup process (because there are replica) that took over after crash might start at the new position even though the output of the last processed message is not fully saved
 
-2.) read message -> process message -> save position in log
+2.) read message -> process message -> (_crash_) save position in log
 
 In the second order of operation, if a crash happens after processing the message, but before saving the position in the log, and the backup process takes over, the new process will re-process the message.
 
-As a solution, Kafka bundles the consumer position with the output of the processed data together as a transaction to the output topic, such that in case of a crash, the transaction is aborted, so both the processed data and position will be reverted. This solution ensures the durability of data, because it completes what is promised to users. A pictorial representation is shown below.
+**Kafka's solution** bundles the consumer position with the output of the processed data together as a transaction to the output topic, such that in case of a crash, the transaction is aborted, so both the processed data and position will be reverted. This solution ensures the durability of data, because it completes what is promised to users. A pictorial representation is shown below.
 
 ![](https://github.com/amdjli557/comsw4111Files/blob/main/IMG_C53E32264563-1.jpeg)
 

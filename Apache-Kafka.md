@@ -3,6 +3,12 @@
   * The key challenges
   * How did Kafka solve the problem
   * Tutorial: A client streaming data using Kafka API
+* ajl2315 Amanda Li
+  * Relating Kafka to W4111
+  * API
+  * Transaction
+  * Recovery
+  * Concurrency Control
 
 # The Problem and Solution
 

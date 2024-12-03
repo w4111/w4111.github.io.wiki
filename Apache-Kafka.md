@@ -32,7 +32,7 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 
 # Relating Kafka to COMS4111
 In class, we talked about API and how servers interact with clients. Kafka also has servers and clients interact through TCP network protocol, but in contrast, it operates in a distributed manner. More specifically, the servers in kafka run as a cluster, which is distributed among data centers and cloud. In the traditional server machine described in class, there might be potential concern regarding the scalability and fault-tolerability. However, the servers in Kafka are partitioned and replicated across different machines and cloud, such that it is highly scalable and fault-tolerant.
-
+![](https://github.com/amdjli557/comsw4111Files/blob/main/IMG_0797.jpg)
 Figure. Overview of Kafka
 
 There are two main characters of clients, the producers and the consumers. The producers are client applications that write events to Kafka, and consumers are the ones that read and process events from Kafka. Kafka is designed to ensure that these transactions between producers and consumers with the server meets the ACID guarantees that were described in class. They include atomicity, in which the user never sees in-between transaction state, and only sees transaction effects once committed. We also mentioned durability, such that if a transaction commits, its effect must persist. Furthermore, Kafka also ensures isolation, such that from a transaction’s point of view, it is the only transaction running.

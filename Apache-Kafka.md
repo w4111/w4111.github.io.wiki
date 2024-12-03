@@ -39,7 +39,7 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 # Relating Kafka to COMS4111
 ## API
 In class, we talked about API and how servers interact with clients. Kafka also has servers and clients interact through TCP network protocol, but in contrast, it operates in a distributed manner. More specifically, the servers in Kafka run as a cluster, which is distributed among data centers and cloud. In the traditional server machine described in class, there might be potential concern regarding the scalability and fault-tolerability. However, the servers in Kafka are partitioned and replicated across different machines and cloud, such that it is highly scalable and fault-tolerant.
-![](https://kafka.apache.org/images/streams-and-tables-p1_p4.png)
+![](https://github.com/amdjli557/comsw4111Files/blob/main/IMG_2D73F204B74C-1.jpeg)
 Figure. Overview of Kafka API
 
 ## Transaction and ACID Guarantees

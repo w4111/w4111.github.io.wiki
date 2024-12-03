@@ -2,7 +2,7 @@ Group Members:
 * ah4100 Robin Hwang
   * wrote Problem and Tech's solution, Alternatives + Pro/Cons, 4111 Relevance
 * cr3157 Christian Romero
-  * Wrote the problem, alternatives, and relationship with 4111
+  * Wrote the ****
 
 
 ## Name of the Technology/Tool

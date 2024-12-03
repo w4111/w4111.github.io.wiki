@@ -211,6 +211,6 @@ As new reviews are submitted, the chef's profile tags are updated in real-time, 
 For example, a chef initially tagged as "Authentic Dumpling Master" may later gain additional tags like "Keto-Friendly Specialist" or "Outstanding Presentation" based on new reviews. This ensures the profile continuously evolves and accurately represents the chef's skills and specialties.
 
 ### Tutorial
-(![map operation](https://drive.google.com/file/d/18fboMzfWsN57E0qCnPWAvgkytK3jf4FQ/view?usp=sharing))
+(![map operation](https://github.com/zeyiiiii/docETL_images/blob/main/map.png))
 
 Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.

@@ -31,41 +31,48 @@ Remember, the more detailed and thorough you contrast the technology with the to
 We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.
 
 # Relating Kafka to COMS4111
+##API
 In class, we talked about API and how servers interact with clients. Kafka also has servers and clients interact through TCP network protocol, but in contrast, it operates in a distributed manner. More specifically, the servers in kafka run as a cluster, which is distributed among data centers and cloud. In the traditional server machine described in class, there might be potential concern regarding the scalability and fault-tolerability. However, the servers in Kafka are partitioned and replicated across different machines and cloud, such that it is highly scalable and fault-tolerant.
+
+##Transaction and ACID Guarantees
+There are two main characters of clients, the producers and the consumers. The producers are client applications that write events to Kafka, and consumers are the ones that read and process events from Kafka. Kafka is designed to ensure that these transactions between producers and consumers with the server meets the ACID guarantees that were described in class. They include atomicity, in which the user never sees in-between transaction state, and only sees transaction effects once committed. We also mentioned durability, such that if a transaction commits, its effect must persist. Furthermore, Kafka also ensures isolation, such that from a transaction’s point of view, it is the only transaction running.
+
 ![](https://github.com/amdjli557/comsw4111Files/blob/main/IMG_0797.jpg)
 Figure. Overview of Kafka
 
-There are two main characters of clients, the producers and the consumers. The producers are client applications that write events to Kafka, and consumers are the ones that read and process events from Kafka. Kafka is designed to ensure that these transactions between producers and consumers with the server meets the ACID guarantees that were described in class. They include atomicity, in which the user never sees in-between transaction state, and only sees transaction effects once committed. We also mentioned durability, such that if a transaction commits, its effect must persist. Furthermore, Kafka also ensures isolation, such that from a transaction’s point of view, it is the only transaction running.
-
 Kafka uses the concept of events to indicate that something happened. An event in kafka contains a key, value, and timestamp. For example, an event A can have key “Alice”, value “Made a payment of $200 to Bob”, and timestamp “6/25/2020 at 2:06 PM”.  Kafka also maintains a log that records events. In Kafka, it utilizes the concept of topic as the “log” to store ordered collections of events in a durable way. 
 
-In class, we talked about several scenarios of crashes and we want to ensure the proper recovery of the DBMS. Kafka ensures that the data to be processed and delivered to the consumers once and only once, even under crashes. 
+##Recovery
+In class, we talked about several scenarios of crashes and we want to ensure the proper recovery of the DBMS. Kafka ensures that the data to be processed and delivered to the consumers once and only once, even under crashes. Below, we will discussed crash and recovery scenarios under the assumption of a perfect broker (a layer of topics in Kafka). 
 
-Under the assumption of a perfect broker (a layer of topics in Kafka), Kafka ensures that once a message published by the producer is committed, it will not be lost. For example, there could be a network error that happens after a producer publishes a message, and the producer cannot be sure whether the error happened before or after committing the message. In this scenario, there are two potential solutions:
+###From the producer's point of view
 
-The message can be resent to the server, however, there could be potential duplication in the case the the network error occurred after the commitment of the message
-Kafka’s solution
+Kafka ensures that once a message published by the producer is committed, it will not be lost. For example, there could be a network error that happens after a producer publishes a message, and the producer cannot be sure whether the error happened before or after committing the message. In this scenario, there are two potential solutions:
+
+1.) The message can be resent to the server, however, there could be potential duplication in the case the the network error occurred after the commitment of the message
+**2.) Kafka’s solution**
 In Kafka, each producer is assigned with an ID by the broker, and every message is associated with a sequence number. Thus, the broker can check if the message was delivered from the producer by deduplication using the sequence number. Moreover, to ensure durability, the message sent by the producer is saved in multiple topic partitions, as mentioned earlier, and to ensure atomicity, Kafka ensures that either all messages are successfully sent or none are.
 
-From a consumer’s perspective, it needs to know what has been processed and read. This relates to the serializability concept discussed in class: we do not want reads and processes of data that violate the isolation guarantee that in turn violates durability. Thus, in Kafka, each consumer has a log and position. The consumer’s operations are also replicated, in which each replica also has the same log and position to further ensure durability, in case one of the replicas fails. 
+###From a consumer’s point of view 
+The design of the Kafka system needs to know what has been processed and read. This relates to the serializability concept discussed in class: we do not want reads and processes of data that violate the isolation guarantee that in turn violates durability. Thus, in Kafka, each consumer has a log and position. The consumer’s operations are also replicated, in which each replica also has the same log and position to further ensure durability, in case one of the replicas fails. 
 
 In class, when we discussed recovery, we compared the different resulting scenarios of failure dependent on the transaction operation order and the timing of crashes and how the corresponding recovery method depends on these scenarios. Kafka’s design of ensuring durability on consumer’s perspective is also optimized based on the aforementioned considerations. 
 
 As discussed, in Kafka, a consumer reads and processes messages published by producers with recorded positions in the log. There are a few orders of operation:
-read message, saves position in log, and process message
+1.) read message, saves position in log, and process message
 In the first order of operation, if a crash happens after saving its position and before saving the output of message processing, then the backup process (because there are replica) that took over after crash might start at the new position even though the output of the last processed message is not fully saved
 
-read message, process message, save position in log
+2.) read message, process message, save position in log
 In the second order of operation, if a crash happens after processing the message, but before saving the position in the log, and the backup process takes over, the new process will re-process the message.
-
-
 
 As a solution, Kafka bundles the consumer position with the output of the processed data together as a transaction to the output topic, such that in case of a crash, the transaction is aborted, so both the processed data and position will be reverted. This solution ensures the durability of data, because it completes what is promised to users. A pictorial representation is shown below.
 
+![](https://github.com/amdjli557/comsw4111Files/blob/main/IMG_C53E32264563-1.jpeg)
 
-
+###Data Replication
 As mentioned before, another way that Kafka ensures durability is through replication. The servers in Kafka are stored across georegions and data centers, and each topic partition is replicated across brokers. Kafka manages these replicates in a hierarchical manner. For each partition there is a leader replica and a number of follower replicas. The leader handles all read and write requests for that partition, and the followers will hold a replica of that partition, it should theoretically be identical to the leader. This guarantees that the message is not lost as long as at least 1 follower exists. In the case that a leader fails, a new leader is elected amongst the followers.
 
+##Concurrency Control
 In class, we discussed the concept of concurrency control, in which we do not want to overshare operation capabilities between different transactions that will eventually violate the ACID guarantee. In Kafka, consumers can read from different partitions, but can only send write requests to the leader. After the write requests are completed, the result is updated to every follower. Moreover, a message is only considered “committed” if it has finished replicating to all followers, which ensures the atomicity guarantee, for either all happened, or none happened. This way, different consumers reading from different followers will obtain the same data, and the users only sees committed data. The durability guarantee is also met, because committed messages are never lost due to the replications.
 
 

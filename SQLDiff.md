@@ -43,15 +43,11 @@ So in turn, SQLDIFF is built on various ideas and concepts we have learned in cl
 
 ### Tutorial
 
-**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
+You must download sqldiff through [here](https://sqlite.org/download.html) and extract
 
-#### Example
+[Google Colab Tutorial](https://colab.research.google.com/drive/1ZpaUzj_PUiYeeHx7nupxZ279rLzO_y9q?usp=sharing)
 
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application.  The example and tutorial must be original.
 
-#### Tutorial
-
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
 ***
 
 ***

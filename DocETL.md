@@ -216,6 +216,13 @@ For example, a chef initially tagged as "Authentic Dumpling Master" may later ga
 We choose to use the Playground UI. Here is the tutorial of how to set up the playground.
 
 [[UI Playground](https://ucbepic.github.io/docetl/playground/)](https://ucbepic.github.io/docetl/playground/)
+Here should be the home page once you connect to the playground.
+![home](https://github.com/zeyiiiii/docETL_images/blob/main/home.png)
+
+Once you finish building the pipelines, clicking on the top right run button and results will be generated.
+
+However, we encountered a problem which might be related to the server side, so we didn't get our results. (will post an issue in docETL repo).
+![error](https://github.com/zeyiiiii/docETL_images/blob/main/error.png)
 
 
 

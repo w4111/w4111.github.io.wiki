@@ -38,6 +38,7 @@ Add links to tutorial pages here.  When you add a new page, [you should follow t
 * [[DocETL]]
 * [[Ibis]]
 * [[Steampipe]]
+* [Google's SQL Pipe Syntax](https://github.com/w4111/w4111.github.io/wiki/Google's-SQL-Pipe-Syntax)
 * [[Your Technology Here]]
 
 

@@ -10,7 +10,7 @@
   * Recovery
   * Concurrency Control
 * zz3306 Lucas Zheng
-  * Alternatives
+  * Alternatives (RabbitMQ; Amazon Kinesis; Apache Pulsar; ActiveMQ; Redis Streams)
   * Pros and cons of the technology compared with alternatives
   * What makes Kafka unique
 
@@ -208,7 +208,7 @@ RabbitMQ is a traditional message broker that uses a queue-based architecture. I
 
 ---
 
-## Amazon Kinesis
+## Amazon Kinesis 
 **Overview:**  
 Amazon Kinesis is a fully managed cloud service for real-time data streaming, tightly integrated into the AWS ecosystem.
 

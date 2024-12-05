@@ -181,7 +181,7 @@ We run the query with the same selectivity as query 2 above and add a inner join
 
 <br>
 
-##### Dynamic Programming for selecting query Path
+##### 3 - Dynamic Programming for selecting query Path
 
 <br>
 

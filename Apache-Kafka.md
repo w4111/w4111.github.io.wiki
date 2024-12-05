@@ -10,7 +10,9 @@
   * Recovery
   * Concurrency Control
 * zz3306 Lucas Zheng
-alternatives, and what are the pros and cons of the technology compared with alternatives? (what makes it unique?)
+  * Alternatives
+  * Pros and cons of the technology compared with alternatives
+  * What makes Kafka unique
 
 # The Problem and Solution
 

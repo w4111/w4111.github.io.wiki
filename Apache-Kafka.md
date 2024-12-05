@@ -167,7 +167,6 @@ except KeyboardInterrupt:
 finally:
     consumer.close()  # Remember to close connection to release resources
 ```
-
 ---
 
 ### **Example Message and Application Output**  
@@ -184,6 +183,51 @@ Received: 42, Processed: 43
 Received: 100, Processed: 101  
 Received: 23, Processed: 24  
 ```
+
+
+## **Tutorial 2: Producing Streaming Data Using Kafka API**
+
+### What This Tutorial Does:  
+Setting up a Kafka producer to publish data to a Kafka topic. This producer will send a stream of messages, which can then be consumed by Kafka consumers.
+
+---
+
+### **Step 1: Install confluent-kafka in Python**  
+_You will need to install the `confluent-kafka` package in your Python environment to get started._  
+```bash
+pip install confluent-kafka
+
+
+### **Step 2: Set up a Producer
+A Kafka producer is used to send data to a Kafka topic. This data is then available for consumers to retrieve.
+
+
+```python
+
+```
+
+```python
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ---
 
 # Alternatives/ Pros & Cons / Uniqueness of Kafka

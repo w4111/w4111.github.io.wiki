@@ -221,7 +221,7 @@ def delivery_report(err, msg):
 ```
 
 
-### **Step 3: Produce Messages to a Topic **
+### Step 3: Produce Messages to a Topic 
 The topic is where the producer sends data. Topics can have one or more partitions, and Kafka automatically assigns each message to a partition.
 
 ```python
@@ -240,7 +240,7 @@ for message in messages:
 ```
 
 
-### **Step 4: Run and Verify the Producer **
+### Step 4: Run and Verify the Producer 
 Run the producer script to publish messages to the topic.
 ```bash
 python kafka_producer.py

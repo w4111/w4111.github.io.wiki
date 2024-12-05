@@ -5,10 +5,8 @@ List the UNI and names of your team members, and what each person contributed in
 
 * vd2468 Vishal Dubey
   * wrote the template 
-* ab1234 Alagash Brew
-  * Wrote the problem, alternatives, and relationship with 4111
-* yz9876 Yats Zee
-  * clarified second step in tutorial with a code snippet
+* vv2372 Vineeth Vajipey
+  * banana
 
 ## Name of the Technology/Tool
 

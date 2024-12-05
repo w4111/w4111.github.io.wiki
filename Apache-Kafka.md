@@ -196,28 +196,76 @@ Setting up a Kafka producer to publish data to a Kafka topic. This producer will
 _You will need to install the `confluent-kafka` package in your Python environment to get started._  
 ```bash
 pip install confluent-kafka
+```
 
 
-### **Step 2: Set up a Producer
+### **Step 2: Set up a Producer**
 A Kafka producer is used to send data to a Kafka topic. This data is then available for consumers to retrieve.
 
+```python
+from confluent_kafka import Producer
+
+# Set up Kafka producer configuration
+producer_conf = {
+    'bootstrap.servers': 'YOUR_BROKER'  # Replace with your Kafka broker address
+}
+producer = Producer(producer_conf)
+
+# Callback to confirm delivery status
+def delivery_report(err, msg):
+    if err:
+        print(f"Message delivery failed: {err}")
+    else:
+        print(f"Message delivered to {msg.topic()} [{msg.partition()}]")
+```
+
+
+### **Step 3: Produce Messages to a Topic **
+The topic is where the producer sends data. Topics can have one or more partitions, and Kafka automatically assigns each message to a partition.
 
 ```python
+topic = 'YOUR_TOPIC'
+
+# Produce a set of messages to the topic
+messages = [42, 100, 23, 'invalid', 84]  # Example data to produce
+for message in messages:
+    try:
+        producer.produce(topic, str(message), callback=delivery_report)
+        producer.flush()  # Ensures the message is sent to the broker
+        print(f"Produced message: {message}")
+    except Exception as e:
+        print(f"Failed to produce message: {message}, Error: {e}")
 
 ```
 
-```python
 
+### **Step 4: Run and Verify the Producer **
+Run the producer script to publish messages to the topic.
+```bash
+python kafka_producer.py
 ```
 
+###** Example of Output**
+If the producer sends the following messages:
+42  
+100  
+23  
+invalid  
+84  
 
-
-
-
-
-
-
-
+The output will show:
+```less
+Produced message: 42  
+Message delivered to YOUR_TOPIC [0]  
+Produced message: 100  
+Message delivered to YOUR_TOPIC [0]  
+Produced message: 23  
+Message delivered to YOUR_TOPIC [0]  
+Produced message: invalid  
+Message delivered to YOUR_TOPIC [0]  
+Produced message: 84  
+Message delivered to YOUR_TOPIC [0]  
+```
 
 
 

@@ -10,6 +10,7 @@
   * Recovery
   * Concurrency Control
 * zz3306 Lucas Zheng
+  * Tutorial 2: Producing Streaming Data Using Kafka API (Follows after Tutorial: A client streaming data using Kafka API)
   * Alternatives (RabbitMQ; Amazon Kinesis; Apache Pulsar; ActiveMQ; Redis Streams)
   * Pros and cons of the technology compared with alternatives
   * What makes Kafka unique
@@ -247,11 +248,14 @@ python kafka_producer.py
 
 ###** Example of Output**
 If the producer sends the following messages:
+```less
 42  
 100  
 23  
 invalid  
 84  
+```
+
 
 The output will show:
 ```less

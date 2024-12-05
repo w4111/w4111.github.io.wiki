@@ -105,6 +105,130 @@ Here is a short tutorial that both shows the speedup from Pandas to Modin, in th
 
  Note that the diseases.csv file may need to be replaced if the Colab file is opened in a new runtime. The file was too large to attach to the GitHub, so feel free to reach out if needed, and I can provide the CSV file for testing as well! To recreate, the rows are: Disease_ID, Name, and Category. A smaller version of the CSV file is attached in the REPO, but this example may be too small to see major differences in runtime betewen Pandas and Modin.
 
+#### Selinger Optimizer and Modin
+For large datasets, vanilla python will throw out of memory error if the dataset is larger than available memory. Modin circumvents this problem by spilling over to disk. This is called object spilling. Hence based on the principles taught in class, we can assume that the highest cost of most operations is limited to disk access. We can now test out concepts we learned related to query optimization to Modin (since the highest cost now is disk access) <br>
+This provides us with the opportunity to study various query plans on big data. Specifically, we will try to apply Selinger optimizer principles to Modin Dataframes and check the results. <br>
+
+To get concrete results we have to force our dataframe to spill over to disk. This is not possible to do on google colab so you will have to follow this tutorial on your on system. I am using linux with kernel 6.12.1-arch1-1 and KDE plasma (plasmashell 6.2.4) as desktop environment (these factors matter as we shall soon see).<br>
+
+Modin can be used with Dask, Ray or MPI.<br>
+I will be using modin in combination with **Ray**, here is the reason other choices were discarded:
+1. Triggering spillover on Modin + Dask is complicated, details to make this work is not pertinent to concepts discussed in class.
+1. Setting up MPI has way many caveats compared ray which were not pertinent to the concepts discussed in class so we skip this out.
+
+Lets start out by importing necessary libraries <br>
+![image](https://github.com/user-attachments/assets/b088dd0f-ff7a-4673-8ef6-c276f88e962a)
+
+You may be tempted to use dataframe with 10+ GBs, however since this data is written to disk, I recommend reducing the object pool size limit on ray itself, which will force the objects onto disk. Moreover, since there are other applications active on the system, your operating system may shut down the notebook seeing its rapid occupation of ram. In my case plasmashell terminated my instance before spillover could start (If you are using other operating systems/desktop environments your system may react differently). Hence, placing a limit on Ray itself should help trigger spillover. Alternatively, you can use a virtual machine without a desktop environment. <br>
+
+Lets set up Ray instance. Notice that we provide a directory to store Ray spillover objects. You can provide a custom directory, else Ray will store it in a default location based on your operating system.<br>
+![image](https://github.com/user-attachments/assets/3d40612a-b860-41c5-b305-20b950d1c93d)
+<br>
+Now lets create Dataframes which will spill to disk. <br>
+![image](https://github.com/user-attachments/assets/6b47e669-e48f-4844-8c80-bdd59cd66529)
+![image](https://github.com/user-attachments/assets/af0813a3-dfb6-458e-b3d3-0ac7387abb1f)
+
+
+You should see Rays message that spillover has occurred. You can check on your disk directory that you selected to see that Ray has started storing objects there <br>
+![image](https://github.com/user-attachments/assets/4ce4e0b0-0cb1-4367-9f65-6c41d494e775)
+![image](https://github.com/user-attachments/assets/724bf78d-efbd-4820-ac95-dc97f17ad374)
+
+We will review following concepts related to Selinger Optimization using Modin:<br>
+1. Push selectivity down
+1. Avoid Cross Joins
+1. Dynamic Programming for selecting query Path
+
+##### 1 - Push selectivity down
+
+We will consider below query. 
+
+<query plans picture 1>
+
+Based on Selinger Optimizer principles, we expect that query 2 would be faster than query 1. <br>
+![image](https://github.com/user-attachments/assets/2103f1ed-1109-4a78-8ea5-17845705eaae)
+![image](https://github.com/user-attachments/assets/790305c5-4b54-487c-85c8-59acdfec0aed)
+
+We see that the system was not even able to complete because it would require around 4TB of data to compute the cross product followed by selectivity. (This is because for each row in df1 we need around 1 TB of space for df2) <br>
+![image](https://github.com/user-attachments/assets/f6c02168-d258-4b77-b2cc-c22f450f7861)
+<br>
+We observe that using query 2, we are not only able to compute the result, but we do in within a minute. <br>
+
+Now consider below 2 query plans for the same query: <br>
+< query plans picture 2 >
+
+Using Selinger optimizer principles we expect query 2 to be faster than query 1. <br>
+
+![image](https://github.com/user-attachments/assets/0b5a318d-539e-49ab-b7b1-edf72200c0bf)
+
+
+We observe it took more than 2 minutes for the query plan 1 to complete <br>
+
+![image](https://github.com/user-attachments/assets/d8e88c92-8646-405e-befc-26f1c7e6634a)
+
+
+On the other hand query plan 2 was able to complete in less than 30 seconds. <br>
+
+
+
+##### 2 - Avoid cross product
+<br>
+
+![image](https://github.com/user-attachments/assets/8cbce5b3-90fb-4630-8899-ea0ef77cb39c)
+
+<br>
+
+We run the query with the same selectivity as query 2 above and add a inner join step. We observe that it is faster then taking cross product.
+
+<br>
+
+##### Dynamic Programming for selecting query Path
+
+<br>
+
+Consider that we want to run the following query:
+<Picture detailing the query>
+
+<br>
+
+A naive approch would be something like below
+![image](https://github.com/user-attachments/assets/7396de74-c7a1-4781-839e-f7ad7a6289a4)
+![image](https://github.com/user-attachments/assets/ca4ff1f2-5e8b-4862-88fe-618f2ed5fe08)
+
+<br>
+
+We observe that Ray ran into a memory error. Is is mostly likely due to the computation of inner product between df1 and df2.
+
+<br>
+Lets try to create a query plan based on Selinger Optimizer.
+<br>
+Selinger optimizer's dynamic programming alogirthm requires some statistics to calculate the best query plan. In our case we use the following function as our cost estimation. (In a real world scenario replace this with some statistic based on the dataframes in question). In our case we know that there is only one match for df[1] == 101. rest of the distribution is random. We use this fact to create our cost estimation function.
+<br>
+
+![image](https://github.com/user-attachments/assets/64aaa782-5b53-40b1-8154-6ba34819c7c1)
+
+<br>
+Now consider the implementation of Selinger optimizer's dynamic programming algorithm
+<br>
+
+![image](https://github.com/user-attachments/assets/3096e3eb-2314-4f02-a7b9-b05f39cd482a)
+![image](https://github.com/user-attachments/assets/66dceee1-322d-407e-9946-16f44bd3affe)
+
+<br>
+
+Running the query plan suggested by this optimizer:
+
+<br>
+
+![image](https://github.com/user-attachments/assets/c52ecf2a-fcd3-48b1-9b4a-dbd01680d4e2)
+<br>
+
+We observe that we are now able to run the query without running into any memory issues
+<br>
+Note: The reason we do a df.head() call after every query is because modin starts computing the dataframes only after an actual call to the dataframe is done. Otherwise only the semantics of the dataframe is calculated.
+<br>
+Conclusion: Since Modin does not have a query optimizer like a sql database, we need to me mindful while doing joins on large datasets. Some joins which may seem impossible to execute on a single node can be executed if we plan our query properly. To this extend, concepts from Selinger Optimizer prove really helpful.
+
+
 ### Sources
 1. [Modin Documentation](https://modin.readthedocs.io/en/latest/getting_started/why_modin/modin_vs_dask_vs_koalas.html#)  
 2. [Dask Documentation](https://docs.dask.org/en/stable/user-interfaces.html)  

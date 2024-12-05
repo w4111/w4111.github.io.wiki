@@ -246,7 +246,7 @@ Run the producer script to publish messages to the topic.
 python kafka_producer.py
 ```
 
-###** Example of Output**
+Example of Output
 If the producer sends the following messages:
 ```less
 42  
@@ -270,16 +270,6 @@ Message delivered to YOUR_TOPIC [0]
 Produced message: 84  
 Message delivered to YOUR_TOPIC [0]  
 ```
-
-
-
-
-
-
-
-
-
-
 ---
 
 # Alternatives/ Pros & Cons / Uniqueness of Kafka

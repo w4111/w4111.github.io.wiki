@@ -3,7 +3,7 @@
 Up to five students can be part of a team that contributes to a page.
 List the UNI and names of your team members, and what each person contributed in sufficient detail that the staff can identify your contributions.
 
-* ew2493 Eugene Wu
+* vd2468 Vishal Dubey
   * wrote the template 
 * ab1234 Alagash Brew
   * Wrote the problem, alternatives, and relationship with 4111

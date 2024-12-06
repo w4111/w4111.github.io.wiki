@@ -232,9 +232,9 @@ Running the query plan suggested by this optimizer:
 <br>
 
 We observe that we are now able to run the query without running into any memory issues
-<br>
+<br> <br>
 Note: The reason we do a df.head() call after every query is because modin starts computing the dataframes only after an actual call to the dataframe is done. Otherwise only the semantics of the dataframe is calculated.
-<br>
+<br> <br>
 Conclusion: Since Modin does not have a query optimizer like a sql database, we need to me mindful while doing joins on large datasets. Some joins which may seem impossible to execute on a single node can be executed if we plan our query properly. To this extend, concepts from Selinger Optimizer prove really helpful.
 
 

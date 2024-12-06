@@ -116,12 +116,12 @@ To get concrete results we have to force our dataframe to spill over to disk. Th
 Modin can be used with Dask, Ray or MPI.<br>
 I will be using modin in combination with **Ray**, here is the reason other choices were discarded:
 1. Triggering spillover on Modin + Dask is complicated, details to make this work is not pertinent to concepts discussed in class.
-1. Setting up MPI has way many caveats compared ray which were not pertinent to the concepts discussed in class so we skip this out.
+1. Setting up MPI has lot many caveats compared to ray which were not pertinent to the concepts discussed in class, so we skip this out.
 
-Lets start out by importing necessary libraries <br>
+Let's start out by importing necessary libraries <br>
 ![image](https://github.com/user-attachments/assets/b088dd0f-ff7a-4673-8ef6-c276f88e962a)
 
-You may be tempted to use dataframe with 10+ GBs, however since this data is written to disk, I recommend reducing the object pool size limit on ray itself, which will force the objects onto disk. Moreover, since there are other applications active on the system, your operating system may shut down the notebook seeing its rapid occupation of ram. In my case plasmashell terminated my instance before spillover could start (If you are using other operating systems/desktop environments your system may react differently). Hence, placing a limit on Ray itself should help trigger spillover. Alternatively, you can use a virtual machine without a desktop environment. <br>
+You may be tempted to use dataframe with 10+ GBs, however since this data is written to disk (assuming you don't want a lot of writes on your SSD), I recommend reducing the object pool size limit on ray itself, which will force the objects onto disk. Moreover, since there are other applications active on the system, your operating system may shut down the notebook seeing its rapid occupation of ram. In my case plasmashell terminated my instance before spillover could start (If you are using other operating systems/desktop environments your system may react differently). Hence, placing a limit on Ray itself should help trigger spillover. Alternatively, you can use a virtual machine without a desktop environment. <br>
 
 Lets set up Ray instance. Notice that we provide a directory to store Ray spillover objects. You can provide a custom directory, else Ray will store it in a default location based on your operating system.<br>
 ![image](https://github.com/user-attachments/assets/3d40612a-b860-41c5-b305-20b950d1c93d)
@@ -181,7 +181,9 @@ On the other hand query plan 2 was able to complete in less than 30 seconds. <br
 
 <br>
 
-We run the query with the same selectivity as query 2 above and add a inner join step. We observe that it is faster then taking cross product.
+We run the query with the same selectivity as query 2 above and add an inner join step. We observe that it is faster than taking cross product. 
+<br>
+Note: This speed up can also be because inner join is supported natively by Modin (multiple cores are able to work on calculating the inner join.)
 
 <br>
 
@@ -240,6 +242,6 @@ Conclusion: Since Modin does not have a query optimizer like a sql database, we 
 1. [Modin Documentation](https://modin.readthedocs.io/en/latest/getting_started/why_modin/modin_vs_dask_vs_koalas.html#)  
 2. [Dask Documentation](https://docs.dask.org/en/stable/user-interfaces.html)  
 3. [Koalas Documentation](https://koalas.readthedocs.io/en/latest/)
-4. [Ray Documentation] (https://docs.ray.io/en/latest/index.html)
-5. [Dask Documentation] (https://docs.dask.org/en/stable/index.html)
+4. [Ray Documentation](https://docs.ray.io/en/latest/index.html)
+5. [Dask Documentation](https://docs.dask.org/en/stable/index.html)
 ---

@@ -4,6 +4,8 @@ Here are the UNIs and names of this team, as well as what each person contribute
   * High level overview, Tutorial, and Example
 * mc5672 Michael Carrion
   * The Problem and Solution, Alternatives & Why Modin
+* kd2990 Kaushal Damania
+  * Selinger Optimizer and Modin
 
 ## Modin
 
@@ -142,7 +144,7 @@ We will review following concepts related to Selinger Optimization using Modin:<
 
 We will consider below query. 
 
-<query plans picture 1>
+![IMG_0069](https://github.com/user-attachments/assets/6c3ffff1-8de5-4984-afaf-f4dc19ae9a71)
 
 Based on Selinger Optimizer principles, we expect that query 2 would be faster than query 1. <br>
 ![image](https://github.com/user-attachments/assets/2103f1ed-1109-4a78-8ea5-17845705eaae)
@@ -154,7 +156,9 @@ We see that the system was not even able to complete because it would require ar
 We observe that using query 2, we are not only able to compute the result, but we do in within a minute. <br>
 
 Now consider below 2 query plans for the same query: <br>
-< query plans picture 2 >
+<img width="602" alt="image" src="https://github.com/user-attachments/assets/02f9a375-2ccb-4826-a8e2-b0d208065316">
+
+<br>
 
 Using Selinger optimizer principles we expect query 2 to be faster than query 1. <br>
 
@@ -186,7 +190,10 @@ We run the query with the same selectivity as query 2 above and add a inner join
 <br>
 
 Consider that we want to run the following query:
-<Picture detailing the query>
+
+<br>
+
+![IMG_0074](https://github.com/user-attachments/assets/50fa1bc6-1951-4005-bbc9-2f7580e51dff)
 
 <br>
 
@@ -232,5 +239,7 @@ Conclusion: Since Modin does not have a query optimizer like a sql database, we 
 ### Sources
 1. [Modin Documentation](https://modin.readthedocs.io/en/latest/getting_started/why_modin/modin_vs_dask_vs_koalas.html#)  
 2. [Dask Documentation](https://docs.dask.org/en/stable/user-interfaces.html)  
-3. [Koalas Documentation](https://koalas.readthedocs.io/en/latest/)  
+3. [Koalas Documentation](https://koalas.readthedocs.io/en/latest/)
+4. [Ray Documentation] (https://docs.ray.io/en/latest/index.html)
+5. [Dask Documentation] (https://docs.dask.org/en/stable/index.html)
 ---

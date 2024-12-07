@@ -6,7 +6,7 @@ Ella Mihailoff em3772
 # Ibis - the portable Python dataframe library
 “Ibis defines a Python dataframe API that executes on any query engine – the frontend for any backend data platform, with nearly 20 backends today. This allows Ibis to have excellent performance – as good as the backend it is connected to – with a consistent user experience” https://ibis-project.org/why
 
-Why: Problems with SQL or Traditional Tools
+## Why: Problems with SQL or Traditional Tools
 1. Unified Abstraction Across Backends  
 SQL syntax and capabilities vary across databases (e.g., PostgreSQL, MySQL, Oracle). Developers must write custom queries for each backend, increasing complexity and redundancy. No standard way to interact with multiple backends in a unified manner leads to fragmented workflows.  
 2. Performance and Scalability  
@@ -17,7 +17,7 @@ SQL's string-based, declarative nature can feel unnatural for Python developers,
 SQL queries written for one database often cannot run on another due to syntax differences or unsupported features. Migrating workflows between systems requires substantial rewriting. Lack of portability introduces vendor lock-in and hinders flexibility in choosing storage systems.  
 5. Bridging Analytics and Development  
 Analysts primarily use SQL, while developers use Python. Transitioning from SQL-heavy environments to development workflows often involves redundant work, such as translating queries into Python-based logic. Collaboration between analysts and developers is inefficient due to disparate tools and languages.  
-What: Challenges in SQL or Traditional Data Processing  
+## What: Challenges in SQL or Traditional Data Processing  
 1. Backend Integration  
 SQL tools are tied to specific backends, requiring separate client libraries and connection management for each system. Managing multiple integrations increases setup complexity and development time.  
 2. High-Level API for Data Manipulation  
@@ -28,7 +28,7 @@ SQL queries execute immediately, limiting the ability to build, optimize, and de
 SQL optimizations require deep understanding of backend-specific capabilities (e.g., indexes, caching). Generic SQL queries often fail to leverage these optimizations effectively. Writing performant SQL queries is backend-specific and not intuitive.  
 5. Interoperability with Python Ecosystem  
 SQL operates in isolation from Python libraries like Pandas, requiring manual data transfers and format conversions. Switching between SQL and Python workflows creates friction and increases the risk of errors.  
-How: Problems with SQL and Manual Approaches 
+## How: Problems with SQL and Manual Approaches 
  1. Backend-Agnostic API  
 SQL doesn't offer a way to write backend-independent queries; even SQL standards like ANSI-SQL are inconsistently implemented. Developers must rewrite queries for each backend, wasting time and resources.  
 2. Push-Down Computation  
@@ -41,7 +41,7 @@ SQL debugging and error handling vary significantly across databases, requiring 
 
 
 
-How does the technology solve the problem? - Annie
+## How does the technology solve the problem? - Annie
 
 Ibis provides a unified Python dataframe API that abstracts the backend-specific query languages and APIs. Here's how it addresses the issues:
 Backend-Agnostic API: Ibis defines a common API that users can interact with, regardless of the underlying backend. This eliminates the need to learn multiple query languages or backend-specific APIs, streamlining workflows across different systems.
@@ -49,14 +49,14 @@ Push-Down Computation: Instead of transferring data to the local environment for
 Performance Optimization: By delegating computation to the backend, Ibis achieves performance that matches the capabilities of the connected backend. For example, connecting Ibis to a distributed engine like Apache Spark enables distributed computation without additional code changes.
 Consistent User Experience: Developers use the same Ibis API across nearly 20 supported backends, making it easier to write and maintain code that can seamlessly switch between backends as needed.
 
-Alternatives and What Makes Ibis Unique
+## Alternatives and What Makes Ibis Unique
 What are the alternatives, and what are the pros and cons of the technology compared with alternatives? (what makes it unique?) - Ella 
 Alternatives
 Pandas 
 Polars 
 Dask DataFrame 
 Vaex
-Why Ibis? The Pros and Cons of Alternatives Compared to Ibis 
+## Why Ibis? The Pros and Cons of Alternatives Compared to Ibis 
 Pandas: a Python library used for data manipulation and analysis 
 Pros compared to Ibis: 
 API: Comprehensive functionality for in-memory data manipulation, with many community-driven extensions
@@ -80,9 +80,7 @@ What makes Ibis unique: Ibis combines backend abstraction with SQL integration, 
 For distributed execution, it requires additional setup 
 What makes Ibis unique: allows for seamless transition between backends
 
-
-How it relates to concepts from 4111.- Elif
-Connection Between Ibis and COMS 4111 
+## Connection Between Ibis and COMS 4111 
 Ibis relates to key database concepts covered in COMS 4111, particularly data modeling, query optimization, and database APIs, which emphasize how modern tools bridge abstraction gaps between users and database backends. Here are the most relevant connections:
 
 

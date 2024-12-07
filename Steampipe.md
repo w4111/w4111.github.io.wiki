@@ -22,7 +22,7 @@ Existing tools are often siloed or limited to specific ecosystems (e.g., Kuberne
 
 
 
-**2 - HOW DOES THE TECHNOLOGY SOLVE THE PROBLEM?**
+**2 - HOW DOES STEAMPIPE SOLVE THE PROBLEM?**
 
  Steampipe solves these issues by:
  - **Unified SQL-based Querying:**

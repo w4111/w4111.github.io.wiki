@@ -8,15 +8,15 @@
 
     Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. 
 
- Traditionally, the process of obtaining information from various cloud platforms, SaaS applications, and other services would require access to multiple APIs, each with its own documentation and data formats.
+    Traditionally, the process of obtaining information from various cloud platforms, SaaS applications, and other services would require access to multiple APIs, each with its own documentation and data formats.
  
- The problems it solves include:
- - **Data Fragmentation Across Platforms:**
+    The problems it solves include:
+    - **Data Fragmentation Across Platforms:**
 Resources are spread across multiple platforms, each with its own APIs, CLIs, or dashboards, making it more difficult and time consuming to retrieve data​. Indeed, traditionally, the process of obtaining information from various cloud platforms, SaaS applications, and other services would require access to multiple APIs, each with its own documentation and data formats.
 
- - **Inefficiency in Data Access:**
+    - **Inefficiency in Data Access:**
 Retrieving resource information involves crafting REST API calls, deciphering responses, or managing various CLIs, which can require different syntaxes​.
- - **Limited Unified Insights:**
+    - **Limited Unified Insights:**
 Existing tools are often siloed or limited to specific ecosystems (e.g., Kubernetes-only solutions), restricting a more holistic view​.
 
 

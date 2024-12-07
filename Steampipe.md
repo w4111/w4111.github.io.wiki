@@ -110,7 +110,7 @@ Write scripts or use SDKs to interact with specific APIs.
 
 **4 - HOW DOES IT RELATE TO THE CONCEPT OF SQL FEATURES FROM 4111?**
 
-We answer this question by looking at 6 different aspects:
+We look at how Steampipe relates to the concept of SQL Features answer this question by looking at 6 different aspects:
 - Core Functionality
 - Data Interaction
 - Performance

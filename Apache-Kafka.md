@@ -382,6 +382,26 @@ Redis Streams is an in-memory data structure in Redis for lightweight streaming 
 
 ---
 
+## Google Pub/Sub
+**Overview:** 
+Google Pub/Sub is used for streaming analytics like Kafka.
+
+**Pros:**
+- **Managed Service:** Google handles scaling and maintenance. Therefore, you, the programmer, do not have to worry about handling these things.
+- **Automatic Scaling:** Scaling works well with any workload size
+- **Durability:** Copies of messages are stored in several different zones. This ensures a message will not be lost.
+- **Easy Integration:** If you are using other Google Cloud services, Google Pub/Sub is ideal as this allows for easy integration with your application
+
+**Cons:**
+- **Stuck with Google:** Google Pub/Sub is tied with the Google Cloud. Therefore, moving to a different platform not associated with Google can be difficult.
+- **Throughput Limitations/For Smaller Applications:** Google Pub/Sub may not be appropriate for an application that expects a high-throughput, low-latency workload. As a result, it is more appropriate for smaller applications.
+
+**Comparison with Kafka:**
+- Google Pub/Sub is better for smaller applications where the person who runs the application wants to leave more of the oversight of the data streamlining process to Google.
+- Kafka is better for those who want more control over the data streamlining process of their application and if they expect a larger volume of data processing. Kafka allows for high throughput and low latency in data processing, resulting in better performance as well as providing the programmer person more control.
+
+---
+
 ## What Makes Kafka Unique
 - **Scalability:** Horizontally scales with ease, handling millions of messages per second.
 - **Durability:** Persistent message storage on disk, replicated across brokers.

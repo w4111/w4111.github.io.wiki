@@ -15,6 +15,7 @@
   * Pros and cons of the technology compared with alternatives
   * What makes Kafka unique
 * hje2113 Hans Encarnacion
+  * Performance optimization with denormalized data
   * Example of Kafka used for a Music Review Application
 
 # The Problem and Solution

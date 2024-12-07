@@ -389,6 +389,8 @@ Kafka can be used for many applications. Here is an example of how Kafka can be 
 
 1) When a user upvotes a comment in the application, the application publishes an event that is sent to a Kafka Topic. For example, we can name the Kafka Topic as user-activity
 
+An example message might be: ```python{"event_type": "upvote", "user_id": BeatlesFan54, "comment_id": 123, "timestamp": "2024-12-07T11:00:00Z"}```
+
 
 
 

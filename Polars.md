@@ -8,7 +8,7 @@ List the UNI and names of your team members, and what each person contributed in
 * khs2133 Kezia Setokusumo
   * /// 
 * bcd2136 Brian Donovan
-  * did XYZ
+  * Explained how Polars is a great technology and solves the problem of performance slow down and memory inefficiency. Also, Brian created a cool tutorial on how to use Polars.  
 
 ### Polars Solves the Problem of XYZ
 ### What is Polars?
@@ -26,15 +26,15 @@ Polars solves and addresses performance slowdowns and memory inefficiency throug
 
 **1.Columnar Data Structure**
 
-*Polars utilizes an arrow-based columnar memory layout, which is a fancy way to say the data is stored column by column. This leads to better compression as data within the same column is stored are often of the same type. This is compared to the traditional row by row layouts making it harder to compress as rows may have data of different types. Additionally, the operations of the database can be vectorized leading to improved computational efficiency.
+Polars utilizes an arrow-based columnar memory layout, which is a fancy way to say the data is stored column by column. This leads to better compression as data within the same column is stored are often of the same type. This is compared to the traditional row by row layouts making it harder to compress as rows may have data of different types. Additionally, the operations of the database can be vectorized leading to improved computational efficiency. Specifically, Apache Arrow is utilized here to process queries in a vectorized manner.
 
 **2.Lazy Execution**
 
-*Polars utilizes lazy execution, allowing computations to be deferred until a result is required. Operations can then be deferred and optimized collectively reducing unnecessary computations and enhancing performance, as multiple operations can be combined and optimized as a single execution plan, avoiding intermediate computations which can lead to redundancy. Users can trigger execution explicitly as well with Polars command (such as .collect()). 
+Polars utilizes lazy execution, allowing computations to be deferred until a result is required. Operations can then be deferred and optimized collectively reducing unnecessary computations and enhancing performance, as multiple operations can be combined and optimized as a single execution plan, avoiding intermediate computations which can lead to redundancy. Users can trigger execution explicitly as well with Polars command (such as .collect()). 
 
 **3.Multi-Threading**
 
-*Polars utilizes lazy execution, allowing computations to be deferred until a result is required. Operations can then be deferred and optimized collectively reducing unnecessary computations and enhancing performance, as multiple operations can be combined and optimized as a single execution plan, avoiding intermediate computations which can lead to redundancy. Users can trigger execution explicitly as well with Polars command (such as .collect()). 
+Multi-Threading is a methodology to execute tasks in parallel and is well utilized by Polars. By executing tasks in parallel, CPU utilization is maximized, especially for complex computations, allowing for scalability with larger datasets. The multithreading is done by dividing tasks into smaller chunks and each subset for the task can be processed by a different thread, and this step is also referred to as parallelization. These threads are then gathered into a thread pool, a collection of executions, which can be reused for multiple tasks, and reduces redundancy as well.
 
 
 ### What are the alternatives, and what are the pros and cons of the technology compared with alternatives? (what makes it unique?)
@@ -93,6 +93,6 @@ Write a short tutorial on how to use the technology to solve the example. It may
 
 
 **References**
-*All information discussed above was collected from the documentation of the following sources:
+*All information discussed above was collected from the following sources:
 *[Polars Documentation](https://docs.pola.rs/)
-*
+*[Polars Datacamp Guide](https://www.datacamp.com/blog/an-introduction-to-polars-python-s-tool-for-large-scale-data-analysis)

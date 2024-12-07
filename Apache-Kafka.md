@@ -383,6 +383,14 @@ Redis Streams is an in-memory data structure in Redis for lightweight streaming 
 
 
 
+**Example of Kafka used for a Music Review Application**
+
+Kafka can be used for many applications. Here is an example of how Kafka can be used for a music review application to facilitate real-time data collection from its application’s users.
+
+1) When a user upvotes a comment in the application, the application publishes an event that is sent to a Kafka Topic. For example, we can name the Kafka Topic as user-activity
+
+
+
 
 
 #### Example

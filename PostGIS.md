@@ -1,2 +1,14 @@
 Bane Trajkovic (bt2639)
 Andrew Yang (asy213)
+
+# PostGIS
+
+## Overview
+PostGIS builds upon PostgreSQL by focusing specifically on geospatial data. People who work in the GIS (Geographic Information System) sphere often work with large amounts of spatial data, and require a streamlined way to work with and analyze this data. This is especially difficult to do by default using Postgres, since much of GIS data is in geometric form (i.e. points, lines, polygons) in both 2D and 3D.
+
+PostGIS not only allows for the storage of different types of spatial data, but also allows users to query that data.
+
+In addition, PostGIS allows users to derive specific features of geometric data, such as calculating distances, areas, intersections, and more.
+
+## Alternatives
+One of the alternatives to PostGIS is using Postgres itself, which can be sufficient in some use cases, especially when the data is basic, and the need to perform complex mathematical operations isn't present.

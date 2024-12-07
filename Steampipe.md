@@ -6,17 +6,17 @@
 
 1. _What problem does Steampipe solve?_
 
-    Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. 
+  Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. 
 
-    Traditionally, the process of obtaining information from various cloud platforms, SaaS applications, and other services would require access to multiple APIs, each with its own documentation and data formats.
+ Traditionally, the process of obtaining information from various cloud platforms, SaaS applications, and other services would require access to multiple APIs, each with its own documentation and data formats.
  
-    The problems it solves include:
-    - **Data Fragmentation Across Platforms:**
+ The problems it solves include:
+ - **Data Fragmentation Across Platforms:**
 Resources are spread across multiple platforms, each with its own APIs, CLIs, or dashboards, making it more difficult and time consuming to retrieve data​. Indeed, traditionally, the process of obtaining information from various cloud platforms, SaaS applications, and other services would require access to multiple APIs, each with its own documentation and data formats.
 
-    - **Inefficiency in Data Access:**
+ - **Inefficiency in Data Access:**
 Retrieving resource information involves crafting REST API calls, deciphering responses, or managing various CLIs, which can require different syntaxes​.
-    - **Limited Unified Insights:**
+ - **Limited Unified Insights:**
 Existing tools are often siloed or limited to specific ecosystems (e.g., Kubernetes-only solutions), restricting a more holistic view​.
 
 
@@ -24,33 +24,33 @@ Existing tools are often siloed or limited to specific ecosystems (e.g., Kuberne
 
 2. _How does the technology solve the problem?_
 
-    Steampipe solves these issues by:
-    - **Unified SQL-based Querying:**
+ Steampipe solves these issues by:
+ - **Unified SQL-based Querying:**
 It abstracts platform-specific APIs and provides a SQL interface to query resources across multiple platforms, enabling a consistent and efficient way to fetch data​​.
-    - **Wide Scope Through Plugins:**
+ - **Wide Scope Through Plugins:**
 Over 140 plugins allow integration with diverse platforms, from cloud services to SaaS tools like GitHub and Slack​​.
-    - **Relational Representation of Resources:**
+ - **Relational Representation of Resources:**
 Resources are represented as tables in a PostgreSQL or SQLite database, making them easy to query, join, and aggregate​​.
-    - **Flexibility with Data Outputs:**
+ - **Flexibility with Data Outputs:**
 Outputs are available in various formats (e.g., JSON, CSV, relational views), allowing compatibility with automation tools and Business Intelligence  dashboards​​.
-    - **Caching and Performance Enhancements:**
+ - **Caching and Performance Enhancements:**
 Data caching for 15 minutes reduces repetitive API calls, improving query response times​. After the plugins have made API calls to the data sources, the results are then stored into Postgres as ephemeral tables.
-    - **Cross-Platform Data Combination:**
+ - **Cross-Platform Data Combination:**
 Allows joining and aggregating data from multiple clouds and tools within a single query​. Data sources that it can query include:  
-        - Cloud providers like AWS, Azure, Oracle Cloud  
-        - Structured files like CSV, YML, and Terraform  
-        - Network services like DNS and HTTP  
-        - Cloud-based services like GitHub, Salesforce, and ServiceNow
+    - Cloud providers like AWS, Azure, Oracle Cloud  
+    - Structured files like CSV, YML, and Terraform  
+    - Network services like DNS and HTTP  
+    - Cloud-based services like GitHub, Salesforce, and ServiceNow
 
   
 3. _What are the alternatives, and what are the pros and cons of the technology compared with alternatives?_
 
-      Alternative technologies include:
-    - **Clusterpedia**:
+  Alternative technologies include:
+ - **Clusterpedia**:
 Designed specifically for managing Kubernetes clusters.
-    - **Platform-Specific Tools**:
+ - **Platform-Specific Tools**:
 AWS CLI, Azure CLI, Google Cloud SDK for querying resources.
-    - **Custom Scripts and SDKs**:
+ - **Custom Scripts and SDKs**:
 Write scripts or use SDKs to interact with specific APIs.
 
  Pros and Cons of Alternatives & Steampipe:

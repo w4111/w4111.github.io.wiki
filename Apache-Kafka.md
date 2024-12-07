@@ -16,6 +16,7 @@
   * What makes Kafka unique
 * hje2113 Hans Encarnacion
   * Performance optimization with denormalized data
+  * Alternatives (Google Pub/Sub)
   * Example of Kafka used for a Music Review Application
 
 # The Problem and Solution

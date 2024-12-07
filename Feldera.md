@@ -1,10 +1,31 @@
-By ab5920 Anushka Bhatnagar
+* ab5920 Anushka Bhatnagar
+  * wrote the project
 
 ## Feldera
 
+### What is Feldera?
+
+Feldera is a specialized streaming query engine designed for processing high-velocity, complex, and dynamic datasets. It allows users to write SQL programs that describe data sources (input tables) and computed results (views). Its standout feature is Incremental View Maintenance, which updates computed results based only on changes in the input, making it exceptionally fast compared to traditional databases or streaming engines. This enables Feldera to process millions of records per second and deliver query results in milliseconds after input changes.
+
 ### The Problem and Solution
 
-* Explain the problem that it solves.
+In this section, I've described a problem scenario and outlined the challenges the corresponding system might face without incorporating Feldera, and how it will become efficient upon utilizing it. This way, we can understand what Feldera is by putting its usability into context.
+
+* **Problem Scenario**
+
+Let's imagine that there is an emergency response agency which has to coordinate aid during natural disasters like hurricanes or wildfires. Their system must do the following:
+
+1. Track incoming reports, such as affected locations and resource needs, from diverse sources such as social media and field reports
+2. Analyze and update response plans in real-time as new information is reported.
+3. Notify teams of urgent changes, for instance if there's a spike in medical supply requests or blocked evacuation routes
+4. Dynamically scale to handle surges in data during peak crises
+
+If the agency incorporates a traditional DBMS, they may face challenges like:
+
+- Low latency as processing millions of data records in real-time is challenging
+- High complexity as a lot of customization may be required to integrate data received from various sources (diverse formats)
+- Complex resource allocation as determining their priorities could be computationally intensive
+
 * How does the technology solve the problem?
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
 * How it relates to concpts from 4111.  

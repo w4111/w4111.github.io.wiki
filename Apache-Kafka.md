@@ -426,13 +426,3 @@ An example message might be:
 A music recommendation service can subscribe to this topic and create music recommendations for a user based on their user activity.
 
 
-
-
-
-#### Example
-
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application.  The example and tutorial must be original.
-
-#### Tutorial
-
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.

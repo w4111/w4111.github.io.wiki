@@ -50,7 +50,7 @@ Allows joining and aggregating data from multiple clouds and tools within a sing
 Designed specifically for managing Kubernetes clusters.
     - **Platform-Specific Tools**:
 AWS CLI, Azure CLI, Google Cloud SDK for querying resources.
- - **Custom Scripts and SDKs**:
+    - **Custom Scripts and SDKs**:
 Write scripts or use SDKs to interact with specific APIs.
 
  Pros and Cons of Alternatives & Steampipe:

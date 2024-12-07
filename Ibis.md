@@ -106,3 +106,13 @@ Ibis Relevance: Ibis functions as a declarative API that abstracts the complexit
 5. Physical Design and Storage Optimization
 Lecture Connection: Lectures on physical database design and storage discuss indexing, memory usage, and efficient access methods to optimize database performance​.
 Ibis Relevance: Ibis relies on the storage and indexing efficiencies of its backends (e.g., DuckDB for local execution or BigQuery for distributed systems). Its approach of pushing execution to the backend aligns with lecture discussions on minimizing in-memory computations and leveraging backend optimizations​.
+
+## Tutorial
+Why Is Ibis Easier to Use Than Raw SQL?
+Pythonic Syntax for SQL-Like Queries
+Ibis provides a clean Python interface for querying the schema. For example, finding restaurants without a user's allergens becomes straightforward:
+We can avoid nested subqueries and write the logic naturally in Python, reducing errors and improving readability.
+
+We will use queries from our project 1 part 2 to illustrate this: 
+Instead of constructing a raw SQL query like:
+

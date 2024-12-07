@@ -22,7 +22,7 @@ Existing tools are often siloed or limited to specific ecosystems (e.g., Kuberne
 
 
 
-2. _How does the technology solve the problem?_
+2. **_HOW DOES THE TECHNOLOGY SOLVE THE PROBLEM?_**
 
  Steampipe solves these issues by:
  - **Unified SQL-based Querying:**
@@ -43,7 +43,7 @@ Allows joining and aggregating data from multiple clouds and tools within a sing
     - Cloud-based services like GitHub, Salesforce, and ServiceNow
 
   
-3. _What are the alternatives, and what are the pros and cons of the technology compared with alternatives?_
+3. **_WHAT ARE THE ALTERNATIVES, AND WHAT ARE THE PROS AND CONS OF THE TECHNOLOGY COMPARED WITH ALTERNATIVES?_**
 
   Alternative technologies include:
  - **Clusterpedia**:
@@ -108,7 +108,7 @@ Write scripts or use SDKs to interact with specific APIs.
 <br>
 
 
-4. *How does it relate to concept of **SQL features** from 4111?*
+4. ***HOW DOES IT RELATE TO THE CONCEPT OF SQL FEATURES FROM 4111?***
 
 <br>
 

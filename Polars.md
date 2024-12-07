@@ -22,6 +22,14 @@ Polars delivers a DataFrame library that optimizes queries for efficient memory 
 Polars aids in solving the problem of performance slowdown and memory inefficiency when handling larger and larger datasets. These performance slowdowns happen as computational bottlenecks emerge and memory consumption increases. This results in challenges within big data analysis and increases the time and challenge to process big data sets efficiently. 
 
 ### How does the technology solve the problem?
+Polars solves and addresses performance slowdowns and memory inefficiency through several key features:
+**Columnar Data Structure:**
+*Polars utilizes an arrow-based columnar memory layout, which is a fancy way to say the data is stored column by column. This leads to better compression as data within the same column is stored are often of the same type. This is compared to the traditional row by row layouts making it harder to compress as rows may have data of different types. Additionally, the operations of the database can be vectorized leading to improved computational efficiency.
+**Lazy Execution:**
+*Polars utilizes lazy execution, allowing computations to be deferred until a result is required. Operations can then be deferred and optimized collectively reducing unnecessary computations and enhancing performance, as multiple operations can be combined and optimized as a single execution plan, avoiding intermediate computations which can lead to redundancy. Users can trigger execution explicitly as well with Polars command (such as .collect()). 
+**Multi-Threading:**
+*Polars utilizes lazy execution, allowing computations to be deferred until a result is required. Operations can then be deferred and optimized collectively reducing unnecessary computations and enhancing performance, as multiple operations can be combined and optimized as a single execution plan, avoiding intermediate computations which can lead to redundancy. Users can trigger execution explicitly as well with Polars command (such as .collect()). 
+
 
 ### What are the alternatives, and what are the pros and cons of the technology compared with alternatives? (what makes it unique?)
 Some common alternatives to Polars include DuckDB and Modin:
@@ -75,3 +83,10 @@ Construct and describe a compelling example for the technology that is motivated
 #### Tutorial
 
 Write a short tutorial on how to use the technology to solve the example. It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+
+
+
+**References**
+*All information discussed above was collected from the documentation of the following sources:
+*[Polars Documentation](https://docs.pola.rs/)
+*

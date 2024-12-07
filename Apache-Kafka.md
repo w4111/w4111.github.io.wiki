@@ -381,7 +381,7 @@ Redis Streams is an in-memory data structure in Redis for lightweight streaming 
 - **Publish-Subscribe Model:** Decoupled producer-consumer architecture with multiple independent consumers.
 - **Rich Ecosystem:** Includes Kafka Connect for data integration and Kafka Streams for real-time processing.
 
-
+---
 
 ## Example of Kafka used for a Music Review Application
 

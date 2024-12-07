@@ -14,7 +14,6 @@
   * Alternatives (RabbitMQ; Amazon Kinesis; Apache Pulsar; ActiveMQ; Redis Streams)
   * Pros and cons of the technology compared with alternatives
   * What makes Kafka unique
-
 * hje2113 Hans Encarnacion
   * Example of Kafka used for a Music Review Application
 

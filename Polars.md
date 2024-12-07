@@ -6,11 +6,11 @@ List the UNI and names of your team members, and what each person contributed in
 ## Polars
 
 * khs2133 Kezia Setokusumo
-  * /// 
+  * Effectively compared and contrasted alternatives to Polars. Furthermore, she formatted the wiki page and implemented background on Polars.
 * bcd2136 Brian Donovan
-  * Explained how Polars is a great technology and solves the problem of performance slow down and memory inefficiency. Also, Brian created a cool tutorial on how to use Polars.  
+  * Explained how Polars is a great technology and solves the problem of performance slow down and memory inefficiency. Also, Brian created a cool tutorial on how to use Polars. Additionally, Brian explained how this silly DataFrame library relates to COMS 4111.
 
-### Polars Solves the Problem of XYZ
+### Polars Solves the Problem of Making Your Queries Run Faster
 ### What is Polars?
 Polars delivers a DataFrame library that optimizes queries for efficient memory space, processes datasets of sizes larger than available RAM and follows a strict schema. Additionally, Polars' core uses Rust programming language, enabling more control over query engine performance aspects. Given all its characteristics, Polars' primary offering is its ability to conduct optimal out-of-memory data processing for high-performance applications.
 

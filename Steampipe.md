@@ -4,7 +4,7 @@
 
 ### The Problem and Solution
 
-1.**_WHAT PROBLEM DOES STEAMPIPE SOLVE?_**
+1) **_WHAT PROBLEM DOES STEAMPIPE SOLVE?_**
 
   Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. 
 

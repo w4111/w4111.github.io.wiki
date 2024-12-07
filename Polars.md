@@ -27,9 +27,11 @@ Polars solves and addresses performance slowdowns and memory inefficiency throug
 **1.Columnar Data Structure**
 
 *Polars utilizes an arrow-based columnar memory layout, which is a fancy way to say the data is stored column by column. This leads to better compression as data within the same column is stored are often of the same type. This is compared to the traditional row by row layouts making it harder to compress as rows may have data of different types. Additionally, the operations of the database can be vectorized leading to improved computational efficiency.
+
 **2.Lazy Execution**
 
 *Polars utilizes lazy execution, allowing computations to be deferred until a result is required. Operations can then be deferred and optimized collectively reducing unnecessary computations and enhancing performance, as multiple operations can be combined and optimized as a single execution plan, avoiding intermediate computations which can lead to redundancy. Users can trigger execution explicitly as well with Polars command (such as .collect()). 
+
 **3.Multi-Threading**
 
 *Polars utilizes lazy execution, allowing computations to be deferred until a result is required. Operations can then be deferred and optimized collectively reducing unnecessary computations and enhancing performance, as multiple operations can be combined and optimized as a single execution plan, avoiding intermediate computations which can lead to redundancy. Users can trigger execution explicitly as well with Polars command (such as .collect()). 

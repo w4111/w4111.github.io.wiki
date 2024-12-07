@@ -324,7 +324,7 @@ We look at how Steampipe relates to the concept of SQL Features and answer this 
 
 
 
-### Tutorial
+### Tutorial - Using Steampipe for Doctor Application
 
 #### Example
 
@@ -336,4 +336,4 @@ For example:
 
 #### Tutorial
 
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+Install Google Cloud plugin: `steampipe plugin install gcp`

@@ -15,6 +15,9 @@
   * Pros and cons of the technology compared with alternatives
   * What makes Kafka unique
 
+* hje2113 Hans Encarnacion
+  * Example of Kafka used for a Music Review Application
+
 # The Problem and Solution
 
 ## Key Challenges Apache Kafka Aim to Solve

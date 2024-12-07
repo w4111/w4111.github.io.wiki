@@ -110,8 +110,6 @@ Write scripts or use SDKs to interact with specific APIs.
 
 4. ***HOW DOES IT RELATE TO THE CONCEPT OF SQL FEATURES FROM 4111?***
 
-<br>
-
 <table>
     <thead><tr></tr></thead>
     <tr>
@@ -141,7 +139,6 @@ Write scripts or use SDKs to interact with specific APIs.
         <td>Converts API responses into relational formats (e.g., PostgreSQL tables).</td>
     </tr>
 </table>
-<br>
 <br>
 
 <table>
@@ -183,7 +180,6 @@ Write scripts or use SDKs to interact with specific APIs.
     </tbody>
 </table>
 <br>
-<br>
 
 <table>
     <thead><tr></tr></thead>
@@ -218,7 +214,6 @@ Write scripts or use SDKs to interact with specific APIs.
         </tr>
     </tbody>
 </table>
-<br>
 <br>
 
 <table>
@@ -256,7 +251,6 @@ Write scripts or use SDKs to interact with specific APIs.
 </table>
 
 <br>
-<br>
 
 <table>
   <thead><tr></tr></thead>
@@ -286,7 +280,6 @@ Write scripts or use SDKs to interact with specific APIs.
     </tr>
   </tbody>
 </table>
-<br>
 <br>
 
 <table>

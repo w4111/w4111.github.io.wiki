@@ -1,5 +1,4 @@
-* er2788 Emanuela Romanó
-  * wrote the project
+* er2788 Emanuela Romanó - wrote the project
 
 ## Steampipe
 

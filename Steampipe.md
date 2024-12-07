@@ -43,7 +43,7 @@ Allows joining and aggregating data from multiple clouds and tools within a sing
     - Cloud-based services like GitHub, Salesforce, and ServiceNow
 
   
-**3 - WHAT ARE THE ALTERNATIVES, AND WHAT ARE THE PROS AND CONS OF THE TECHNOLOGY COMPARED WITH ALTERNATIVES?**
+**3 - WHAT ARE ALTERNATIVES, AND WHAT ARE THE PROS AND CONS OF STEAMPIPE VS ALTERNATIVES?**
 
   Alternative technologies include:
  - **Clusterpedia**:

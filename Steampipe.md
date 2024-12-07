@@ -6,7 +6,7 @@
 
 1. _What problem does Steampipe solve?_
 
-  Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. 
+    Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. 
 
  Traditionally, the process of obtaining information from various cloud platforms, SaaS applications, and other services would require access to multiple APIs, each with its own documentation and data formats.
  

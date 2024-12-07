@@ -326,11 +326,11 @@ We look at how Steampipe relates to the concept of SQL Features and answer this 
 
 ### Tutorial
 
-**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
-
 #### Example
 
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application.  The example and tutorial must be original.
+For project 1, my teammate and I built an application for use in a hospital, which allows patients to book appointments with doctors for storing medical information of patients. The flask application frontend was deployed in GCP. A possible of Steampipe for the application is to retrieve information about api calls. For example:
+- Most common api calls
+- Failure rate per api call
 
 #### Tutorial
 

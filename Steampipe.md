@@ -4,7 +4,7 @@
 
 ### The Problem and Solution
 
-1)**WHAT PROBLEM DOES STEAMPIPE SOLVE?**
+1 - **WHAT PROBLEM DOES STEAMPIPE SOLVE?**
 
   Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. 
 
@@ -22,7 +22,7 @@ Existing tools are often siloed or limited to specific ecosystems (e.g., Kuberne
 
 
 
-2)**HOW DOES THE TECHNOLOGY SOLVE THE PROBLEM?**
+2 - **HOW DOES THE TECHNOLOGY SOLVE THE PROBLEM?**
 
  Steampipe solves these issues by:
  - **Unified SQL-based Querying:**
@@ -43,7 +43,7 @@ Allows joining and aggregating data from multiple clouds and tools within a sing
     - Cloud-based services like GitHub, Salesforce, and ServiceNow
 
   
-3)**WHAT ARE THE ALTERNATIVES, AND WHAT ARE THE PROS AND CONS OF THE TECHNOLOGY COMPARED WITH ALTERNATIVES?**
+3 - **WHAT ARE THE ALTERNATIVES, AND WHAT ARE THE PROS AND CONS OF THE TECHNOLOGY COMPARED WITH ALTERNATIVES?**
 
   Alternative technologies include:
  - **Clusterpedia**:
@@ -108,7 +108,7 @@ Write scripts or use SDKs to interact with specific APIs.
 <br>
 
 
-4 - HOW DOES IT RELATE TO THE CONCEPT OF SQL FEATURES FROM 4111?**
+4 - **HOW DOES IT RELATE TO THE CONCEPT OF SQL FEATURES FROM 4111?**
 
 <table>
     <thead><tr></tr></thead>

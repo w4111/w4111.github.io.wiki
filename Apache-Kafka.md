@@ -387,14 +387,17 @@ Redis Streams is an in-memory data structure in Redis for lightweight streaming 
 
 Kafka can be used for many applications. Here is an example of how Kafka can be used for a music review application to facilitate real-time data collection from its application’s users.
 
-1) When a user upvotes a comment in the application, the application publishes an event that is sent to a Kafka Topic. For example, we can name the Kafka Topic as ```user-activity```
+1: Notifying users if their comment was upvoted
+When a user upvotes a comment in the application, the application publishes an event that is sent to a Kafka Topic. For example, we can name the Kafka Topic as ```user-activity```
 
 An example message might be:
 ```{"event_type": "upvote", "user_id": BeatlesFan54, "comment_id": 123, "timestamp": "2024-12-07T11:00:00Z"}```
 
 A consumer such as as a notification service can subscribe to the ```user-activity``` topic to then process the event. Thus, the consumer can send a real-time notification to the user that owns the given comment that was upvoted.
 
-2) Kafka can also be used to process real-time data about the popularity of songs and artists. As you might imagine, the number of times a song or artist is listened to increases rapidly with more and more users. As a result, Kafka can be used to streamline this process of keeping track of the current most listened to songs and artists in real-time. For example, when a song is played, added to a playlist, or upvoted, the application publishes an event that is sent to a Kafka Topic. This Kafka Topic could be called ```song-analytics```.
+2: Keeping track of current most popular songs and artists
+
+Kafka can also be used to process real-time data about the popularity of songs and artists. As you might imagine, the number of times a song or artist is listened to increases rapidly with more and more users. As a result, Kafka can be used to streamline this process of keeping track of the current most listened to songs and artists in real-time. For example, when a song is played, added to a playlist, or upvoted, the application publishes an event that is sent to a Kafka Topic. This Kafka Topic could be called ```song-analytics```.
 
 
 

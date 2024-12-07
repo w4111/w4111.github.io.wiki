@@ -392,7 +392,7 @@ Kafka can be used for many applications. Here is an example of how Kafka can be 
 When a user upvotes a comment in the application, the application publishes an event that is sent to a Kafka Topic. For example, we can name the Kafka Topic as ```user-activity```
 
 An example message might be:
-```{"event_type": "upvote", "user_id": BeatlesFan54, "comment_id": 123, "timestamp": "2024-12-07T11:00:00Z"}```
+```{"event_type": "upvote", "user_id": 2, "comment_id": 123, "timestamp": "2024-12-07T11:00:00Z"}```
 
 A consumer such as as a notification service can subscribe to the ```user-activity``` topic to then process the event. Thus, the consumer can send a real-time notification to the user that owns the given comment that was upvoted.
 
@@ -401,9 +401,27 @@ A consumer such as as a notification service can subscribe to the ```user-activi
 Kafka can also be used to process real-time data about the popularity of songs and artists. As you might imagine, the number of times a song or artist is listened to increases rapidly throughout the day with millions of users. As a result, Kafka can be used to streamline this process of keeping track of the current most listened-to songs and artists in real time. For example, when a song is played, added to a playlist, or upvoted, the application publishes an event that is sent to a Kafka Topic. This Kafka Topic could be called ```song-analytics```.
 
 An example message might be:
-```{"event_type": "playlist_addition", "song_id": 602, "user_id": NirvanaRocker55, "timestamp": "2024-12-06T11:05:12Z"}```
+```{"event_type": "playlist_addition", "song_id": 602, "user_id": 1, "timestamp": "2024-12-06T11:05:12Z"}```
 
 A consumer such as a data analytics service can subscribe to the ```song-analytics``` topic to then process the event. Thus, the consumer then uses the given information from the message to calculate which songs and artists are currently most popular.
+
+### 3: Updating playlists across devices in real time
+
+When a user adds a song or an artist's collection of songs to their playlist on one device, Kafka can help update this playlist across all the user's devices. For example, when a user adds a song to their playlist, the application publishes an event that is sent to the Kafka Topic. A topic might be named ```update-playlist```.
+
+An example message might be:
+```{"playlist_id": 100, "user_id": 10, "action": "add", "song_id": 51, "timestamp": "2024-12-07T11:10:00Z"}```
+
+Each device would be a consumer that subscribes to the ```update-playlist``` topic and hence ensuring that the playlist updates on all devices.
+
+### 4: Real time music recommendations
+
+Based on a user's real-time music listening history, Kafka can be used to give the user music recommendations. For example, when a user interacts with a song such as by listening to it, adding it to their playlist, or commenting on the song's page in the application, the application sends these events to the Kafka topic. The topic might be called ```music-recommendations```.
+
+An example message might be:
+```{"user_id": 4, "song_id": 7, "action": "play", "timestamp": "2024-12-07T11:25:00Z"}```
+
+A music recommendation service can subscribe to this topic and create music recommendations for a user based on their user activity.
 
 
 

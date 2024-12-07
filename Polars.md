@@ -93,6 +93,9 @@ Write a short tutorial on how to use the technology to solve the example. It may
 
 
 **References**
-*All information discussed above was collected from the following sources:
+
+All information discussed above was collected from the following sources:
+
 *[Polars Documentation](https://docs.pola.rs/)
+
 *[Polars Datacamp Guide](https://www.datacamp.com/blog/an-introduction-to-polars-python-s-tool-for-large-scale-data-analysis)

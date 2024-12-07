@@ -387,7 +387,7 @@ Redis Streams is an in-memory data structure in Redis for lightweight streaming 
 
 Kafka can be used for many applications. Here is an example of how Kafka can be used for a music review application to facilitate real-time data collection from its application’s users.
 
-1) When a user upvotes a comment in the application, the application publishes an event that is sent to a Kafka Topic. For example, we can name the Kafka Topic as ```pythonuser-activity'''
+1) When a user upvotes a comment in the application, the application publishes an event that is sent to a Kafka Topic. For example, we can name the Kafka Topic as ```pythonuser-activity```
 
 An example message might be:
 ```python{"event_type": "upvote", "user_id": BeatlesFan54, "comment_id": 123, "timestamp": "2024-12-07T11:00:00Z"}```

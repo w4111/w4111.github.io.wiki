@@ -4,7 +4,7 @@
 
 ### The Problem and Solution
 
-1. **_WHAT PROBLEM DOES STEAMPIPE SOLVE?_**
+1.**_WHAT PROBLEM DOES STEAMPIPE SOLVE?_**
 
   Steampipe streamlines the retrieval and analysis of data across cloud services and APIs. 
 
@@ -22,7 +22,7 @@ Existing tools are often siloed or limited to specific ecosystems (e.g., Kuberne
 
 
 
-2. **_HOW DOES THE TECHNOLOGY SOLVE THE PROBLEM?_**
+2.**_HOW DOES THE TECHNOLOGY SOLVE THE PROBLEM?_**
 
  Steampipe solves these issues by:
  - **Unified SQL-based Querying:**

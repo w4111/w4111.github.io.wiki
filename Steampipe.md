@@ -328,7 +328,7 @@ We look at how Steampipe relates to the concept of SQL Features and answer this 
 
 #### Example
 
-For project 1, my teammate and I built an application for use in a hospital, which allows patients to book appointments with doctors for storing medical information of patients. The flask application frontend was deployed in GCP. If we had linked the application to log responses from api calls, a possible use of Steampipe for the application would be to retrieve information about api calls. 
+For project 1, my teammate and I built an application for use in a hospital, which allows patients to book appointments with doctors for storing medical information of patients. The flask application frontend was deployed in GCP. If the cloud was set up to keep a log of api calls and the response status from api calls, a possible use of Steampipe for the application would be to retrieve information about api calls. 
 For example:
 - Most common api calls
 - Failure rate per api call

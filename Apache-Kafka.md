@@ -401,7 +401,7 @@ A consumer such as as a notification service can subscribe to the ```user-activi
 Kafka can also be used to process real-time data about the popularity of songs and artists. As you might imagine, the number of times a song or artist is listened to increases rapidly throughout the day with millions of users. As a result, Kafka can be used to streamline this process of keeping track of the current most listened-to songs and artists in real time. For example, when a song is played, added to a playlist, or upvoted, the application publishes an event that is sent to a Kafka Topic. This Kafka Topic could be called ```song-analytics```.
 
 An example message might be:
-```{"event_type": "playlist_addition", "song_id": 602, "user_id": NirvanaRocker55, "timestamp": "2024-12-06T11:05:12Z"}
+```{"event_type": "playlist_addition", "song_id": 602, "user_id": NirvanaRocker55, "timestamp": "2024-12-06T11:05:12Z"}```
 
 A consumer such as a data analytics service can subscribe to the ```song-analytics``` topic to then process the event. Thus, the consumer then uses the given information from the message to calculate which songs and artists are currently most popular.
 

@@ -7,7 +7,7 @@ Here are the UNIs and names of this team, as well as what each person contribute
 * kd2990 Kaushal Damania
   * Selinger Optimizer and Modin
 * ap4623 Abhishek Paul
-  * Advanced Debugging in Modin
+  * Advanced Debugging in Modin, Modin with Cloud Storage
 
 ## Modin
 
@@ -350,6 +350,77 @@ The logs provide insights into the distributed execution of Modin operations.
 
 ## Conclusion
 Advanced debugging with Modin enables efficient identification of bottlenecks and better utilization of distributed systems. Leveraging performance profiling, memory tracking, execution plan visualization, and detailed logging ensures workflows are optimized for speed and scalability.
+
+# Modin with Cloud Storage
+
+## Overview
+We had used Cloud RDS for Project 1. But, Modin simplifies data processing from cloud storage systems as well like AWS S3, Azure Blob Storage, and Google Cloud Storage, enabling seamless integration with distributed engines like Ray or Dask.
+
+---
+
+## Tutorials
+
+### 1. Accessing AWS S3 Data
+- **Installation**:
+ ```bash
+ pip install modin[fsspec]
+ ```
+
+- **Example**:
+ ```python
+ import modin.pandas as pd
+
+ s3_url = "s3://bucket-name/dataset.csv"
+ df = pd.read_csv(s3_url)
+ print(df.info())
+ ```
+
+### 2. Accessing Azure Blob Data
+- **Installation**:
+ ```bash
+ pip install azure-storage-blob modin[fsspec]
+ ```
+
+- **Example**:
+ ```python
+ from azure.storage.blob import BlobServiceClient
+ import modin.pandas as pd
+
+ blob_service_client = BlobServiceClient.from_connection_string("your_connection_string")
+ blob_client = blob_service_client.get_blob_client(container="container-name", blob="dataset.csv")
+ with open("temp_dataset.csv", "wb") as f:
+     f.write(blob_client.download_blob().readall())
+
+ df = pd.read_csv("temp_dataset.csv")
+ print(df.head())
+ ```
+
+### 3. Accessing Google Cloud Storage Data
+- **Installation**:
+ ```bash
+ pip install google-cloud-storage modin[fsspec]
+ ```
+
+- **Example**:
+ ```python
+ from google.cloud import storage
+ import modin.pandas as pd
+
+ client = storage.Client()
+ bucket = client.get_bucket("bucket-name")
+ blob = bucket.blob("dataset.csv")
+ blob.download_to_filename("temp_dataset.csv")
+
+ df = pd.read_csv("temp_dataset.csv")
+ print(df.describe())
+ ```
+
+---
+
+## Best Practices
+- Use appropriate authentication methods for secure access (e.g., IAM roles, service accounts).
+- Avoid downloading large datasets locally; process them directly in the cloud when possible.
+- Use chunked or lazy loading for extremely large files.
 
 
 # Sources

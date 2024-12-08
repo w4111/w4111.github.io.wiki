@@ -1,7 +1,7 @@
-Bane Trajkovic (bt2639)
-Andrew Yang (asy213)
-Christopher Henry (cch2201)
-- Tutorial
+* Bane Trajkovic (bt2639)
+* Andrew Yang (asy213)
+* Christopher Henry (cch2201)
+* * Tutorial
 
 # PostGIS
 

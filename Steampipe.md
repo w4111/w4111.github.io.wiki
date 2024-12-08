@@ -328,12 +328,24 @@ We look at how Steampipe relates to the concept of SQL Features and answer this 
 
 #### Example
 
-For project 1, my teammate and I built an application for use in a hospital, which allows patients to book appointments with doctors for storing medical information of patients. The flask application frontend was deployed in GCP. If the cloud was set up to keep a log of api calls and the response status from api calls, a possible use of Steampipe for the application would be to retrieve information about api calls. 
-For example:
-- Most common api calls
-- Failure rate per api call
-- Response status for failing api calls
+For project 1, my teammate and I built an application for use in a hospital, which allows patients to book appointments with doctors for storing medical information of patients. The flask application frontend was deployed in GCP. I might want to check the status of the instance, to ensure it's running.
 
 #### Tutorial
 
-Install Google Cloud plugin: `steampipe plugin install gcp`
+1. Ensure gcloud is setup and connected to the GCP instance.
+2. Install steampipe: `brew install turbot/tap/steampipe`
+3. Install Google Cloud plugin: `steampipe plugin install gcp`
+4. Open terminal and run `steampipe query`
+5. To get the status of the VM, run:
+
+`SELECT`
+  `name,`
+  `status`
+`FROM`
+  `gcp_compute_instance;`
+
+You should see the below in the terminal:
+
+<img width="281" alt="image" src="https://github.com/user-attachments/assets/ab08bdbe-c442-4f2f-b26a-99006f0c91b6">
+
+

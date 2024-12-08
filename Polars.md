@@ -84,7 +84,7 @@ Polars has become a powerful tool, given its integration of several key concepts
 * Polars enforces a consistent schema as DataFrame columns take fixed data types
 * Lazy evaluation ensures that operations can be rearranged for efficiency, which is parallel to query optimization
 
-It's important to note that certain aspects of DBMS are still absent from Polars, such as the ability to perform multiple user transactions and data persistence, since Polars is in memory.
+It's important to note that certain aspects of DBMS are still absent from Polars, such as the ability to perform multiple user transactions and data persistence, since Polars supports in-memory tasks.
 
 ***
 

@@ -8,7 +8,7 @@ List the UNI and names of your team members, and what each person contributed in
 * khs2133 Kezia Setokusumo
   * Effectively compared and contrasted alternatives to Polars. Furthermore, she formatted the wiki page and implemented background on Polars.
 * bcd2136 Brian Donovan
-  * Explained how Polars is a great technology and solves the problem of performance slow down and memory inefficiency. Also, Brian created a cool tutorial on how to use Polars. Additionally, Brian explained how this silly DataFrame library relates to COMS 4111.
+  * Explained how Polars is a great technology and solves the problem of performance slow down and memory inefficiency. Also, Brian created a cool tutorial on how to use Polars. Additionally, Brian explained how this DataFrame library relates to COMS 4111.
 
 ### Polars Solves the Problem of Making Your Queries Run Faster
 ### What is Polars?

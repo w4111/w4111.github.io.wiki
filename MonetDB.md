@@ -13,14 +13,15 @@ List the UNI and names of your team members, and what each person contributed in
 
 ### The Problem and Solution
 
-* Explain the problem that it solves.
-* How does the technology solve the problem?
-* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
-* How it relates to concpts from 4111.  
-* **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
+1. The Problem MonetDB Addresses
 
-Remember, the more detailed and thorough you contrast the technology with the topics in class the better.
-We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.
+Traditional row-based storage systems (e.g., MySQL, SQLite) read all columns of a row even if only a subset of columns is required for a query. For instance, if we only need two columns out of ten, a row-store will still read all ten, resulting in up to five times more data being processed than necessary. This inefficiency becomes more pronounced as the volume of data grows. By analogy, consider a scenario involving nested loop joins (NLJ)[from Lecture]: a row-based execution might require reading m + m*n units of data, while a column-oriented approach might reduce it to roughly m + m*(n/5) if only one-fifth of the columns are needed. Although other column-store systems exist—DuckDB, for example—DuckDB currently shines mainly at small to medium scales. It still faces challenges in parallel processing and may struggle to maintain top performance at large data warehouse scales.
+
+
+2. How MonetDB Solves the Problem
+
+
+3. Alternatives and Comparative Pros & Cons
 
 ### Tutorial
 

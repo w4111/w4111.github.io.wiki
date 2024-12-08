@@ -86,11 +86,6 @@ Polars has become a powerful tool, given its integration of several key concepts
 
 It's important to note that certain aspects of DBMS are still absent from Polars, such as the ability to perform multiple user transactions and data persistence, since Polars is in memory.
 
-
-Remember, the more detailed and thorough you contrast the technology with the topics in class the better.
-We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.
-
-
 ***
 
 ### Tutorial of Polars and its Amazing Features Yay!

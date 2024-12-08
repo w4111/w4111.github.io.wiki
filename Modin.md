@@ -6,6 +6,8 @@ Here are the UNIs and names of this team, as well as what each person contribute
   * The Problem and Solution, Alternatives & Why Modin
 * kd2990 Kaushal Damania
   * Selinger Optimizer and Modin
+* ap4623 Abhishek Paul
+  * Advanced Debugging in Modin
 
 ## Modin
 
@@ -237,10 +239,122 @@ Note: The reason we do a df.head() call after every query is because modin start
 <br> <br>
 Conclusion: Since Modin does not have a query optimizer like a sql database, we need to me mindful while doing joins on large datasets. Some joins which may seem impossible to execute on a single node can be executed if we plan our query properly. To this extend, concepts from Selinger Optimizer prove really helpful.
 
+# Advanced Debugging in Modin
 
-### Sources
+## Overview
+Debugging in Modin involves identifying performance bottlenecks, tracing memory usage, and optimizing distributed data processing workflows. These techniques help developers ensure Modin's operations are efficient and scalable.
+
+---
+
+## Tutorials
+
+### 1. **Performance Debugging**
+Performance debugging focuses on identifying slow operations and improving execution speed.
+
+#### Installation of Profiling Tools
+To profile Modin workflows:
+```bash
+pip install modin[all] line_profiler
+```
+
+#### Example: Profiling a Workflow
+```python
+import modin.pandas as pd
+from line_profiler import LineProfiler
+
+def process_data():
+    df = pd.read_csv("data.csv")
+    df = df[df["value"] > 10]
+    return df.sum()
+
+# Profile the process_data function
+profiler = LineProfiler()
+profiler.add_function(process_data)
+profiler.enable_by_count()
+process_data()
+profiler.print_stats()
+```
+
+### Best Practices
+- Use smaller datasets during profiling to reduce overhead.
+- Analyze the output to pinpoint operations with high execution times.
+
+---
+
+### 2. **Memory Profiling**
+Memory profiling tracks memory usage to optimize workflows and prevent crashes.
+
+#### Installation
+Install `memory_profiler`:
+```bash
+pip install memory_profiler
+```
+
+#### Example: Profiling Memory Usage
+```python
+import modin.pandas as pd
+from memory_profiler import profile
+
+@profile
+def analyze_data():
+    df = pd.read_csv("large_data.csv")
+    return df.mean()
+
+analyze_data()
+```
+
+### Best Practices
+- Profile large workflows to identify memory-hungry operations.
+- Adjust the chunk size or use `partitioned` reads to optimize memory usage.
+
+---
+
+### 3. **Execution Plan Debugging**
+Understand task execution across distributed engines like Ray or Dask. **This is similar the Query Execution Plan using the `EXPLAIN` query taught in class.** 
+
+#### Using Ray Dashboard
+1. Start Modin with Ray:
+    ```python
+    import ray
+    ray.init()
+    ```
+2. Open the Ray dashboard at `http://127.0.0.1:8265` to visualize task execution and resource usage.
+
+#### Using Dask Dashboard
+1. Start Modin with Dask:
+    ```python
+    import dask
+    dask.config.set(scheduler="threads")
+    ```
+2. Access the Dask dashboard at `http://127.0.0.1:8787` for detailed execution graphs.
+
+---
+
+### 4. **Detailed Logging**
+Enable Modin logging to inspect internal operations.
+
+#### Example: Turning on Logging
+```python
+from modin.config import Logger
+Logger.set("DEBUG")
+import modin.pandas as pd
+
+# Perform operations
+df = pd.read_csv("data.csv")
+print(df.head())
+```
+
+The logs provide insights into the distributed execution of Modin operations.
+
+---
+
+## Conclusion
+Advanced debugging with Modin enables efficient identification of bottlenecks and better utilization of distributed systems. Leveraging performance profiling, memory tracking, execution plan visualization, and detailed logging ensures workflows are optimized for speed and scalability.
+
+
+# Sources
 1. [Modin Documentation](https://modin.readthedocs.io/en/latest/getting_started/why_modin/modin_vs_dask_vs_koalas.html#)  
-2. [Dask Documentation](https://docs.dask.org/en/stable/user-interfaces.html)  
+2. [Dask Documentation (User Interfaces)](https://docs.dask.org/en/stable/user-interfaces.html)  
 3. [Koalas Documentation](https://koalas.readthedocs.io/en/latest/)
 4. [Ray Documentation](https://docs.ray.io/en/latest/index.html)
 5. [Dask Documentation](https://docs.dask.org/en/stable/index.html)

@@ -1,4 +1,4 @@
-Valentina  vgs2114
+Valentina Sartori Rodriguez vgs2114
 Zian Xu zx2514
 Elif Sakalli es3951
 Ella Mihailoff em3772
@@ -6,50 +6,32 @@ Ella Mihailoff em3772
 # Ibis - the portable Python dataframe library
 “Ibis defines a Python dataframe API that executes on any query engine – the frontend for any backend data platform, with nearly 20 backends today. This allows Ibis to have excellent performance – as good as the backend it is connected to – with a consistent user experience” https://ibis-project.org/why
 
-## Why: Problems with SQL or Traditional Tools
-1. Unified Abstraction Across Backends  
-SQL syntax and capabilities vary across databases (e.g., PostgreSQL, MySQL, Oracle). Developers must write custom queries for each backend, increasing complexity and redundancy. No standard way to interact with multiple backends in a unified manner leads to fragmented workflows.  
-2. Performance and Scalability  
-Writing performant SQL queries for large datasets often requires intimate knowledge of database internals (e.g., indexing, partitioning). For distributed systems like Spark, SQL lacks native scalability optimizations. Scaling computations while ensuring efficiency is non-trivial and requires manual intervention.  
-3. Pythonic Interface  
-SQL's string-based, declarative nature can feel unnatural for Python developers, making it harder to integrate with Python workflows. Debugging SQL queries is also less intuitive than Pythonic debugging methods. The gap between Python and SQL ecosystems forces developers to switch contexts frequently, reducing productivity.  
-4. Portability  
-SQL queries written for one database often cannot run on another due to syntax differences or unsupported features. Migrating workflows between systems requires substantial rewriting. Lack of portability introduces vendor lock-in and hinders flexibility in choosing storage systems.  
-5. Bridging Analytics and Development  
-Analysts primarily use SQL, while developers use Python. Transitioning from SQL-heavy environments to development workflows often involves redundant work, such as translating queries into Python-based logic. Collaboration between analysts and developers is inefficient due to disparate tools and languages.  
-## What: Challenges in SQL or Traditional Data Processing  
-1. Backend Integration  
-SQL tools are tied to specific backends, requiring separate client libraries and connection management for each system. Managing multiple integrations increases setup complexity and development time.  
-2. High-Level API for Data Manipulation  
-SQL lacks expressive, high-level constructs for operations like joins or aggregations in a Pythonic way. These constructs are verbose and error-prone when dealing with complex logic. SQL's verbosity for advanced manipulations slows down development and increases errors.  
-3. Deferred Execution  
-SQL queries execute immediately, limiting the ability to build, optimize, and debug complex workflows incrementally. Immediate execution prevents iterative development and introduces inefficiencies in query optimization.  
-4. Backend-Specific Optimization  
-SQL optimizations require deep understanding of backend-specific capabilities (e.g., indexes, caching). Generic SQL queries often fail to leverage these optimizations effectively. Writing performant SQL queries is backend-specific and not intuitive.  
-5. Interoperability with Python Ecosystem  
-SQL operates in isolation from Python libraries like Pandas, requiring manual data transfers and format conversions. Switching between SQL and Python workflows creates friction and increases the risk of errors.  
-## How: Problems with SQL and Manual Approaches 
- 1. Backend-Agnostic API  
-SQL doesn't offer a way to write backend-independent queries; even SQL standards like ANSI-SQL are inconsistently implemented. Developers must rewrite queries for each backend, wasting time and resources.  
-2. Push-Down Computation  
-In Python workflows, large datasets are often fetched into memory for processing, causing performance bottlenecks. SQL queries lack an explicit mechanism to push down computations to the database dynamically. Manual management of computation location increases latency and resource usage.  
-3. Performance Optimization  
-SQL optimization requires detailed backend knowledge (e.g., query plans, indexes). Generic queries often perform poorly due to lack of tuning. Optimizing SQL queries for performance is time-consuming and error-prone.  
-4. Consistent User Experience  
-SQL debugging and error handling vary significantly across databases, requiring developers to adapt to different environments. Inconsistent behavior between systems adds overhead for users switching backends.  
+| **Category**               | **Problem**                                                                                     | **Details**                                                                                                                                                                                                                   |
+|----------------------------|-------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Why (Gaps in Traditional Tools)** | **Unified Abstraction Across Backends**  | SQL syntax and capabilities vary across databases (e.g., PostgreSQL, MySQL, Oracle). Developers must write custom queries for each backend, leading to complexity, redundancy, and fragmented workflows.                        |
+|                            | **Performance and Scalability**                          | Writing performant SQL queries requires detailed knowledge of database internals (e.g., indexing, partitioning). Scaling computations efficiently is non-trivial, especially for distributed systems like Spark.               |
+|                            | **Pythonic Interface**                                   | SQL's declarative nature feels unnatural for Python developers, making integration with Python workflows challenging. Debugging SQL queries is less intuitive than Pythonic debugging methods, reducing productivity.          |
+|                            | **Portability**                                          | SQL queries often cannot run across databases due to syntax differences. Migrating workflows requires substantial rewriting, leading to vendor lock-in and reduced flexibility.                                                |
+|                            | **Bridging Analytics and Development**                  | Analysts use SQL, while developers use Python. Transitioning between the two involves redundant work and inefficiencies, as well as reduced collaboration due to disparate tools and languages.                                |
+| **What (Challenges in Traditional Data Processing)** | **Backend Integration**                                     | SQL tools are tied to specific backends, requiring separate libraries and connection management, increasing setup complexity and development time.                                                                           |
+|                            | **High-Level API for Data Manipulation**                | SQL lacks expressive, high-level constructs for operations like joins or aggregations in a Pythonic way. This verbosity slows down development and increases errors.                                                          |
+|                            | **Deferred Execution**                                  | SQL queries execute immediately, limiting the ability to build, optimize, and debug complex workflows incrementally. Immediate execution reduces iterative development efficiency.                                           |
+|                            | **Backend-Specific Optimization**                       | SQL optimizations require knowledge of backend-specific features like indexes and caching. Generic SQL queries often fail to leverage these optimizations effectively.                                                       |
+|                            | **Interoperability with Python Ecosystem**              | SQL operates in isolation from Python libraries like Pandas, requiring manual data transfers and format conversions, introducing friction and error risks.                                                                    |
+| **How (Manual Implementation)** | **Backend-Agnostic API**                                  | SQL doesn't support backend-independent queries. Even ANSI-SQL is inconsistently implemented, requiring developers to rewrite queries for each backend.                                                                      |
+|                            | **Push-Down Computation**                               | Python workflows often fetch large datasets into memory for processing, causing bottlenecks. SQL lacks mechanisms to dynamically push computations to the database.                                                           |
+|                            | **Performance Optimization**                            | SQL optimization requires understanding backend-specific query plans and indexes. Generic queries often perform poorly without tuning, making optimization time-consuming and error-prone.                                    |
+|                            | **Consistent User Experience**                          | SQL debugging and error handling vary significantly across databases, requiring adaptation to different environments, increasing the overhead for developers.                                                                 |
 
 
 
+## How does the technology solve the problem? - Annie
 
-## How does the technology solve the problem?    
-    
-Ibis provides a unified Python dataframe API that abstracts the backend-specific query languages and APIs. Here's how it addresses the issues:    
-**Backend-Agnostic API**: Ibis defines a common API that users can interact with, regardless of the underlying backend. This means users can perform operations without learning multiple query languages or backend-specific APIs, streamlining workflows across different systems.    
-**Push-Down Computation**: Instead of transferring data to the local environment for processing (as with pandas), Ibis translates Python dataframe operations into backend-native queries. This approach ensures computations are executed directly on the backend, leveraging its full power and minimizing data transfer.    
-**Performance Optimization**: By executing computation on the backend, Ibis achieves performance that matches the capabilities of the connected backend. For example, connecting Ibis to a distributed engine like Apache Spark enables distributed computation without additional code changes.    
-**Consistent User Experience**: With support for nearly 20 backends, Ibis provides a consistent API, allowing developers to write code that can easily switch between systems without requiring extensive modifications.
-![newplot (1)](https://github.com/user-attachments/assets/443870d2-581b-4aa6-9b5b-868ddc6a84f9)
-
+Ibis provides a unified Python dataframe API that abstracts the backend-specific query languages and APIs. Here's how it addresses the issues:
+Backend-Agnostic API: Ibis defines a common API that users can interact with, regardless of the underlying backend. This eliminates the need to learn multiple query languages or backend-specific APIs, streamlining workflows across different systems.
+Push-Down Computation: Instead of transferring data to the local environment for processing (as with pandas), Ibis translates Python dataframe operations into efficient backend-native queries. This ensures computations are performed on the backend, leveraging its full power and minimizing data transfer.
+Performance Optimization: By delegating computation to the backend, Ibis achieves performance that matches the capabilities of the connected backend. For example, connecting Ibis to a distributed engine like Apache Spark enables distributed computation without additional code changes.
+Consistent User Experience: Developers use the same Ibis API across nearly 20 supported backends, making it easier to write and maintain code that can seamlessly switch between backends as needed.
 
 ## Alternatives and What Makes Ibis Unique
 What are the alternatives, and what are the pros and cons of the technology compared with alternatives? (what makes it unique?) - Ella 
@@ -110,11 +92,12 @@ Lecture Connection: Lectures on physical database design and storage discuss ind
 Ibis Relevance: Ibis relies on the storage and indexing efficiencies of its backends (e.g., DuckDB for local execution or BigQuery for distributed systems). Its approach of pushing execution to the backend aligns with lecture discussions on minimizing in-memory computations and leveraging backend optimizations​.
 
 ## Tutorial
+
 Why Is Ibis Easier to Use Than Raw SQL?
-Pythonic Syntax for SQL-Like Queries
-Ibis provides a clean Python interface for querying the schema. For example, finding restaurants without a user's allergens becomes straightforward:
-We can avoid nested subqueries and write the logic naturally in Python, reducing errors and improving readability.
+* Pythonic Syntax for SQL-Like Queries
+* Ibis provides a clean Python interface for querying the schema. For example, finding restaurants without a user's allergens becomes straightforward:
+* We can avoid nested subqueries and write the logic naturally in Python, reducing errors and improving readability.
 
 We will use queries from our project 1 part 2 to illustrate this: 
-Instead of constructing a raw SQL query like:
 
+Instead of constructing a raw SQL query like:

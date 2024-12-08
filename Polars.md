@@ -107,7 +107,7 @@ It's important to note that certain aspects of DBMS are still absent from Polars
 
 #### Tutorial
 [Link To Google Collab Code to Follow Along](https://colab.research.google.com/drive/1K7CeqhxKC6KM6nP8n1JKcQPB0OS5zL6v?usp=sharing)
-
+[Link to Polars Titantic Tutorial](https://www.loom.com/share/d452c3031f5342d2a6b5108f0bd40acc?utm_medium=email&_hsenc=p2ANqtz-_Wh57HOfaHx8m59yrbLEhYAHVY_F_USVXVPTstLkv9HU20ncx98FcTArLgAj-rgQ5uPFNNnM1Y_slVVWEujc4eco07Ww&_hsmi=308548805&utm_content=308548805&utm_source=hs_email)
 
 ***
 

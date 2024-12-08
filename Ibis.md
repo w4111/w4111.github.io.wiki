@@ -25,13 +25,20 @@ Ella Mihailoff em3772
 
 
 
-## How does the technology solve the problem? - Annie
-
-Ibis provides a unified Python dataframe API that abstracts the backend-specific query languages and APIs. Here's how it addresses the issues:
-Backend-Agnostic API: Ibis defines a common API that users can interact with, regardless of the underlying backend. This eliminates the need to learn multiple query languages or backend-specific APIs, streamlining workflows across different systems.
-Push-Down Computation: Instead of transferring data to the local environment for processing (as with pandas), Ibis translates Python dataframe operations into efficient backend-native queries. This ensures computations are performed on the backend, leveraging its full power and minimizing data transfer.
-Performance Optimization: By delegating computation to the backend, Ibis achieves performance that matches the capabilities of the connected backend. For example, connecting Ibis to a distributed engine like Apache Spark enables distributed computation without additional code changes.
-Consistent User Experience: Developers use the same Ibis API across nearly 20 supported backends, making it easier to write and maintain code that can seamlessly switch between backends as needed.
+## How does the technology solve the problem?    
+    
+Ibis provides a unified Python dataframe API that abstracts the backend-specific query languages and APIs. Here's how it addresses the issues:     
+    
+Backend-Agnostic API: Ibis defines a common API that users can interact with, regardless of the underlying backend. This eliminates the need to learn multiple query languages or backend-specific APIs, streamlining workflows across different systems.    
+    
+Push-Down Computation: Instead of transferring data to the local environment for processing (as with pandas), Ibis translates Python dataframe operations into efficient backend-native queries. This ensures computations are performed on the backend, leveraging its full power and minimizing data transfer.     
+       
+Performance Optimization: By delegating computation to the backend, Ibis achieves performance that matches the capabilities of the connected backend. For example, connecting Ibis to a distributed engine like Apache Spark enables distributed computation without additional code changes.    
+    
+Consistent User Experience: Developers use the same Ibis API across nearly 20 supported backends, making it easier to write and maintain code that can seamlessly switch between backends as needed.    
+  
+![newplot (1)](https://github.com/user-attachments/assets/3f10727b-e59f-41c6-b2dd-2f899598b70f)
+  
 
 ## Alternatives and What Makes Ibis Unique
 What are the alternatives, and what are the pros and cons of the technology compared with alternatives? (what makes it unique?) - Ella 

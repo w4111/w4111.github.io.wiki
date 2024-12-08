@@ -328,7 +328,7 @@ We look at how Steampipe relates to the concept of SQL Features and answer this 
 
 #### Example
 
-For project 1, my teammate and I built an application for use in a hospital, which allows patients to book appointments with doctors for storing medical information of patients. The flask application frontend was deployed in GCP. I might want to check the status of the instance, to ensure it's running.
+For project 1, my teammate and I built an application for use in a hospital, which allows patients to book appointments with doctors for storing medical information of patients. The flask application frontend was deployed in GCP. Over the lifespan of my application, I might want to query the GCP instance to ensure it's running. I can do that with Steampipe.
 
 #### Tutorial
 

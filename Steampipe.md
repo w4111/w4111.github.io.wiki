@@ -340,6 +340,5 @@ For project 1, my teammate and I built an application for use in a hospital, whi
 
 You should see the below in the terminal (N.B. name is the name of the VM instance):
 
-<img width="281" alt="image" src="https://github.com/user-attachments/assets/ab08bdbe-c442-4f2f-b26a-99006f0c91b6">
-
+<img width="345" alt="image" src="https://github.com/user-attachments/assets/3d5cf88c-4b07-4aa5-aedc-fac68a1bc3bd">
 

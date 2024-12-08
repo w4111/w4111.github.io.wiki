@@ -109,6 +109,8 @@ It's important to note that certain aspects of DBMS are still absent from Polars
 [Link To Google Collab Code to Follow Along](https://colab.research.google.com/drive/1K7CeqhxKC6KM6nP8n1JKcQPB0OS5zL6v?usp=sharing)
 
 
+***
+
 
 **References**
 

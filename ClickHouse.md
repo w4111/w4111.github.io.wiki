@@ -42,8 +42,11 @@ Query execution is vectorized and parallelized to improve efficiency by utilizin
 ### Tutorial
 #### Example
 
-Construct and describe a compelling example of the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
+The operation of ClickHouse is basically the same as SQL we learned in the w4111 lectures.
+You could try it on ClickHouse PlayGround(https://sql.clickhouse.com/) to test its performance.
+Here, I demonstrated the efficiency of ClickHouse on the aggregation function Count().
 
 #### Tutorial
-
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+![image](https://github.com/user-attachments/assets/a02e8dda-d1c1-4180-906c-35cac37ef727)
+![image](https://github.com/user-attachments/assets/a5710204-0f03-47c3-b46f-48b3099d763b)
+It can be observed that it optimizes the query automatically so it doesn't have to iterate through the whole table. And it only takes 0.029s to return the result on such a big dataset 

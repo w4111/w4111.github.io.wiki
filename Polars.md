@@ -68,8 +68,8 @@ In comparison to DuckDB and Modin, Polars comes with several advantages:
 
 DuckDB and Modin may be more suitable options under different circumstances. DuckDB is preferable for SQL-heavy workflows that perform queries directly on large disk files. Modin is ideal for spreading operations across clusters and as a straightforward but more powerful substitute for Pandas.
 
-### How it relates to concepts from 4111.  
-  * DataFrames utilize relational algebra
+### How Does Polars Relate to This Class?  
+**1.DataFrames utilize relational algebra:**
   * Query Optimization via lazy evaluation and predicate pushdown
   * Schema and Type Enforcement:
 
@@ -80,14 +80,8 @@ We've discussed the relational model, constraints, SQL features, transactions, q
 
 ### Tutorial of Polars and its Amazing Features Yay!
 
-**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
-
-#### Example
-
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
-
 #### Tutorial
-
+[Link To Google Collab Code to Follow Along](https://colab.research.google.com/drive/1K7CeqhxKC6KM6nP8n1JKcQPB0OS5zL6v?usp=sharing)
 
 
 

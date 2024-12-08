@@ -93,7 +93,7 @@ It's important to note that certain aspects of DBMS are still absent from Polars
 
 #### DBMS
 * A DBMS can use tables or relational databases to store data on disks
-* As data persists on the disk, the DBMS can execute recovery or indexing operations in the future
+* As data persists on the disk, the DBMS can execute recovery or indexing procedures in the future
 * Closing the program will not cause data results to be lost, maintaining persistence
 
 ***

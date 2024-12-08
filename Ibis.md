@@ -33,36 +33,24 @@ Ibis provides a unified Python dataframe API that abstracts the backend-specific
 **Performance Optimization**: By delegating computation to the backend, Ibis achieves performance that matches the capabilities of the connected backend. For example, connecting Ibis to a distributed engine like Apache Spark enables distributed computation without additional code changes.
 **Consistent User Experience**: Developers use the same Ibis API across nearly 20 supported backends, making it easier to write and maintain code that can seamlessly switch between backends as needed.
 
-## Alternatives and What Makes Ibis Unique
-What are the alternatives, and what are the pros and cons of the technology compared with alternatives? (what makes it unique?) - Ella 
-Alternatives
-Pandas 
-Polars 
-Dask DataFrame 
-Vaex
-## Why Ibis? The Pros and Cons of Alternatives Compared to Ibis 
-Pandas: a Python library used for data manipulation and analysis 
-Pros compared to Ibis: 
-API: Comprehensive functionality for in-memory data manipulation, with many community-driven extensions
-Easy to use: Syntax is simple and easy for beginners to pick up 
-Easily integrates with other Python libraries 
-Cons compared to Ibis:
-Scalability is limited: Pandas loads the data set into the computer's memory, and while this works well for small to medium scale data, it can become difficult for very large datasets 
-What makes Ibis unique Ibis interacts directly with backends like SQL databases, which are designed to handle large datasets efficiently, which avoids needing to load all of the data into memory at once 
-No native multi-backend support: Pandas operates on local CSV files, Excel sheets, or in-memory data structures, meaning that if you wanted to switch from working with a CSV file to a database or a cloud based data system, you would have to significantly change your code.  
-What makes Ibis unique: Ibis provides a single API that works across various backends, like DuckDB, PostgreSQL, BigQuery, allowing you to write code once and run it on different systems without needing to make significant changes
-Local-only execution: Pandas data operations are processed on your local machine, meaning it works only on the data stored locally on RAM or disk. This becomes a problem when datasets are stored somewhere else like in a database or a cloud storage system because getting the data to transfer locally can be inefficient or not even possible for very large datasets
-What makes Ibis unique: Ibis lets you execute data manipulation directly on remote systems. For example, say you’re using BigQuery, Ibis will translate your operations into SQL and executed directly in BigQuery's cloud environment, so that you don’t need to move any data locally
-Dask DataFrame: A parallelized implementation of Pandas, meant for processing large tabular data & larger than memory data sets 
-Pros compared to Ibis: 
-Dask DataFrame uses the same API as Pandas and because it's all in Python, it’s straightforward and easy for beginners 
-Can handle datasets larger than the available memory by using out-of-core processing, meaning the system processes data in smaller chunks as needed 
-Works well with cluster-computing frameworks
-Cons compared to Ibis: 
-Dask is focused more on scalability within its own ecosystem, meaning the user has to follow Dask specific ways of doing things and it doesn’t provide the user with single interface to work with different types of data systems 
-What makes Ibis unique: Ibis combines backend abstraction with SQL integration, offering portability across systems
-For distributed execution, it requires additional setup 
-What makes Ibis unique: allows for seamless transition between backends
+## Alternatives
+
+### Pandas
+- **Description:** A Python library used for data manipulation and analysis.
+
+#### Pros Compared to Ibis:
+- **API:** Comprehensive functionality for in-memory data manipulation, with many community-driven extensions.
+- **Easy to use:** Syntax is simple and beginner-friendly.
+- **Integration:** Easily integrates with other Python libraries.
+
+#### Cons Compared to Ibis:
+- **Scalability is limited:**
+  - Pandas loads datasets into the computer's memory. This works well for small to medium-scale data but struggles with very large datasets.
+  - **What makes Ibis unique:** Ibis interacts directly with backends like SQL databases, which handle large datasets efficiently, avoiding the need to load all data into memory at once.
+- **No native multi-backend support:**
+  - Pandas operates on local CSV files, Excel sheets, or in-memory data structures. Switching to a database or cloud-based system requires significant code changes.
+  - **What makes Ibis unique:** Ibis provides a single API that works across various backends (e.g., DuckDB, PostgreSQL, BigQuery). This allows you to write code once and run it on different systems with minimal changes.
+- **Lo
 
 ## Connection Between Ibis and COMS 4111 
 Ibis relates to key database concepts covered in COMS 4111, particularly data modeling, query optimization, and database APIs, which emphasize how modern tools bridge abstraction gaps between users and database backends. Here are the most relevant connections:
@@ -114,12 +102,3 @@ WHERE NOT EXISTS (
 );
 
 
-We can achieve the same with Ibis:
-
-
-```python
-safe_restaurants = restaurants.filter(
-    ~restaurants.rest_name.isin(
-        allergens.filter(allergens.user_id == 11).select("rest_name")
-    )
-)

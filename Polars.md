@@ -7,7 +7,7 @@ List the UNI and names of your team members, and what each person contributed in
 
 * khs2133 Kezia Setokusumo
   * Effectively compared and contrasted alternatives to Polars. 
-  * Highlighted how Polars supports or goes against different database management themes.
+  * Highlighted how Polars is analogous to or opposite from varying database management themes.
   * Furthermore, she formatted the wiki page and implemented background on Polars.
 
 * bcd2136 Brian Donovan

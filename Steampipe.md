@@ -14,7 +14,7 @@ Resources are spread across multiple platforms, each with its own APIs, CLIs, or
 
  - **Inefficiency in Data Access:**
 Retrieving resource information from cloud or SaaS platforms involves developing REST API calls, deciphering responses, or managing different CLIs, which can require different syntaxes.
- - **Limited Unified Insights:**
+ - **Limited Cross-Platform Insights:**
 Existing tools are often limited to specific ecosystems. For example, Clusterpedia only provides solutions for Kubernetes.
 
 

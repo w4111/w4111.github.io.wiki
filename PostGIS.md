@@ -1,6 +1,7 @@
 Bane Trajkovic (bt2639)
 Andrew Yang (asy213)
 Christopher Henry (cch2201)
+- Tutorial
 
 # PostGIS
 
@@ -43,8 +44,8 @@ In addition, PostGIS allows users to derive specific features of geometric data,
 Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
 
 #### Tutorial
+Colab Notebook tutorial (⌐■_■): https://colab.research.google.com/drive/1DyH-hNTOldGNIneofR8i6hzylH9xbHdv?usp=sharing 
 
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
 
 
 

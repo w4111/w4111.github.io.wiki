@@ -32,7 +32,7 @@ Steampipe has over 140 plugins. Therefore, it allow integration with many platfo
     - Network services like DNS and HTTP  
     - Cloud-based services like GitHub, Salesforce, and ServiceNow
  - **Relational Representation of Resources:**
-Resources are represented as tables in a PostgreSQL or SQLite database, making them easy to query, join, and aggregate​​.
+Resources are represented as tables in a PostgreSQL or SQLite database, making them easy to query/join/aggregate​​.
  - **Flexibility of Data Outputs:**
 Outputs are available in many formats (e.g., JSON, CSV, relational views), which enables compatibility with different automation tools and Business Intelligence  dashboards​​.
  - **Caching and Performance Enhancements:**

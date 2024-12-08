@@ -82,9 +82,19 @@ DuckDB and Modin may be more suitable options under different circumstances. Duc
 Polars has become a powerful tool, given its integration of several key concepts of database management: 
 * Polars is optimized for executing operations such as filtering, joining, and selecting, which are highly similar to relational algebra operations
 * Polars enforces a consistent schema as DataFrame columns take fixed data types
-* Lazy evaluation ensures that operations can be rearranged for efficiency, which is parallel to query optimization
+* Lazy evaluation ensures that operations can be rearranged for efficiency, which is comparable to query optimization
 
-It's important to note that certain aspects of DBMS are still absent from Polars, such as the ability to perform multiple user transactions and data persistence, since Polars supports in-memory tasks.
+It's important to note that certain aspects of DBMS are still absent from Polars, such as the ability to perform multiple user transactions, ACID compliance, and data persistence. The gap between DBMS and Polars is mainly because Polars supports in-memory tasks. We can better understand why the two differ by explaining how Polars and DBMS maintain (or don't) persistence.
+
+#### Polars
+* Data is retrieved from external files, and subsequent calculations or transformations are done in-memory
+* Outputs can be exported to files, but they are not stored on a disk
+* Polars performs well for data processing but not data storage, making it suboptimal for persistence
+
+#### DBMS
+* A DBMS can use tables or relational databases to store data on disks
+* As data persists on the disk, the DBMS can execute recovery or indexing operations in the future
+* Closing the program will not cause data results to be lost, maintaining persistence
 
 ***
 

@@ -5,8 +5,6 @@ List the UNI and names of your team members, and what each person contributed in
 
 * vd2468 Vishal Dubey
   * wrote the template 
-* vv2372 Vineeth Vajipey
-  * banana
 
 ## Name of the Technology/Tool
 

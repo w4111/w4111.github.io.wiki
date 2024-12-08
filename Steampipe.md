@@ -344,7 +344,7 @@ For project 1, my teammate and I built an application for use in a hospital, whi
 `FROM`
   `gcp_compute_instance;`
 
-You should see the below in the terminal (NAME is the name of your VM instance):
+You should see the below in the terminal (N.B. name is the name of the VM instance):
 
 <img width="281" alt="image" src="https://github.com/user-attachments/assets/ab08bdbe-c442-4f2f-b26a-99006f0c91b6">
 

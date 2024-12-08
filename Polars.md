@@ -79,7 +79,7 @@ DuckDB and Modin may be more suitable options under different circumstances. Duc
 ***
 
 ### Polars and DBMS concepts
-Polars has become a powerful tool, given its integration of several key concepts of database management: 
+Polars has become a powerful tool, given its integration of several important database management concepts: 
 * Polars is optimized for executing operations such as filtering, joining, and selecting, which are highly similar to relational algebra operations
 * Polars enforces a consistent schema as DataFrame columns take fixed data types
 * Lazy evaluation ensures that operations can be rearranged for efficiency, which is comparable to query optimization

@@ -19,7 +19,7 @@ In addition, PostGIS allows users to derive specific features of geometric data,
 3. **Elasticsearch**
 - Although not a database solution in itself, it provides powerful geospatial query tools that can be used for GIS data.
 
-##TODO:
+## TODO:
 * Explain the problem that it solves.
 **Expands postgres to allow for the handling of spatial data via new spatial datatypes, spatial indexing, and spatial functions. Therefore, the relational model underlying SQL can be applied to spatial data.
 * How does the technology solve the problem?
@@ -34,6 +34,17 @@ In addition, PostGIS allows users to derive specific features of geometric data,
 ***spatial datatypes: compare and contrast
 * **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
 
-##Tutorial
-* Chris plans to do this
+### Tutorial
+** Chris plans to do this. My project 1 was related to libraries in the Manhattan area, so I can run a GIS query on those addresses to get some interesting results etc etc
+**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
+
+#### Example
+
+Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
+
+#### Tutorial
+
+Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+
+
 

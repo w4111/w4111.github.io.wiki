@@ -42,6 +42,7 @@ Add links to tutorial pages here.  When you add a new page, [you should follow t
 * [[Feldera]]
 * [In-DB Machine Learning (Apache MADlib)](https://github.com/w4111/w4111.github.io/wiki/In%E2%80%90DB-Machine-Learning-(Apache-MADlib))
 * [[MonetDB]]
+* [[ClickHouse]](https://github.com/w4111/w4111.github.io/wiki/ClickHouse)
 * [[Your Technology Here]]
 
 

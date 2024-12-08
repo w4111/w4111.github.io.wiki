@@ -340,7 +340,7 @@ For project 1, my teammate and I built an application for use in a hospital, whi
 
 `SELECT name, status` \
 `FROM gcp_compute_instance` \
-`WHERE name = 'name-of-vm-instance';` \
+`WHERE name = 'name-of-vm-instance';` 
 
 You should see the below in the terminal (N.B. name is the name of the VM instance):
 

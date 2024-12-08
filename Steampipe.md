@@ -6,7 +6,7 @@
 
 **1 - WHAT PROBLEM DOES STEAMPIPE SOLVE?**
 
-  Steampipe streamlines the retrieval of data across cloud services, SaaS applications and other platforms, using SQL-based queries.
+  Steampipe facilitates the retrieval of data across cloud services, SaaS applications and other platforms, using SQL-based queries.
  
  The problems it solves include:
  - **Data Fragmentation Across Platforms:**

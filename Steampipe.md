@@ -335,14 +335,8 @@ For project 1, my teammate and I built an application for use in a hospital, whi
 1. Ensure gcloud is setup and connected to the GCP instance.
 2. Install steampipe: `brew install turbot/tap/steampipe`
 3. Install Google Cloud plugin: `steampipe plugin install gcp`
-4. Open terminal and run `steampipe query`
-5. To get the status of the VM, run:
-
-`SELECT`
-  `name,`
-  `status`
-`FROM`
-  `gcp_compute_instance;`
+4. Open terminal and run: `steampipe query`
+5. To get the status of the VM, run: `SELECT name, status FROM gcp_compute_instance;`
 
 You should see the below in the terminal (N.B. name is the name of the VM instance):
 

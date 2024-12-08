@@ -9,7 +9,7 @@ List the UNI and names of your team members, and what each person contributed in
   * Wrote the problem, alternatives, and relationship with 4111
 
 
-## Name of the Technology/Tool
+## MonetDB : 
 
 ### The Problem and Solution
 

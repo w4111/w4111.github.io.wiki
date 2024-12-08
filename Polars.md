@@ -84,7 +84,7 @@ Polars has become a powerful tool, given its integration of several important da
 * Polars enforces a consistent schema as DataFrame columns take fixed data types
 * Lazy evaluation ensures that operations can be rearranged for efficiency, which is comparable to query optimization
 
-It's important to note that certain aspects of DBMS are still absent from Polars, such as the ability to perform multiple user transactions, ACID compliance, and data persistence. The gap between DBMS and Polars is mainly because Polars supports in-memory tasks. We can better understand why the two differ by explaining how Polars and DBMS maintain (or don't) persistence.
+It's important to note that certain aspects of DBMS are still absent from Polars, such as the ability to perform multiple user transactions, ACID compliance, and data persistence. The gap between DBMS and Polars is mainly because Polars supports in-memory tasks. We can better understand why the two differ by explaining how DBMS and Polars maintain (or don't) persistence.
 
 #### Polars
 * Data is retrieved from external files, and subsequent calculations or transformations are done in-memory

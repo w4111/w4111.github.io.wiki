@@ -32,7 +32,7 @@ Polars solves and addresses performance slowdowns and memory inefficiency throug
 
 **1.Columnar Data Structure**
 
-Polars utilizes an arrow-based columnar memory layout, which is a fancy way to say the data is stored column by column. This leads to better compression as data within the same column is stored are often of the same type. This is compared to the traditional row by row layouts making it harder to compress as rows may have data of different types. Additionally, the operations of the database can be vectorized leading to improved computational efficiency. Specifically, Apache Arrow is utilized here to process queries in a vectorized manner.
+Polars utilizes an arrow-based columnar memory layout, which is a fancy way to say the data is stored column by column. This leads to better compression as data within the same column is stored are often of the same type. This is compared to the traditional row-by-row layouts, making it harder to compress as rows may have data of different types. Additionally, the operations of the database can be vectorized leading to improved computational efficiency. Specifically, Apache Arrow is utilized here to process queries in a vectorized manner.
 
 **2.Lazy Execution**
 
@@ -76,15 +76,16 @@ In comparison to DuckDB and Modin, Polars comes with several advantages:
 
 DuckDB and Modin may be more suitable options under different circumstances. DuckDB is preferable for SQL-heavy workflows that perform queries directly on large disk files. Modin is ideal for spreading operations across clusters and as a straightforward but more powerful substitute for Pandas.
 
-
 ***
 
-### How Does Polars Relate to This Class?  
-**1.DataFrames utilize relational algebra:**
-  * Query Optimization via lazy evaluation and predicate pushdown
-  * Schema and Type Enforcement:
+### Polars and DBMS concepts
+Polars has become a powerful tool, given its integration of several key concepts of database management: 
+* Polars is optimized for executing operations such as filtering, joining, and selecting, which are highly similar to relational algebra operations
+* Polars enforces a consistent schema as DataFrame columns take fixed data types
+* Lazy evaluation ensures that operations can be rearranged for efficiency, which is parallel to query optimization
 
-* **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
+It's important to note that certain aspects of DBMS are still absent from Polars, such as the ability to perform multiple user transactions and data persistence, since Polars is in memory.
+
 
 Remember, the more detailed and thorough you contrast the technology with the topics in class the better.
 We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.

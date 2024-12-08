@@ -332,7 +332,7 @@ For project 1, my teammate and I built an application for use in a hospital, whi
 
 #### Tutorial
 
-1. Ensure gcloud is setup and connected to the GCP instance.
+1. Ensure gcloud is setup and connected to the GCP instance. \
 In the terminal:
 2. Install steampipe: `brew install turbot/tap/steampipe`
 3. Install Google Cloud plugin: `steampipe plugin install gcp`

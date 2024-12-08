@@ -335,7 +335,6 @@ For project 1, my teammate and I built an application for use in a hospital, whi
 1. Ensure gcloud is setup and connected to the GCP instance.
 <br>
 Then, in the terminal:
-<br>
 2. Install steampipe: `brew install turbot/tap/steampipe`
 3. Install Google Cloud plugin: `steampipe plugin install gcp`
 4. Open terminal and run: `steampipe query`

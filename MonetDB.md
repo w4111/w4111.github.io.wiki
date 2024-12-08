@@ -9,7 +9,7 @@ List the UNI and names of your team members, and what each person contributed in
   * Wrote the problem, alternatives, and relationship with 4111
 
 
-## MonetDB : 
+## MonetDB - Column-store database management system
 
 ### The Problem and Solution
 

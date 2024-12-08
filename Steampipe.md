@@ -34,7 +34,7 @@ Steampipe has over 140 plugins. Therefore, it allow integration with many platfo
  - **Relational Representation of Resources:**
 Resources are represented as tables in a PostgreSQL or SQLite database, making them easy to query/join/aggregate​​.
  - **Flexibility of Data Outputs:**
-Outputs are available in many formats (e.g., JSON, CSV, relational views), which enables compatibility with different automation tools and Business Intelligence  dashboards​​.
+Outputs from Steampipe queries are available in many formats (e.g., JSON, CSV, relational views), which enables compatibility with different automation tools and Business Intelligence  dashboards​​.
  - **Caching and Performance Enhancements:**
 With Steampipe, retrieved data are stored in ephemeral tables. This reduces repetitive API calls, and improves response times​. 
  - **Cross-Platform Data Aggregation:**

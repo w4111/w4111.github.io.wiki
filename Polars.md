@@ -10,7 +10,13 @@ List the UNI and names of your team members, and what each person contributed in
 * bcd2136 Brian Donovan
   * Explained how Polars is a great technology and solves the problem of performance slow down and memory inefficiency. Also, Brian created a cool tutorial on how to use Polars. Additionally, Brian explained how this DataFrame library relates to COMS 4111.
 
+
+***
+
 ### Polars Solves the Problem of Making Your Queries Run Faster
+
+
+
 ### What is Polars?
 Polars delivers a DataFrame library that optimizes queries for efficient memory space, processes datasets of sizes larger than available RAM and follows a strict schema. Additionally, Polars' core uses Rust programming language, enabling more control over query engine performance aspects. Given all its characteristics, Polars' primary offering is its ability to conduct optimal out-of-memory data processing for high-performance applications.
 
@@ -37,7 +43,9 @@ Polars utilizes lazy execution, allowing computations to be deferred until a res
 Multi-Threading is a methodology to execute tasks in parallel and is well utilized by Polars. By executing tasks in parallel, CPU utilization is maximized, especially for complex computations, allowing for scalability with larger datasets. The multithreading is done by dividing tasks into smaller chunks and each subset for the task can be processed by a different thread, and this step is also referred to as parallelization. These threads are then gathered into a thread pool, a collection of executions, which can be reused for multiple tasks, and reduces redundancy as well.
 
 
-### What are the alternatives, and what are the pros and cons of the technology compared with alternatives? (what makes it unique?)
+***
+
+### What are possible Alternatives to Polars?
 Some common alternatives to Polars include DuckDB and Modin:
 
 **1. DuckDB**

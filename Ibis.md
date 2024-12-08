@@ -54,7 +54,7 @@ What are the alternatives, and what are the pros and cons of the technology comp
 - **No native multi-backend support:**
   - Pandas operates on local CSV files, Excel sheets, or in-memory data structures. Switching to a database or cloud-based system requires significant code changes.
   - **What makes Ibis unique:** Ibis provides a single API that works across various backends (e.g., DuckDB, PostgreSQL, BigQuery). This allows you to write code once and run it on different systems with minimal changes.
-- **Local-only execution: Pandas data operations are processed on your local machine, meaning it works only on the data stored locally on RAM or disk. This becomes a problem when datasets are stored somewhere else like in a database or a cloud storage system because getting the data to transfer locally can be inefficient or not even possible for very large datasets
+- **Local-only execution**: Pandas data operations are processed on your local machine, meaning it works only on the data stored locally on RAM or disk. This becomes a problem when datasets are stored somewhere else like in a database or a cloud storage system because getting the data to transfer locally can be inefficient or not even possible for very large datasets
   - **What makes Ibis unique:** Ibis lets you execute data manipulation directly on remote systems. For example, say you’re using BigQuery, Ibis will translate your operations into SQL and executed directly in BigQuery's cloud environment, so that you don’t need to move any data locally
 ### Dask DataFrame
 - **Description:** A parallelized implementation of Pandas, designed for processing large tabular data and datasets larger than memory.

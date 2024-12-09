@@ -68,9 +68,21 @@ We can compare Feldera with its alternatives in different domains, like traditio
 | **Feature**                  | **PostgreSQL** | **Kafka** | **Google Spanner** | **Feldera**                 |
 |------------------------------|---------------------------------------------|-----------------|-------------------------------|-----------------------------|
 | **Schema**       | Rigid, predefined schema                   | Schema-less     | Fixed schema, distributed     | Flexible schema with dynamic views |
-| **Real-Time Data Processing**| Limited to batch updates        | Excellent (Event-driven) | Good (Strong consistency)     | Excellent (Stream-based + SQL) |
-| **Transactions**             | ACID-compliant                             | Eventual Consistency | Global ACID transactions      | ACID-compliant + Real-time streaming |
+| **Real-Time Data Processing**| Limited to batch updates        | Excellent as it is event-driven) | Good as there is strong consistency     | Excellent as it is stream-based on top of SQL |
+| **Transactions**             | ACID-compliant                             | Eventual Consistency | Global ACID transactions      | ACID-compliant with real-time streaming |
 | **Best For**                 | Structured, static data                    | Event-driven architectures | Cloud-native, globally distributed systems | Hybrid workloads requiring real-time processing and transactions |
+
+** Pros of Feldera over others: **
+
+1. It combines the best features of traditional relational databases and streaming platforms like Kafka, so it eliminates the need for separate systems for transactional and analytical workloads. For example it can handle transactional updates while simultaneously running real-time analytics.
+2. It supports views that adapt dynamically to incoming streams, as compared to traditional databases where views are static.
+3. It uses stream checkpointing to ensure minimal data loss during failures. Compared to Kafka, it has better integration with SQL-based querying and schema enforcement.
+
+** Cons of Feldera over others: **
+
+1. Feldera may not outperform these systems in their specific domains, like Kafka for pure streaming or Google Spanner for globally consistent transactions.
+2. Balancing both transactional and streaming workloads could lead to suboptimal performance in highly demanding use cases focused exclusively on one type of workload.
+3. It has fewer third-party tools, plugins, and libraries compared to PostgreSQL, Kafka, and Google Spanner.
 
 ### What makes Feldera unique?
 

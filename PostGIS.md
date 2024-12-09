@@ -40,6 +40,20 @@ PostGIS extends PostgreSQL with powerful geospatial capabilities, solving these 
 * Built-in geographic calculations
    - Handles complex geographic computations with precision such as great-circle distances (shortest distance on Earth's surface)
 
+#### Relation to concepts from 4111
+
+PostGIS ties directly to several foundational database concepts covered during the lectures:
+
+* Schema design and data types
+
+PostGIS extends the relational model with spatial data types (`geometry`, `geography`) and supports schemas that store spatial and non-spatial data together.
+
+* Indexing and query optimization
+
+PostGIS employs GiST (Generalized Search Tree) spatial indexing, as opposed to B-tree indexing, covered during the lecture, which is less useful for spatial data.
+
+* Joins 
+PostGIS enables joins between different tables with join key being the spatial relationship
 
 
 PostGIS builds upon PostgreSQL by focusing specifically on geospatial data. People who work in the GIS (Geographic Information System) sphere often work with large amounts of spatial data, and require a streamlined way to work with and analyze this data. This is especially difficult to do by default using Postgres, since much of GIS data is in geometric form (i.e. points, lines, polygons) in both 2D and 3D.

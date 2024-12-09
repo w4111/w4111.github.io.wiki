@@ -111,8 +111,11 @@ In class, we discussed how data is stored across different layers of memory and 
 ### Data Storage Design
 Apache Kafka follows a distributed log storage pattern. In other words, this approach stores all incoming data sequentially in an append-only log, meaning that the data is written in the order it arrives and that once the data is written, it cannot be modified. This design allows efficient sequential read/write operations for both writes by producers and reads by consumers. Kafka storage is optimized for sequential access patterns rather than random access, which ensure optimal performance. 
 Kafka’s storage architecture relies on the following core components: topics and partitions, log segments, and index files.
+
 _Topics and Partitions: _Topics are logical groupings that represent categories or streams of data. An example of such logical groupings are “temperature_readings” or “vehicle_location.” Topics are the logical abstraction for data streams. Partitions are subdivisions within a topic that act as independent logs. Each partition can scale independently and can be distributed across multiple brokers to allow for parallel processing. Partitions are stored as directories on a disk, and it contains the log segments. Partitions also allow Kafka to horizontally scale by spreading data and loading across brokers. 
+
 _Log Segments: _Each partition contains a series of log segments, which are files on disk storing messages. Segment files are named using the base offset of the first message in the segment. Log segments are rolled over either when a specific size is reached or a specific time period elapses.
+
 _Index Files:_ Kafka uses two types of index files for fast data access. An offset index maps message offsets to their physical file positions for fast lookups. Time index maps timestamps to their physical file positions for efficient time-based searches. Both types of maps are considered sparse indexes, which means that they store only a subset of entries to memory. The rest of the entries are fetched from the disk when needed. 
 Next, we will discuss how Kafka brokers handle data along with clients access Kakfa data. 
 ### How Kafka Brokers Handle Data

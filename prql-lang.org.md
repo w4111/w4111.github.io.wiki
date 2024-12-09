@@ -69,3 +69,6 @@ select {
     class_name = classes.name
 }
 ```
+
+### Sources
+* https://prql-lang.org/

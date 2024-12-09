@@ -77,7 +77,7 @@ PostGIS relates directly to several core database concepts covered during the le
     JOIN cities
     ON ST_DWithin(parks.location, cities.center, 10000);
     ```
-    This query finds parks near each city using spatial joins based on distance.
+    This query finds parks near each city using spatial join based on distance.
 
 #### Summary
 

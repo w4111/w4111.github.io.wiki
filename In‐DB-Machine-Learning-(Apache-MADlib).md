@@ -9,7 +9,7 @@ List the UNI and names of your team members, and what each person contributed in
 [Apache MADlib](http://madlib.apache.org/) is an open-source library for scalable in-database analytics. It provides parallel implementations of mathematical, statistical, graph, and machine learning methods and functions, supporting both structured and unstructured data. MADlib runs on Greenplum database (GPDB) and and PostgreSQL.
 
 ![High-level Overview of MADlib's Architecture](https://cwiki.apache.org/confluence/download/attachments/61328388/madlib%20architecture.png?version=1&modificationDate=1447463231000&api=v2)
-_Figure 1. Madlib Architecture has three primary components: 1. the Python driver functions, 2. C++ implementation functions, 3. C++ database abstraction layer_
+_Figure 1. MADlib Architecture has three primary components: 1. the Python driver functions, 2. C++ implementation functions, 3. C++ database abstraction layer_
 
 ### The Problem and Solution
 * Explain the problem that it solves.
@@ -43,3 +43,7 @@ Construct and describe a compelling example for the technology that is motivated
 #### Tutorial
 
 Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+
+#### Sources
+[MADlib Wiki](https://cwiki.apache.org/confluence/display/MADLIB/Apache+MADlib)
+[MADlib Documentation](https://madlib.apache.org/docs/latest/index.html)

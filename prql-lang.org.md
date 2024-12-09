@@ -1,36 +1,32 @@
 * al4576 Alice Lin
-  * wrote the template 
+  * all
 
 ## Name of the Technology/Tool
 
 PRQL (Pipelined Relational Query Language)
 
 ### The Problem and Solution
-
+* Explain the problem that it solves.
 SQL, despite its widespread adoption since the 1970s, faces significant limitations that limit its effectiveness in modern database environments. When dealing with intricate queries and huge datasets, the language's scalability issues frequently result in resource-intensive procedures and performance loss. When working with numerous tables or sizable datasets, the intricacy of join procedures can significantly affect query speed. Developers can find it difficult to fully utilize SQL's capabilities due to its steep learning curve for advanced features and optimization strategies. As applications grow in size, performance problems become more noticeable because poorly constructed queries can result in hidden bottlenecks, decreased throughput, and higher resource usage. 
 
+* How does the technology solve the problem?
 To fix these problems, PRQL (Pipelined Relational Query Language) introduces a pipeline-based approach where transformations flow logically from top to bottom, making queries easier to read and maintain. The language incorporates modern programming features such as variables, functions, and improved null handling, while eliminating common SQL pain points like trailing comma issues and repeated column references. PRQL's design philosophy is to be pipelined (obviously), simple, open, extensible, and analytical. That is to say, each line of the query is based off the previous line’s result, queries are simple to compose, the language is open-source, is meant to be bulit upon, and prioritizes analytic queries.
 
 PRQL's architecture is based on a curated set of orthogonal transformations that combine to form a coherent pipeline, making queries both composable and extensible. The language compiles to standard SQL, ensuring compatibility with existing database systems while providing additional benefits like column lineage tracking and type inspection capabilities. In addition, if PRQL doesn't offer an implementation for SQL features, SQL can be embedded directly in the code.
 
+* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
 There are alternative query languages to PRQL, however each come with specific limitations. For instance, dplyr and dbplyr offer pipeline-based data processing, but they are only compatible with R and need a R runtime in order to compile SQL. Kusto Query Language (KQL) also has a pipelined syntax, but only works with Kusto-compatible data. N1QL offers a SQL-like syntax and mild learning curve but is only intended for JSON data in Couchbase services.
 
 PRQL distinguishes itself through several unique advantages. Because it's a new language, it allows compilation to multiple SQL dialects while maintaining compatibility with any SQL database. The developer experience is significantly enhanced through its clear pipeline structure, simple to use and read syntax, and straightforward query modification capabilities. This combination of factors sets PRQL apart from alternatives that typically restrict users to specific ecosystems or databases.
 
 However, the biggest con of PRQL by far is that PRQL doesn't support INSERT, UPDATE, or DELETE operations. By design, PRQL restricts development to only SELECT operations in order to excel at data analysis and transformations. Thus, even simple operations like creating and populating temporary tables require traditional SQL. This poses data pipeline issues, where analysts must translate their PRQL code to SQL before they can be used in a production data pipeline.
 
-* Explain the problem that it solves.
-* How does the technology solve the problem?
-* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
-* How it relates to concpts from 4111.  
-* **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
+PRQL's pipeline structure naturally mirrors internal query execution plans in database systems. Each transformation in PRQL explicitly represents a step in data processing, making the execution flow clear and predictable. Unlike SQL, where the execution order may differ from the written order, PRQL's linear pipeline directly translates to how databases process queries internally[1](https://news.ycombinator.com/item?id=36868048)
 
-Remember, the more detailed and thorough you contrast the technology with the topics in class the better.
-We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.
+* How it relates to concepts from 4111.  
+PRQL's pipeline structure naturally mirrors internal query execution plans in database systems, with each transformation explicitly representing a step in data processing that makes the execution flow clear and predictable. The linear pipeline of PRQL corresponds directly to the internal query processing of databases, in contrast to SQL, where the execution order may deviate from the written order. With transformations like 'select' implementing projection, 'filter' implementing selection, 'join' implementing various joins, 'aggregate' implementing grouping operations, and 'derive' enabling column transformations, the language directly builds upon the concepts of relational algebra while enhancing the intuitiveness of queries. PRQL makes it easier to read and write queries based off relational algebra, making the relational algebra learned in class more useful and the code to be written, easier to write. 
 
 ### Tutorial
-
-**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
 
 #### Example
 

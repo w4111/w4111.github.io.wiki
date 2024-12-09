@@ -9,19 +9,19 @@
 
 Relational databases such as PostgreSQL, while powerful, face limitations when dealing with spatial data. These limitations include:
 
-* Spatial queries
+* Lack of native spatial queries
 
     * Operations like finding the nearest neighbor or checking containment are not natively supported
 
     * Implementing these queries manually adds complexity and slows down the performance
 
-* Geometric objects
+* No support for geometric objects
 
     * Databases lack native support for spatial data types, making it difficult to represent objects like points (e.g., specific GPS locations), lines (e.g., highways), and polygons (e.g., broader location boundaries)
 
     * Without a specialized framework, developers are forced to store spatial data in separate files or as unstructured text fields, leading to inefficiency and difficulty in querying
 
-* Geographic calculations
+* No integrated geographic calculations
 
     * Calculating distances between two points considering the Earth’s curvature or finding the area of a polygon, are mathematically complex.
 

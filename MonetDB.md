@@ -94,6 +94,7 @@ default password: monetdb
 
 ![example1_result](https://github.com/user-attachments/assets/af422a92-9b0d-4c25-be28-9f3450cac688)
 
+MONET DB is 14 times faster than Sqlite.
 
 ### Example2&3:duckDB vs monetDB (Column-based vs Column-based)
 
@@ -114,6 +115,7 @@ default password: monetdb
 
 ![example2_result](https://github.com/user-attachments/assets/277e4fe5-ec03-4a9b-9b81-3481cd5fad68)
 
+MONET DB is 2.41 times faster than Sqlite.
 
 **Example 3 query:** "SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"
 
@@ -121,6 +123,9 @@ default password: monetdb
 
 ![example3_result](https://github.com/user-attachments/assets/baeec6a2-e611-44d0-8348-ff07bc1d3752)
 
+Group by aggregation with large data 
+
+MONET DB is 1.24 times faster than Sqlite.
 
 #### Github Link for tutorial 
 

@@ -41,7 +41,7 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 
 **Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
 
-#### Example
+#### Example motivated from Crime-insight (Jeewon project) [The content and type of data is a little different]
 
 
 Example1&2: sqlite vs monetDB  (Row-based vs column-based)

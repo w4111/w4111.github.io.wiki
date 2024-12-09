@@ -3,7 +3,7 @@
 
 ## Materialize
 
-### The Problem and Solution
+# The Problem and Solution
 
 In multiple assignments for COMSW4111, we worked with the Iowa dataset to analyze factors such as total sales by category, customer demographics, and purchasing behavior. This dataset has provided valuable insights, but is it truly accurate? In the real world, numbers are constantly changing. For example, it's December, a time when college students are preparing for exams or gearing up for the holidays. Naturally, purchasing patterns during this period will look different from other times of the year. Additionally, as new data is constantly being generated, today's updates could significantly affect past trends.
 

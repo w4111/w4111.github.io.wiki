@@ -5,7 +5,7 @@
 
 ## PostGIS
 
-### The Problems that PostGIS solves
+### The Problem that PostGIS solves
 
 Relational databases such as PostgreSQL, while powerful, face limitations when dealing with spatial data. These limitations include:
 
@@ -19,9 +19,24 @@ Relational databases such as PostgreSQL, while powerful, face limitations when d
    - Calculating distances between two points considering the Earth’s curvature or finding the area of a polygon, are mathematically complex.
    - Traditional databases lack built-in functionality to perform these calculations efficiently and accurately.
 
+#### How does PostGIS solve the problem?
+
+PostGIS extends PostgreSQL with powerful geospatial capabilities, solving these challenges through:
+
+* Spatial queries
+   - Provides hundreds of built-in spatial functions to execute queries such as:
+     - `ST_Distance`: Calculate the distance between two points
+     - `ST_Within`: Determine if one geometry is contained within another.
+   - Supports spatial joins and filtering, allowing users to combine spatial and non-spatial data seamlessly.
+
+* Support for spatial data types (such as geometric objects):
+   - PostGIS introduces new data types, such as `geometry` and `geography`, enabling the storage and manipulation of spatial data directly in the database.
+
+* Built-in geographic calculations
+   - Handles complex geographic computations with precision such as great-circle distances (shortest distance on Earth’s surface).
 
 
-#### The Problem that PostGIS solves:
+
 PostGIS builds upon PostgreSQL by focusing specifically on geospatial data. People who work in the GIS (Geographic Information System) sphere often work with large amounts of spatial data, and require a streamlined way to work with and analyze this data. This is especially difficult to do by default using Postgres, since much of GIS data is in geometric form (i.e. points, lines, polygons) in both 2D and 3D.
 
 PostGIS not only allows for the storage of different types of spatial data, but also allows users to query that data.
@@ -29,7 +44,6 @@ PostGIS not only allows for the storage of different types of spatial data, but 
 In addition, PostGIS allows users to derive specific features of geometric data, such as calculating distances, areas, intersections, and more.
 
 
-#### How does PostGIS solve the problem?
 
 
 #### Alternatives

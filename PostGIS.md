@@ -15,7 +15,7 @@ Relational databases such as PostgreSQL, while powerful, face limitations when d
 
     * Implementing these queries manually adds complexity and slows down the performance
 
-* No support for geometric objects
+* No support for spatial data types
 
     * Databases lack native support for spatial data types, making it difficult to represent objects like points (e.g., specific GPS locations), lines (e.g., highways), and polygons (e.g., broader location boundaries)
 

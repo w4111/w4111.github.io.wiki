@@ -1,10 +1,14 @@
-Valentina Sartori Rodriguez vgs2114
-Zian Xu zx2514
-Elif Sakalli es3951
-Ella Mihailoff em3772
+* Elif Sakalli es3951
+* Ella Mihailoff em3772
+* Valentina Sartori Rodriguez vgs2114
+* Zian Xu zx2514
 
 # Ibis - the portable Python dataframe library
 “Ibis defines a Python dataframe API that executes on any query engine – the frontend for any backend data platform, with nearly 20 backends today. This allows Ibis to have excellent performance – as good as the backend it is connected to – with a consistent user experience” https://ibis-project.org/why
+
+## Part 1 - The Problem & The Solution
+
+### What problems does the technology solve? - Valentina
 
 | **Category**               | **Problem**                                                                                     | **Details**                                                                                                                                                                                                                   |
 |----------------------------|-------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -25,7 +29,7 @@ Ella Mihailoff em3772
 
 
 
-## How does the technology solve the problem? - Annie
+### How does the technology solve the problem? - Annie
 
 Ibis provides a unified Python dataframe API that abstracts the backend-specific query languages and APIs. Here's how it addresses some of the issues:
 - **Backend-Agnostic API**: Ibis defines a common API that users can interact with, regardless of the underlying backend. This eliminates the need to learn multiple query languages or backend-specific APIs, streamlining workflows across different systems.
@@ -35,21 +39,18 @@ Ibis provides a unified Python dataframe API that abstracts the backend-specific
 ![newplot (1)](https://github.com/user-attachments/assets/2d6f112d-c516-499d-ba0d-3a8fdcd67758)
 
 
-## Alternatives and What Makes Ibis Unique
-What are the alternatives, and what are the pros and cons of the technology compared with alternatives? What makes it unique) - Ella 
+### Alternatives and What Makes Ibis Unique - Ella 
+What are the alternatives, and what are the pros and cons of the technology compared with alternatives? What makes it unique)
 
-
-## Alternatives
-
-### Pandas
+#### Pandas
 - **Description:** A Python library used for data manipulation and analysis.
 
-#### Pros Compared to Ibis:
+##### Pros Compared to Ibis:
 - **API:** Comprehensive functionality for in-memory data manipulation, with many community-driven extensions.
 - **Easy to use:** Syntax is simple and beginner-friendly.
 - **Integration:** Easily integrates with other Python libraries.
 
-#### Cons Compared to Ibis:
+##### Cons Compared to Ibis:
 - **Scalability is limited:**
   - Pandas loads datasets into the computer's memory. This works well for small to medium-scale data but struggles with very large datasets.
   - **What makes Ibis unique:** Ibis interacts directly with backends like SQL databases, which handle large datasets efficiently, avoiding the need to load all data into memory at once.
@@ -58,15 +59,16 @@ What are the alternatives, and what are the pros and cons of the technology comp
   - **What makes Ibis unique:** Ibis provides a single API that works across various backends (e.g., DuckDB, PostgreSQL, BigQuery). This allows you to write code once and run it on different systems with minimal changes.
 - **Local-only execution**: Pandas data operations are processed on your local machine, meaning it works only on the data stored locally on RAM or disk. This becomes a problem when datasets are stored somewhere else like in a database or a cloud storage system because getting the data to transfer locally can be inefficient or not even possible for very large datasets
   - **What makes Ibis unique:** Ibis lets you execute data manipulation directly on remote systems. For example, say you’re using BigQuery, Ibis will translate your operations into SQL and executed directly in BigQuery's cloud environment, so that you don’t need to move any data locally
-### Dask DataFrame
+
+#### Dask DataFrame
 - **Description:** A parallelized implementation of Pandas, designed for processing large tabular data and datasets larger than memory.
 
-#### Pros Compared to Ibis:
+##### Pros Compared to Ibis:
 - **Familiar API:** Dask DataFrame uses the same API as Pandas, and because it's all in Python, it’s straightforward and easy for beginners.
 - **Handles large datasets:** Supports out-of-core processing, meaning the system processes data in smaller chunks as needed.
 - **Cluster computing:** Works well with cluster-computing frameworks.
 
-#### Cons Compared to Ibis:
+##### Cons Compared to Ibis:
 - **Ecosystem-specific scalability:**
   - Dask focuses on scalability within its ecosystem. Users must follow Dask-specific ways of doing things, which limits flexibility with other data systems.
   - **What makes Ibis unique:** Ibis combines backend abstraction with SQL integration, offering portability across systems.
@@ -76,41 +78,32 @@ What are the alternatives, and what are the pros and cons of the technology comp
 
 
 
-## Connection Between Ibis and COMS 4111 
+### What is the connection Between Ibis and COMS 4111? - Elif
 Ibis relates to key database concepts covered in COMS 4111, particularly data modeling, query optimization, and database APIs, which emphasize how modern tools bridge abstraction gaps between users and database backends. Here are the most relevant connections:
 
 
-1. Query Abstraction and APIs
-Lecture Connection: In the lecture on database APIs we discussed how applications interface with DBMS engines through abstractions like DBAPI and ORMs to simplify operations and unify interactions across multiple database systems​.
-Ibis Relevance: Ibis provides a Python-based dataframe API that abstracts SQL-like operations into a uniform programming interface, connecting seamlessly to backends like DuckDB, PostgreSQL, and BigQuery. This abstraction aligns with the need for a unified API layer that supports multiple database types and systems, mirroring concepts like embedded SQL and DBAPIs​.
-​
-2. Query Optimization
-Lecture Connection: Query optimization, as discussed in Lecture 9, focuses on how DBMSs evaluate SQL queries through optimized execution plans, including methods like predicate pushdown and join optimizations​.
-Ibis Relevance: Ibis translates Python dataframe operations into SQL queries executed directly on the backend, leveraging query optimizers of the connected databases. For example, when using BigQuery, Ibis pushes filters and computations down to the database, avoiding redundant data transfers and improving performance. This aligns with optimization techniques like reducing unnecessary joins or applying predicates early in query plans​.
+| **Topic**                                  | **Lecture Connection**                                                                                                                                                              | **Ibis Relevance**                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|--------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Query Abstraction and APIs**             | In the lecture on database APIs, we discussed how applications interface with DBMS engines through abstractions like DBAPI and ORMs to simplify operations and unify interactions across multiple database systems.       | Ibis provides a Python-based dataframe API that abstracts SQL-like operations into a uniform programming interface, connecting seamlessly to backends like DuckDB, PostgreSQL, and BigQuery. This abstraction aligns with the need for a unified API layer that supports multiple database types and systems, mirroring concepts like embedded SQL and DBAPIs.                                                                              |
+| **Query Optimization**                     | Query optimization, as discussed in Lecture 9, focuses on how DBMSs evaluate SQL queries through optimized execution plans, including methods like predicate pushdown and join optimizations.                              | Ibis translates Python dataframe operations into SQL queries executed directly on the backend, leveraging query optimizers of the connected databases. For example, when using BigQuery, Ibis pushes filters and computations down to the database, avoiding redundant data transfers and improving performance. This aligns with optimization techniques like reducing unnecessary joins or applying predicates early in query plans. |
+| **Normalization and Schema Refinement**    | Data normalization (Lecture 7) reduces redundancy and avoids anomalies, with schema refinement ensuring logical consistency.                                                       | While Ibis operates at the query level rather than schema design, its capability to interact with normalized relational data through abstract APIs ensures consistent querying across normalized backends. This aligns with the course's emphasis on designing applications that avoid redundancy while maintaining flexibility.                                                                         |
+| **Declarative Programming in Relational Algebra** | The relational algebra foundation (Lecture 4) and its mapping to SQL explain how declarative programming simplifies data operations and encourages logical data manipulation.                                            | Ibis functions as a declarative API that abstracts the complexities of relational algebra into Python syntax. Operations like filtering (`filter`), projecting (`select`), and joining (`join`) are directly mapped to underlying relational database operations, demonstrating practical applications of the lecture's concepts.                                                                      |
+| **Physical Design and Storage Optimization** | Lectures on physical database design and storage discuss indexing, memory usage, and efficient access methods to optimize database performance.                                     | Ibis relies on the storage and indexing efficiencies of its backends (e.g., DuckDB for local execution or BigQuery for distributed systems). Its approach of pushing execution to the backend aligns with lecture discussions on minimizing in-memory computations and leveraging backend optimizations.                                                                                                                 |
 
 
-3. Normalization and Schema Refinement
-Lecture Connection: Data normalization (Lecture 7) reduces redundancy and avoids anomalies, with schema refinement ensuring logical consistency​.
-Ibis Relevance: While Ibis operates at the query level rather than schema design, its capability to interact with normalized relational data through abstract APIs ensures consistent querying across normalized backends. This aligns with the course's emphasis on designing applications that avoid redundancy while maintaining flexibility.
 
 
-4. Declarative Programming in Relational Algebra
-Lecture Connection: The relational algebra foundation (Lecture 4) and its mapping to SQL explain how declarative programming simplifies data operations and encourages logical data manipulation​.
-Ibis Relevance: Ibis functions as a declarative API that abstracts the complexities of relational algebra into Python syntax. Operations like filtering (filter), projecting (select), and joining (join) are directly mapped to underlying relational database operations, demonstrating practical applications of the lecture's concepts.
+## Part 2 - Tutorial
 
+#### Why Is Ibis Easier to Use Than Raw SQL?
 
-5. Physical Design and Storage Optimization
-Lecture Connection: Lectures on physical database design and storage discuss indexing, memory usage, and efficient access methods to optimize database performance​.
-Ibis Relevance: Ibis relies on the storage and indexing efficiencies of its backends (e.g., DuckDB for local execution or BigQuery for distributed systems). Its approach of pushing execution to the backend aligns with lecture discussions on minimizing in-memory computations and leveraging backend optimizations​.
+- **Pythonic Syntax for SQL-Like Queries**  
+- Ibis provides a clean Python interface for querying the schema. For example, finding restaurants without a user's allergens becomes straightforward:  
+- We can avoid nested subqueries and write the logic naturally in Python, reducing errors and improving readability.
 
-## Tutorial
+---
 
-Why Is Ibis Easier to Use Than Raw SQL?
-* Pythonic Syntax for SQL-Like Queries
-* Ibis provides a clean Python interface for querying the schema. For example, finding restaurants without a user's allergens becomes straightforward:
-* We can avoid nested subqueries and write the logic naturally in Python, reducing errors and improving readability.
-
-We will use queries from our project 1 part 2 to illustrate this: 
+We will use queries from our Project 1 Part 2 to illustrate this:  
 
 Instead of constructing a raw SQL query like:
 
@@ -124,5 +117,213 @@ WHERE NOT EXISTS (
     JOIN Customer_Allergens ca ON mii.ing_name = ca.allergen
     WHERE ca.user_id = 11 AND mic.rest_name = r.rest_name
 );
+```
+
+We can achieve the same with Ibis:
+
+```python
+safe_restaurants = restaurants.filter(
+    ~restaurants.rest_name.isin(
+        allergens.filter(allergens.user_id == 11).select("rest_name")
+    )
+)
+```
+
+---
+
+#### Integration with Python Analysis Tools  
+
+Convert Results Directly to Pandas for Analysis or Visualization:
+
+```python
+result_df = avg_ratings.head().to_pandas()
+result_df.plot.bar(x="rest_name", y="avg_rating")
+```
+
+##### Why It’s Easier:
+Eliminates manual data transformation steps between SQL and Python workflows.
+
+---
+
+### Effortless Aggregations and Joins
+
+Combine tables and compute summaries like average restaurant ratings:
+
+```python
+avg_ratings = reviews.join(restaurants, reviews.rest_name == restaurants.rest_name).group_by(
+    "rest_name"
+).aggregate(
+    avg_rating=reviews.rating.mean()
+).filter(reviews.rating.mean() >= 4)
+```
+
+##### Why It’s Easier:
+No need to write `JOIN` or `GROUP BY` clauses; chaining simplifies operations.
+
+---
+
+### Install Ibis
+
+Install the `ibis-framework` package with DuckDB support (recommended for local data operations):
+
+```bash
+pip install 'ibis-framework[duckdb,examples]'
+```
+
+```python
+import ibis
+```
+
+---
+
+### Connect to the Database
+
+Using DuckDB as the backend and set up the restaurant dataset from Project 1.
+
+```python
+# Connect to DuckDB
+con = ibis.connect("duckdb://restaurant_data.ddb")  # Check this part
+```
+
+---
+
+### 1. Tutorial Workflow
+
+#### Projections: Selecting Columns  
+   Use `select` to specify the columns you need.
+Here’s the transcribed continuation formatted for GitHub Wiki (Markdown):
+
+
+```python
+restaurants = con.table("Restaurant_Creates")
+
+# Select specific columns
+restaurants.select("rest_name", "loc", "cuisineType").head()
+```
+
+---
+
+#### 2. Filtering: WHERE Clauses
+
+Use `filter` to narrow down rows based on conditions.
+
+```python
+# Restaurants with vegetarian diets
+vegetarian_restaurants = restaurants.filter(
+    restaurants.diet_name.contains("Vegetarian")
+)
+vegetarian_restaurants.head()
+```
+
+---
+
+#### 3. Aggregation: GROUP BY
+
+Summarize data with aggregates.
+
+```python
+reviews = con.table("Review_Writes")
+
+# Average rating per restaurant
+avg_ratings = reviews.group_by("rest_name").aggregate(
+    avg_rating=reviews.rating.mean()
+)
+avg_ratings.order_by("avg_rating", ascending=False).head()
+```
+
+---
+
+#### 4. Sorting: ORDER BY
+
+Rearrange rows based on column values.
+
+```python
+# Sort restaurants by average rating
+sorted_restaurants = avg_ratings.order_by("avg_rating", ascending=False)
+sorted_restaurants.head()
+```
+
+---
+
+#### 5. Top-K Operations
+
+Use `limit` to get the top results.
+
+```python
+# Get the top 3 highest-rated restaurants
+top_restaurants = sorted_restaurants.limit(3)
+top_restaurants.head()
+```
+
+---
+
+#### 6. Joins
+
+Combine data from multiple tables.
+
+```python
+allergens = con.table("Customer_Allergens")
+
+# Find restaurants that don’t include a user’s allergens
+safe_restaurants = restaurants.filter(
+    ~allergens.user_id.any()
+)
+safe_restaurants.head()
+```
+
+---
+
+#### 7. Subqueries
+
+Use subqueries to nest expressions.
+
+```python
+# Restaurants with no allergens for a specific user
+no_allergens_subquery = (
+    allergens.filter(allergens.user_id == 11)
+    .select("rest_name")
+)
+
+safe_restaurants = restaurants.filter(
+    ~restaurants.rest_name.isin(no_allergens_subquery)
+)
+safe_restaurants.head()
+```
+
+---
+
+#### 8. Date/Time Data
+
+Work with date fields to filter data.
+
+```python
+# Reviews in the last year
+from datetime import datetime, timedelta
+
+one_year_ago = datetime.now() - timedelta(days=365)
+recent_reviews = reviews.filter(reviews.dt > one_year_ago)
+recent_reviews.head()
+```
+
+---
+
+Putting Together Multiple Operations
+
+```python
+# Find top vegetarian restaurants with the highest ratings
+top_veg_restaurants = (
+    restaurants.filter(restaurants.diet_name.contains("Vegetarian"))
+    .join(reviews, restaurants.rest_name == reviews.rest_name)
+    .group_by("rest_name")
+    .aggregate(avg_rating=reviews.rating.mean())
+    .order_by("avg_rating", ascending=False)
+    .limit(5)
+)
+
+top_veg_restaurants.head()
+```
+
+---
+
 
 

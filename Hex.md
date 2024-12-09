@@ -40,6 +40,7 @@ How It Works:
 * Connect Your Database: Use Hex’s simple interface to connect to your database by providing credentials, such as the database URL, username, and password.
 * Run Queries: Write SQL queries in Hex to interact with your database. 
 * Hex provides auto-complete for SQL, so even beginners can quickly write queries without knowing all the exact syntax.
+* While Hex doesn’t directly optimize queries, it relies on the underlying database to do so. Hex’s interface allows you to focus on writing queries while the database ensures efficient execution.
 
 #### Writeback
 One standout feature of Hex is its Writeback capability. Unlike traditional analytics tools that are “read-only” (you can only view data), Hex allows you to update, insert, and delete data directly in your database.
@@ -58,6 +59,16 @@ How to Use Writeback:
 Advantages of Writeback
 * Reduces the need for switching between tools like database clients and analytics platforms.
 * Allows quick, real-time corrections or updates without needing a developer or database admin.
+
+Hex ensures transactional consistency when using the Writeback feature. For example:
+```
+BEGIN TRANSACTION;
+INSERT INTO Comment (comment_id, date, text) VALUES (1001, '2024-12-08', 'Great player!');
+INSERT INTO like (comment_id, email) VALUES (1001, 'user@example.com');
+COMMIT;
+```
+Hex ensures that if one query fails (e.g., adding the like), the entire transaction rolls back to maintain consistency.
+
 
 #### Python Integration
 Hex supports Python for advanced data manipulation and analytics. This is helpful when SQL alone isn’t enough, such as for Complex data transformations, Machine learning workflows and Advanced statistical analysis. You can query data in SQL and then process it further using Python libraries like Pandas, NumPy, or Matplotlib.

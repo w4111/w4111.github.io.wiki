@@ -7,13 +7,22 @@ List the UNI and names of your team members, and what each person contributed in
   * Initial Commmit
 * jj3390 Joseph Jojoe
 
-## Name of the Technology/Tool
+## In-DB Machine Learning (Apache MADlib)
 
 ### The Problem and Solution
-
 * Explain the problem that it solves.
 * How does the technology solve the problem?
+
+#### Problem
+
+#### Solution
+
+### Alternatives (Pros & Cons)
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+
+
+### Relation to W4111
+
 * How it relates to concpts from 4111.  
 * **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
 

@@ -46,5 +46,5 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
 
 #### Tutorial
-
+Monetdb Tutorial with example source code: https://github.com/gitgutgit/monetdbGuide
 Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.

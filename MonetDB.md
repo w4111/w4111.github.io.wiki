@@ -4,9 +4,9 @@ Up to five students can be part of a team that contributes to a page.
 List the UNI and names of your team members, and what each person contributed in sufficient detail that the staff can identify your contributions.
 
 * jk4864 Jeewon Kim
-  * wrote the template  and clarified second step in tutorial with a code snippet
+  * wrote the template, solve, relationship with 4111, and tutorials.
 * sk3394 Syklar jung
-  * Wrote the problem, alternatives, and relationship with 4111
+  * Wrote the problem, alternatives, and tutorials feedback
 
 
 ## MonetDB - Column-store database management system
@@ -43,7 +43,20 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 
 #### Example
 
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
+
+Example1&2: sqlite vs monetDB  (Row-based vs column-based)
+
+[source codes are :compare_sqlite.py and compare_sqlite2.py]
+
+
+Example3&4:duckDB vs monetDB (Column-based vs Column-based)
+
+
+duckDB vs monetDB (Column-based vs Column-based)
+
+[compare.py and compare2.py]
+
+
 
 #### Tutorial
 

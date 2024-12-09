@@ -49,7 +49,7 @@ PostGIS relates directly to several core database concepts covered during the le
 
 * Schema design and data types
 
-    * PostGIS extends the relational model with spatial data types (`geometry`, `geography`) and supports schemas that store spatial and non-spatial data together.
+    * PostGIS extends the relational model with spatial data types such as `geometry` and `geography`, while supporting schemas that store spatial and non-spatial data together.
 
 * Indexing and query optimization
 

@@ -8,6 +8,7 @@ VB.NET (Visual Basic.NET) is a contemporary programming language created by Micr
 * Integrated Development Environment: Development, debugging, and UI design are all done on the same platform, which reduces tool-switching complexity.
 * Transactional Support and Security: The built-in TransactionScope and parameterized queries provide effective transaction management and SQL injection protection.
 * ADO.NET supports direct connections to popular databases such as SQL Server and MySQL, which reduces setup costs.
+
 These qualities make VB.NET a good option for creating desktop database-driven apps, especially when requiring quick iteration and direct user involvement.
 
 ## **NET Development Platform**

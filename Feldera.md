@@ -11,7 +11,11 @@ Feldera basically queries at lightning speed:
 
 ![image](https://github.com/user-attachments/assets/8d4f59e6-ddaf-4f9b-ac60-810d57531e9d)
 
-### The problem Feldera solves
+### The problem Feldera solves and how
+
+When we have to deal with dynamic and complex data frequently, we may encounter difficulties with traditional systems as they are unable to deliver query results for streaming data in almost real-time. It's challenging to maintain steady performance when updating large amounts of data, and the operational burden is increased when there are numerous data sources (in different formats) and queries. It is computationally costly to recalculate data for each query or change every time an update is made.
+
+Feldera solves these problems by utilising Incremental View Maintenance (IVM), which, instead of recalculating the complete dataset, dynamically updates query results in response to changes in the input data. This design guarantees that calculated views are updated almost instantly, the use of resources is efficient by steering clear of already information that has already been computed, and also provides scalability in high-throughput settings that process millions of records every second.
 
 ### How Feldera relates to concepts we learnt in COMS 4111  
 
@@ -72,19 +76,26 @@ We can compare Feldera with its alternatives in different domains, like traditio
 | **Transactions**             | ACID-compliant                             | Eventual Consistency | Global ACID transactions      | ACID-compliant with real-time streaming |
 | **Best For**                 | Structured, static data                    | Event-driven architectures | Cloud-native, globally distributed systems | Hybrid workloads requiring real-time processing and transactions |
 
-** Pros of Feldera over others: **
+**Pros of Feldera over others:**
 
 1. It combines the best features of traditional relational databases and streaming platforms like Kafka, so it eliminates the need for separate systems for transactional and analytical workloads. For example it can handle transactional updates while simultaneously running real-time analytics.
 2. It supports views that adapt dynamically to incoming streams, as compared to traditional databases where views are static.
 3. It uses stream checkpointing to ensure minimal data loss during failures. Compared to Kafka, it has better integration with SQL-based querying and schema enforcement.
 
-** Cons of Feldera over others: **
+**Cons of Feldera over others:**
 
 1. Feldera may not outperform these systems in their specific domains, like Kafka for pure streaming or Google Spanner for globally consistent transactions.
 2. Balancing both transactional and streaming workloads could lead to suboptimal performance in highly demanding use cases focused exclusively on one type of workload.
 3. It has fewer third-party tools, plugins, and libraries compared to PostgreSQL, Kafka, and Google Spanner.
 
 ### What makes Feldera unique?
+
+1. Its queries event-aware which enables real-time processing and decision-making without requiring external tools like Kafka.
+2. It combines relational and streaming data models, allowing users to work with both static datasets and continuous data streams using a unified SQL interface.
+3. It supports dynamic, real-time materialized views that automatically update as underlying data changes, optimizing for hybrid workloads.
+4. It has stream-specific indexing strategies to improve the performance of streaming queries compared to traditional indexing.
+5. It extends SQL with intuitive constructs for working with streams which reduces the learning curve compared to other stream processing platforms.
+6. It uses resilient checkpointing mechanisms which ensures high availability and fast recovery for stream-based workloads.
 
 ### Example and Tutorial
 

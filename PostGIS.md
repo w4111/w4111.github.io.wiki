@@ -9,7 +9,7 @@
 
 Relational databases such as PostgreSQL, while powerful, face limitations when dealing with spatial data. These limitations include:
 
-* Lack of native spatial queries
+* Lack of built-in spatial queries
 
     * Operations like finding the nearest neighbor or checking containment are not natively supported
 

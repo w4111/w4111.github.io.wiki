@@ -61,7 +61,7 @@ In contrast with these alternatives, MADlib is local (rather than on a cloud ser
 
 MADlib allows the user to do a variety of machine learning and data analysis-related tasks. In our Project 1, students may have conducted machine learning tasks (such as a recommendation engine), using the data stored in their SQL database. With MADlib, there is no longer a need to transfer large datasets from the SQL database to an external environment like Python, which can cause a large delay in application speed and be expensive to do. There is faster query execution, as running machine learning models and data analysis with MADlib inside the database means that the data doesn't have to be extracted, transferred, and reloaded to an external Python (or R) script. 
 
-Furthermore, MADlib can streamline 
+Furthermore, MADlib can streamline Graph algorithms and other measures associated with graphs. A good example is PageRank, which was explored within our Project 2! As an review, PageRank outputs a probability distribution that describes the importance of a specific webpage (or generally, a vertex), by calculating the likelihood of a person randomly navigating a graph to land on a specific vertex. It was originally proposed by Larry Page and Sergey Brin. Using MADlib ([tutorial created by MADlib documentation here](https://madlib.apache.org/docs/latest/group__grp__pagerank.html)), we can create a vertex table, which has all the vertex ids, and an edge_table that has all of the connected edges. Using the `madlib.pagerank` function, we can calculate the PageRank for the inputted vertexes.
 
 ### Tutorial
 

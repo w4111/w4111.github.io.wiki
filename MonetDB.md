@@ -47,5 +47,5 @@ Construct and describe a compelling example for the technology that is motivated
 
 #### Tutorial
 
-## Github Link
+#### Github Link
 Monetdb Tutorial with example source code: https://github.com/gitgutgit/monetdbGuide

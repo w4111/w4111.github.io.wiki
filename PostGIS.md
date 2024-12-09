@@ -87,7 +87,7 @@ PostGIS not only allows for the storage of different types of spatial data, but 
 
 In addition, PostGIS allows users to derive specific features of geometric data, such as calculating distances, areas, intersections, and more.
 
-#### Alternatives
+#### Alternatives with pros & cons
 
 1. Postgres
    * One of the alternatives to PostGIS is using Postgres itself, which can be sufficient in some use cases, especially when the data is basic, and the need to perform complex mathematical operations isn't present. 

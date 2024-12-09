@@ -140,7 +140,16 @@ In addition, PostGIS allows users to derive specific features of geometric data,
       * Oracle's solution may make sense for people with larger budgets (i.e. enterprise customers) and for people that are already within the Oracle ecosystem.
       * PostGIS has the advantage of being an established open source project, which means that there is a greater chance that it will be maintained in the future, while also reducing upfront costs.
 
-#### Tutorial
+#### Tutorial and Example
+Provides all the sudo installations and psql commands needed to install and run postgis in the remote Colab env, just make a copy in your own drive. (Note the link sharing stuff might be weird, it might be lionmail exclusive to open it?)
+
+It also recreates a sample database using backup data, downloaded from one of the author's github: https://github.com/chrispower43/postgisdemo
+Alt link: https://s3.amazonaws.com/s3.cleverelephant.ca/postgis-workshop-2020.zip
+
+The sample data is all NYC centric, including things like subway stations, streets, neighborhoods, and census data.
+
+The tutorial includes some intro to the essential spatial datatypes, some sql queries that are very familiar to the relational ones we've been doing all semester, and then some postgis exclusive spatial joins and queries. It finishes with an extension of a Project 1 library database management system, using the actual coordinates of real libraries, converting it to the necessary geometric datatype, and running some queries on it. 
+
 Colab Notebook tutorial (⌐■_■): https://colab.research.google.com/drive/1DyH-hNTOldGNIneofR8i6hzylH9xbHdv?usp=sharing 
 
 

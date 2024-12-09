@@ -44,6 +44,7 @@ Add links to tutorial pages here.  When you add a new page, [you should follow t
 * [[MonetDB]]
 * [[ClickHouse]](https://github.com/w4111/w4111.github.io/wiki/ClickHouse)
 * [[PostGIS]]
+* [[PRQL]](https://github.com/w4111/w4111.github.io/wiki/prql-lang.org)
 * [[Your Technology Here]]
 
 

@@ -10,13 +10,13 @@ Integrated Development Environment: Development, debugging, and UI design are al
 3). ADO.NET supports direct connections to popular databases such as SQL Server and MySQL, which reduces setup costs.
 These qualities make VB.NET a good option for creating desktop database-driven apps, especially when requiring quick iteration and direct user involvement.
 
-**NET Development Platform**
+## **NET Development Platform**
 
 The .NET development platform comprises the .NET framework (.NET Framework),. .NET programming technologies, and .NET development tools. The Figure below shows that the.NET framework, including the Common Language Runtime (CLR) and the Base Class Library, is the backbone for the whole development platform. .NETT development technology introduces a new database access mechanism. ADO.NET and Web Application Development Technology ASP.NET, which uses XML technology, has paved the way for a new generation of electronic data exchange standards and enabled network computing. In terms of development tools,.NET supports a variety of languages, including Visual Basic, Visual C++, Visual C#, and Visual J# (also known as VB, C++, C#, and J#), and Visual Studio.NET is a development tool that fully supports.NET.
 
 ![image](https://github.com/user-attachments/assets/702e1645-d6a7-41ce-8629-ccb0987536c7)
 
-**NET Developer Platform Characteristics**
+## **NET Developer Platform Characteristics**
 
 * Support for many programming languages: Programmers may utilize their preferred programming language or a combination of languages while developing an application. Modules created in many languages may be readily merged.
 * Multi-application development: Multiple apps may be produced in Visual Studio.NET using any language programming environment, including Windows applications and ASP.NET programs, which are also known as .NET programs.
@@ -103,7 +103,7 @@ Core Code Examples
 
 ---
 
-3. Conclusion: Key Advantages of VB.NET
+## Conclusion: Key Advantages of VB.NET
 
 The preceding sample highlights VB.NET's unique features in:
 * Development Efficiency: Quick UI design using drag-and-drop tools.

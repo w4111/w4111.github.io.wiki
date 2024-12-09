@@ -1,4 +1,5 @@
 * Bane Trajkovic (bt2639)
+  * Wrote the problem, the solution, and the relationship with 4111
 * Andrew Yang (asy213)
 * Christopher Henry (cch2201)
 * * Tutorial

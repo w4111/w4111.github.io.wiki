@@ -37,9 +37,19 @@ Currently, data scientists (and other s
 
 ### Alternatives (Pros & Cons)
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+
 #### General Pros:
-* Performance - When using MADlib on Greenplum Database (GPBD), MADlib is fully parallelized, which enables significantly higher performance on larger datasets, when compared to the runtime and performance with R or Python libraries. 
-* Scalability - Since MADlib operates on a distributed system, like GPBD, you can increase the system's capacity to handle larger datasets and more complex computations, by adding more nodes. Adding nodes increases the system's capacity to handle larger datasets and more complex computations. In contrast, R and Python libraries are limited by the amount of data you can load onto a single node. Model accuracy improves with more data. 
+* **Performance** - When using MADlib on Greenplum Database (GPDB), MADlib is fully parallelized, which enables significantly higher performance on larger datasets, when compared to the runtime and performance with R or Python libraries. 
+* **Scalability** - Since MADlib operates on a distributed system, like GPDB, you can increase the system's capacity to handle larger datasets and more complex computations, by adding more nodes. Adding nodes increases the system's capacity to handle larger datasets and more complex computations. In contrast, R and Python libraries are limited by the amount of data you can load onto a single node. Model accuracy improves with more data. 
+
+#### General Cons:
+* **Installation and Version** - Using MADlib requires the configuration of either a PostgreSQL or Greenplum database server. Furthermore, in order to use MADlib with PostgreSQL, you must be on Python Version 2.7 - currently, Python 3.x is not supported. This made it difficult for us to test and create different models using MADlib with Google Colab. 
+
+#### Alternatives 
+* **Google BigQuery ML** - Google's service lets users create and run machine learning models by using GoogleSQL queries. BigQuery ML allows access and use of Vertex AI models and Cloud AI APIs to perform AI tasks like text generation or machine translation. Users can also use internally trained models, built into BigQuery ML, or import custom models trained outside of BigQuery (and perform prediction within BigQuery afterward). 
+  * Pros: Similar to MADlib, users can use existing SQL skills to build and evaluate models, and generate results from LLMs and Cloud AI APIs. Furthermore, since the 
+* **Amazon Redshift ML**
+
 
 ### Relation to W4111
 

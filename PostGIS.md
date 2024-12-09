@@ -3,7 +3,7 @@
 * Andrew Yang (asy2130)
   * Summary, alternatives
 * Christopher Henry (cch2201)
-  * Tutorial
+  * Tutorial, Spatial Indexing
 
 ## PostGIS
 

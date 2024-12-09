@@ -44,18 +44,18 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 #### Example motivated from Crime-insight (Jeewon project) [The content and type of data is a little different]
 
 
-Example1&2: sqlite vs monetDB  (Row-based vs column-based)
+#### Example1&2: sqlite vs monetDB  (Row-based vs column-based)
 
 [source codes are :compare_sqlite.py and compare_sqlite2.py]
 
-Example1:
+### Example1:
 
-data:  
+**data:  **
 ![example1_data](https://github.com/user-attachments/assets/42177e26-c0ac-4c4e-8cd1-5b2227a273c0)
 
-query:"SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"
+**query:**"SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"
 
-Result:
+**Result:**
 
 ![example1_result](https://github.com/user-attachments/assets/af422a92-9b0d-4c25-be28-9f3450cac688)
 

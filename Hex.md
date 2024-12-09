@@ -24,6 +24,12 @@ There are other tools like Tableau, Looker, and Jupyter Notebooks that people us
 * Compared to Looker: Looker focuses on predefined data models. Hex gives you more freedom to explore and work with raw data directly.
 * Compared to Jupyter Notebooks: Jupyter Notebooks are loved by data scientists but lack collaboration features and polished dashboards. Hex offers both.
 
+Drawbacks
+* Hex relies on the underlying database for query execution and optimization. If the database is not properly indexed, optimized, or performant, Hex can feel slow, especially with large datasets or complex queries.
+* Hex’s visualization capabilities, while powerful, are not as advanced or customizable as dedicated visualization tools like Tableau or Power BI. Users requiring highly detailed or specialized charts (e.g., advanced geospatial visualizations, highly customized dashboards) may find Hex lacking.
+* Hex is primarily designed as an online, collaborative platform. Exporting dashboards or results to other formats (e.g., offline Excel files, PDFs) can be limited or less streamlined.
+* Hex focuses on relational databases and may have limited functionality or compatibility with non-relational (NoSQL) databases like MongoDB or DynamoDB.
+
 ### How Hex Relates to Relational Databases
 
 * Relational Model and Querying: Hex directly connects to these relational databases. Users can write SQL queries to select, filter, and combine data from multiple tables.

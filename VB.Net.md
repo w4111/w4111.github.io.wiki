@@ -102,8 +102,8 @@ Core Code Examples
 3. Conclusion: Key Advantages of VB.NET
 
 The preceding sample highlights VB.NET's unique features in:
-1). Development Efficiency: Quick UI design using drag-and-drop tools.
-2). Database Interaction: Full SQL and transaction support via ADO.NET.
-3). Debugging Tools: Visual Studio provides real-time debugging, which improves the development and testing experience. 
+* Development Efficiency: Quick UI design using drag-and-drop tools.
+* Database Interaction: Full SQL and transaction support via ADO.NET.
+* Debugging Tools: Visual Studio provides real-time debugging, which improves the development and testing experience. 
 
 We chose VB.NET because of its integrated ecosystem, which allows us to easily construct a feature-rich database application. This makes it an ideal option for desktop applications that need direct database contact.

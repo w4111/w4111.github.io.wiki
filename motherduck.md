@@ -184,7 +184,7 @@ con.close()
 Note that MotherDuck in the background decides whether to perform the task on their end or locally on your machine. In this instance, Motherduck will decide to perform all task remotely. 
 
 
-#### Working with multiple databases on different machines
+#### Working with multiple databases
 
 Say you have on database in stored in the cloud using of the cloud storage services or MotherDuck and you have another database that is local to your machine.  Let's say you need to perform queries on both these databases at the same time. MotherDuck helps us out with this task by allowing us to either attach our local databases to our MotherDuck connection or vice versa
 

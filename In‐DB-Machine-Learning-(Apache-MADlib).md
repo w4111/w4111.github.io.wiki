@@ -70,11 +70,128 @@ MADlib allows
 
 #### Example
 
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
+There is an Exhibits table that holds media items for your multimedia curation app. Each record in the table has a name, content url, certain metadata attributes, and a textual summary of the media. There is also a Saved table which similarly contains media items that the end user has saved because they like the content. The task is to build a basic recommendation engine (estimating the likelihood of the user liking an exhibit based on what they have previously saved) using logistic regression.
 
 #### Tutorial
 
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+First, create tables to store data in.
+```
+CREATE TABLE Exhibits (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    content_url TEXT NOT NULL,
+    metadata JSONB,
+    summary TEXT NOT NULL
+);
+
+CREATE TABLE Saved (
+    id SERIAL PRIMARY KEY,
+    exhibit_id INT NOT NULL REFERENCES Exhibits(id),
+    saving_user TEXT NOT NULL
+);
+```
+Then, insert some dummy data into the Exhibits table (assuming it holds all the exhibits) and arbitrarily pick a couple of candidate records/exhibits to insert into the Saved table.
+```
+INSERT INTO Exhibits (name, content_url, metadata, summary)
+VALUES
+('Exhibit 1', 'http://example.com/1', '{"type": "image", "theme": "art"}', 
+ 'This artwork is a stunning depiction of 19th-century impressionism, showcasing vivid colors and expressive brushwork that conveys a sense of movement and emotion.'),
+('Exhibit 2', 'http://example.com/2', '{"type": "video", "theme": "history"}', 
+ 'This documentary explores the pivotal events of World War II, combining archival footage and expert interviews to provide a comprehensive overview.'),
+('Exhibit 3', 'http://example.com/3', '{"type": "audio", "theme": "music"}', 
+ 'A classical piano piece performed by a world-renowned musician, blending technical mastery with emotive depth to captivate the listener.'),
+('Exhibit 4', 'http://example.com/4', '{"type": "image", "theme": "nature"}', 
+ 'A high-resolution photograph capturing the serene beauty of a forest at dawn, with sunlight streaming through the mist-laden trees.'),
+('Exhibit 5', 'http://example.com/5', '{"type": "text", "theme": "literature"}', 
+ 'An excerpt from a famous novel that delves into the complexities of human relationships and the struggle for identity in a modern world.'),
+('Exhibit 6', 'http://example.com/6', '{"type": "image", "theme": "science"}', 
+ 'A detailed diagram illustrating the structure of a DNA molecule, highlighting the double-helix configuration and its components.'),
+('Exhibit 7', 'http://example.com/7', '{"type": "video", "theme": "technology"}', 
+ 'A presentation on the latest advancements in artificial intelligence, featuring real-world applications and ethical considerations.'),
+('Exhibit 8', 'http://example.com/8', '{"type": "audio", "theme": "podcast"}', 
+ 'An engaging podcast episode discussing the impact of climate change, featuring interviews with environmental scientists and activists.'),
+('Exhibit 9', 'http://example.com/9', '{"type": "image", "theme": "sports"}', 
+ 'An action shot of a soccer player scoring a winning goal during a championship match, capturing the excitement and intensity of the moment.'),
+('Exhibit 10', 'http://example.com/10', '{"type": "text", "theme": "philosophy"}', 
+ 'A philosophical essay exploring the nature of free will, presenting arguments from both deterministic and libertarian perspectives.');
+
+INSERT INTO Saved (exhibit_id, saving_user)
+VALUES
+(1, 'user1'),
+(3, 'user1'),
+(5, 'user1'),
+(7, 'user1'),
+(9, 'user1');
+```
+Now, we will create a table to process the data in a format that we can train a regression model on. Specifically, we’re going to model the ‘input’ data (the Exhibit tuples) as the input variables to the regression model. The output is going to be based on whether the specific media item is saved or not, because having an exhibit saved is a good sign and ideally we want to show users more items much like what they have saved. So we denote saved items as having the output ‘1’ and unsaved items (the rest of the Exhibits) as having the output ‘0’. This is called feature extraction.
+```
+DROP TABLE IF EXISTS exhibits_training;
+
+CREATE TABLE exhibits_training AS
+SELECT 
+    e.id AS exhibit_id,
+    CASE WHEN s.id IS NOT NULL THEN 1 ELSE 0 END AS saved,
+    e.metadata->>'type' AS feature_type,
+    e.metadata->>'theme' AS feature_theme
+FROM 
+    exhibits e
+LEFT JOIN 
+    saved s ON e.id = s.exhibit_id;
+
+SELECT * FROM exhibits_training ORDER BY exhibit_id;
+```
+We will also explicitly save the features in a separate table.
+```
+DROP TABLE IF EXISTS exhibits_features;
+
+CREATE TABLE exhibits_features AS
+SELECT
+    exhibit_id,
+    saved,
+    CASE WHEN feature_type = 'image' THEN 1 ELSE 0 END AS is_image,
+    CASE WHEN feature_type = 'video' THEN 1 ELSE 0 END AS is_video,
+    CASE WHEN feature_type = 'audio' THEN 1 ELSE 0 END AS is_audio,
+    CASE WHEN feature_type = 'text' THEN 1 ELSE 0 END AS is_text,
+    CASE WHEN feature_theme = 'art' THEN 1 ELSE 0 END AS theme_art,
+    CASE WHEN feature_theme = 'history' THEN 1 ELSE 0 END AS theme_history,
+    CASE WHEN feature_theme = 'science' THEN 1 ELSE 0 END AS theme_science
+FROM
+    exhibits_training;
+```
+Now we train the logistic regression model using the Madlib logregr_train function. It takes in the input table of variables and the tentative training output (which we computed as ‘1’ or ‘0’ and stored in the ‘saved’ column), the output table to store results in, the list of input features, that we’re doing 20 iterations of training, and the optimizer to use (effectively, how the coefficients in the logistic regression model are computed/modified during training).
+```
+DROP TABLE IF EXISTS exhibits_logregr;
+
+SELECT madlib.logregr_train(
+    'exhibits_features',
+    'exhibits_logregr',
+    'saved',
+    'ARRAY[is_image, is_video, is_audio, is_text, theme_art, theme_history, theme_science]',
+    NULL,
+    20,
+    'irls'
+);
+```
+Finally, we can output predictions from the logistic regression model for whether each exhibit is likely to be saved or not. This can also be performed as evaluation on a separate (reserved) dataset for more accurate results to prevent information leakage. The first query outputs a binary 0 or 1 prediction (using a default threshold of 0.5) as to whether a specific exhibit is saved or not and iterates through the exhibits to provide this prediction for each one. The second query provides the explicit probability without rounding (known as logits) which can be helpful if the end user needs to adjust the thresholding percentage/proportion owing to some skew or bias in the underlying data.
+```
+SELECT
+    f.exhibit_id,
+    madlib.logregr_predict(coef, ARRAY[is_image, is_video, is_audio, is_text, theme_art, theme_history, theme_science]) AS predicted_saved,
+    f.saved AS actual_saved
+FROM
+    exhibits_features f, exhibits_logregr m
+ORDER BY
+    f.exhibit_id;
+
+SELECT
+    f.exhibit_id,
+    madlib.logregr_predict_prob(coef, ARRAY[is_image, is_video, is_audio, is_text, theme_art, theme_history, theme_science]) AS probability_saved,
+    f.saved AS actual_saved
+FROM
+    exhibits_features f, exhibits_logregr m
+ORDER BY
+    f.exhibit_id;
+```
 
 ### Sources
 * [MADlib Wiki](https://cwiki.apache.org/confluence/display/MADLIB/Apache+MADlib)

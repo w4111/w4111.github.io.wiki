@@ -5,7 +5,9 @@
 
 ## PostGIS
 
-### The Problem that PostGIS solves
+### The Problem and Solution
+
+#### The Problem that PostGIS solves
 
 Relational databases such as PostgreSQL, while powerful, face limitations when dealing with spatial data. These limitations include:
 

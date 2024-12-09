@@ -60,9 +60,11 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 
 **DATA for Example 1**
 
+[num_rows = 100000]
+
 ![example1_data](https://github.com/user-attachments/assets/42177e26-c0ac-4c4e-8cd1-5b2227a273c0)
 
-[num_rows = 100000]
+
 
 **Example 1 query:**"SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"
 
@@ -78,9 +80,11 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 
 **DATA for Example2 and 3**
 
+[num_rows = 100000]
+
 ![example2_data](https://github.com/user-attachments/assets/d8b6522e-2829-477c-848c-be1b1f1d33a1)
 
-[num_rows = 100000]
+
 
 **Example 2 query:** "SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"
 
@@ -90,6 +94,8 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 
 
 **Example 3 query:** "SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"
+
+**Example 3 Result:**
 
 ![example3_result](https://github.com/user-attachments/assets/baeec6a2-e611-44d0-8348-ff07bc1d3752)
 

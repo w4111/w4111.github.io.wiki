@@ -4,7 +4,7 @@ Up to five students can be part of a team that contributes to a page.
 List the UNI and names of your team members, and what each person contributed in sufficient detail that the staff can identify your contributions.
 
 * jk4864 Jeewon Kim
-  * wrote the template, solve, relationship with 4111, and tutorials.
+  * wrote the template, solve, relationship with 4111, and tutorial.
 * sk3394 Syklar jung
   * Wrote the problem, alternatives, and tutorial feedback.
 
@@ -68,7 +68,6 @@ default password: monetdb
 
 
 ## Examples
-**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
 
 #### Example motivated from Crime-insight (Jeewon project) [The content and type of data is a little different]
 

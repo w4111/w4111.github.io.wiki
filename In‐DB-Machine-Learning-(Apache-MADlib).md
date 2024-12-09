@@ -2,7 +2,10 @@ Up to five students can be part of a team that contributes to a page.
 List the UNI and names of your team members, and what each person contributed in sufficient detail that the staff can identify your contributions.
 
 * jmy2134 Jessica Ye
-  * Initial Commit
+  * Overview
+  * Problem & Solution
+  * Alternatives (Pros & Cons)
+  * Relation to W4111
 * jj3390 Joseph Jojoe
 
 ## In-DB Machine Learning (Apache MADlib)
@@ -28,13 +31,15 @@ The following are features of MADlib that can be implemented using the library.
 * How does the technology solve the problem?
 
 #### Problem
-Currently, data scientists (adn
+Currently, data scientists (and other s
 
 #### Solution
 
 ### Alternatives (Pros & Cons)
 * What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
-
+#### General Pros:
+* Performance - When using MADlib on Greenplum Database (GPBD), MADlib is fully parallelized, which enables significantly higher performance on larger datasets, when compared to the runtime and performance with R or Python libraries. 
+* Scalability - Since MADlib operates on a distributed system, like GPBD, you can increase the system's capacity to handle larger datasets and more complex computations, by adding more nodes. Adding nodes increases the system's capacity to handle larger datasets and more complex computations. In contrast, R and Python libraries are limited by the amount of data you can load onto a single node. Model accuracy improves with more data. 
 
 ### Relation to W4111
 

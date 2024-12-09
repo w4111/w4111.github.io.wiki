@@ -78,7 +78,7 @@ PostGIS relates directly to several core database concepts covered during the le
     ```
     This query finds parks near each city using spatial joins based on distance.
 
-#### Overview
+#### Summary
 
 PostGIS builds upon PostgreSQL by focusing specifically on geospatial data. People who work in the GIS (Geographic Information System) sphere often work with large amounts of spatial data, and require a streamlined way to work with and analyze this data. This is especially difficult to do by default using Postgres, since much of GIS data is in geometric form (i.e. points, lines, polygons) in both 2D and 3D.
 

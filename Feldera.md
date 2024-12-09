@@ -101,7 +101,7 @@ From the comparison we can see that Feldera works best when both transactional c
 
 ### Example and Tutorial
 
-In this section, I've described a problem scenario and outlined the challenges the corresponding system might face without incorporating Feldera, and how it will become efficient upon utilizing it. This way, we can understand what Feldera is by putting its usability into context.
+Here I've described a problem scenario and outlined the challenges the corresponding system might face without incorporating Feldera, and how it will become efficient upon utilizing it. This way, we can understand what Feldera is by putting its usability into context.
 
 * **Problem Scenario**
 

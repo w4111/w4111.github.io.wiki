@@ -24,7 +24,7 @@ PRQL distinguishes itself through several unique advantages. Because it's a new 
 
 However, the biggest con of PRQL by far is that PRQL doesn't support INSERT, UPDATE, or DELETE operations. By design, PRQL restricts development to only SELECT operations in order to excel at data analysis and transformations. Thus, even simple operations like creating and populating temporary tables require traditional SQL. This poses data pipeline issues, where analysts must translate their PRQL code to SQL before they can be used in a production data pipeline.
 
-PRQL's pipeline structure naturally mirrors internal query execution plans in database systems. Each transformation in PRQL explicitly represents a step in data processing, making the execution flow clear and predictable. Unlike SQL, where the execution order may differ from the written order, PRQL's linear pipeline directly translates to how databases process queries internally[1](https://news.ycombinator.com/item?id=36868048)
+PRQL's pipeline structure naturally mirrors internal query execution plans in database systems. Each transformation in PRQL explicitly represents a step in data processing, making the execution flow clear and predictable. Unlike SQL, where the execution order may differ from the written order, PRQL's linear pipeline directly translates to how databases process queries internally.
 
 * How it relates to concepts from 4111.  
 

@@ -1,9 +1,5 @@
 * al4576 Alice Lin
   * wrote the template 
-* ab1234 Alagash Brew
-  * Wrote the problem, alternatives, and relationship with 4111
-* yz9876 Yats Zee
-  * clarified second step in tutorial with a code snippet
 
 ## Name of the Technology/Tool
 

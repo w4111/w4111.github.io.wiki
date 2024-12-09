@@ -70,14 +70,68 @@ Materialize also reduced row representation sizes, and replaced `usize` offsets 
 Additionally, the company employs a "spill-to-disk" strategy that has similarities to secondary storage usage in traditional databases. When memory usage becomes a constraint, Materialize offloads data to disk, ensuring continued processing without overwhelming system memory. However, unlike traditional systems, where secondary storage is more static and used for larger data volumes (such as index files), Materialize dynamically adjusts data storage in real-time, optimizing the tradeoff between performance and resource availability. This is different from the usual disk-based hash indexing in relational databases, where indexes are pre-constructed and disk I/O is a fixed cost associated with query processing.
 
 
-### Tutorial
+# Tutorial
 
-**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
+In this tutorial, we’ll build a real-time data pipeline that scrapes continuously updated Redfin real estate data, sends it to Kafka, and ingests it into Materialize for querying. Kafka will act as the messaging platform on `localhost:9092`, while Materialize will enable us to run real-time SQL queries on the incoming data. We will use the `Redfin Scraper` to collect real estate data and push it into Kafka, which Materialize will listen to for real-time querying.
 
-#### Example
+## Step 1: Install the Redfin Scraper
 
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
+This package allows us to scrape real estate data from Redfin.
 
-#### Tutorial
+```bash
+pip3 install -U redfin-scraper
+```
 
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+## Step 2: Download the CSV File
+
+Download the CSV file of zip codes from the Redfin Scraper repository. This file contains a list of zip codes that will be used to fetch real estate data.
+
+Step 3: Set Up and Run \`test.py\`
+
+You will need to modify and run the test.py script to scrape real estate data. The following code demonstrates how to set up the scraper and send data to Kafka through localhost, after setting it up. I have disabled multiprocessing for simplicity. Be sure to install confluent kaka on terminal as well.
+
+
+```
+from redfin_scraper import RedfinScraper
+from confluent_kafka import Producer
+import json
+
+## running on 9092
+kafka_config = {'bootstrap.servers': 'localhost:9092'}
+producer = Producer(kafka_config)
+
+# the following is from tests.py but using NY data
+scraper = RedfinScraper()
+scraper.setup('./zip_code_database.csv', multiprocessing=False)
+scraper.scrape(city_states=['New York, NY'], zip_codes=['10027'])
+scraped_data = {
+    "city": "New York",
+}
+
+# here we send 'real_estate_topic' to Kafka
+producer.produce('real_estate_topic', key='omaha_listing', value=json.dumps(scraped_data), callback=delivery_report)
+producer.flush()
+```
+
+Step 5. Using Materialize
+
+Here we create a Kafka source to process the data using SQL queries. The following SQL will allow you to create a source from the Kafka topic. I did this process incorrectly so many times that I ran out of their free trial clusters. Therefore, I have no idea if this is correct, but will continue my tutorial for the sake of explanations.
+
+```
+CREATE SOURCE real_estate_source
+  FROM KAFKA CONNECTION kafka_connection (TOPIC 'real_estate_topic')
+  FORMAT AVRO USING CONFLUENT SCHEMA REGISTRY CONNECTION csr_connection
+  ENVELOPE NONE;
+```
+
+Step 6. Querying Time!!
+
+Here we can run example queries to determine information about the real estate market in NY, which should be constantly updating.
+```
+SELECT city, state, price
+FROM real_estate_source
+WHERE price < 1000000
+ORDER BY price DESC;
+```
+
+However, I could not check whether this updates constantly since I ran out of their free trial clusters.

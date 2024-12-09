@@ -53,16 +53,13 @@ MADlib stands out from other alternatives—typically offered by cloud data stor
   * Pros and cons are similar to Google's BigQuery ML.
   * However, one key positive of choosing Amazon Redshift ML over BigQuery is Redshift's more traditional architecture based on a cluster of nodes, that allows for parallel processing architecture to distribute queries, leading to faster speeds. 
 
+In contrast with these alternatives, MADlib is local (rather than on a cloud service provider). Furthermore, using MADlib on a distributed system, such as Greenplum Database (GPDB), enables faster and more scalable query processing—management of which can be controlled by the user (in contrast with Google BigQuery ML).
 
 ### Relation to W4111
 
-* How it relates to concpts from 4111.  
-* **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
+MADlib allows the user to do a variety of machine learning and data analysis-related tasks. In our Project 1, students may have conducted machine learning tasks (such as a recommendation engine), using the data stored in their SQL database. With MADlib, there is no longer a need to transfer large datasets from the SQL database to an external environment like Python, which can cause a large delay in application speed and be expensive to do. There is faster query execution, as running machine learning models and data analysis with MADlib inside the database means that the data doesn't have to be extracted, transferred, and reloaded to an external Python (or R) script. 
 
-Remember, the more detailed and thorough you contrast the technology with the topics in class the better.
-We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.
-
-MADlib allows 
+Furthermore, MADlib can streamline 
 
 ### Tutorial
 

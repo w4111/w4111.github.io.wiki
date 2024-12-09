@@ -1,6 +1,6 @@
 * Bane Trajkovic (bt2639)
   * Wrote the problem, the solution, and the relationship with 4111
-* Andrew Yang (asy213)
+* Andrew Yang (asy2130)
 * Christopher Henry (cch2201)
 * * Tutorial
 
@@ -101,11 +101,16 @@ In addition, PostGIS allows users to derive specific features of geometric data,
     * MongoDB's 2d and 2dsphere types use geohashes, allowing for geospatial queries like "find all restaurants in a specific radius" or "calculate the distance between two points."
 
        * This approach falls apart when trying to perform geometric operations like calculating areas or doing complex transformations.
-       * NoSQL options like MongoDB are more easily scalable
+       * NoSQL options like MongoDB are more easily scalable.
 
     * Elasticsearch, which although it isn't a database solution in itself, it provides powerful geospatial query tools that can be used for GIS data.
        * Elasticsearch supports specialized field types like geo_point and geo_shape for storing and indexing geographic data. Similar to MongoDB's 2d/2dsphere, it supports queries like “find all documents within this bounding box,” “return documents within this polygon,” or “calculate the nearest point.”
        * The limitations are similar to MongoDB in the sense that complex geospatial operations are not supported.
+3. Oracle Spatial Database
+* Oracle has their own closed source database solution that also supports spatial data, built on their own flavor of SQL, that can be significantly more expensive to use than PostGIS.
+    * In some domains ODS has more features, but in others PostGIS has more features, so it is mostly usecase dependent which is superior for each scenario.
+    * Oracle's solution may make sense for people with larger budgets (i.e. enterprise customers) and for people that are already within the Oracle ecosystem.
+    * PostGIS has the advantage of being an established open source project, which means that there is a greater chance that it will be maintained in the future, while also reducing upfront costs.
 
 ## TODO:
 * Explain the problem that it solves.

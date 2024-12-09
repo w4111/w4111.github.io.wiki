@@ -1,28 +1,30 @@
 Chenhai Mu, CM4391 - All
 --
 
-Background
+# **Background**
 
-VB.NET (Visual Basic.NET) is a contemporary programming language created by Microsoft. It is built on the .NET framework and allows for the quick construction of a wide range of applications. It combines the simplicity and convenience of standard Visual Basic with object-oriented programming (OOP) ideas, enabling developers to easily design robust and complicated solutions. In the 4111 database course project utilize Python with embedded SQL (e.g., SQLite or PostgreSQL) for database interactions. However, VB.NET provides a distinct development method with considerable benefits in some areas:
+VB.NET (Visual Basic.NET) is a contemporary programming language created by Microsoft. It is built on the .NET framework and allows for the quick construction of various applications. It combines the simplicity and convenience of standard Visual Basic with object-oriented programming (OOP) ideas, enabling developers to design robust and complicated solutions easily. W4111's project utilizes Python with embedded SQL (e.g., SQLite or PostgreSQL) for database interactions. However, VB.NET provides a distinct development method with considerable benefits in some areas:
 1). Rapid User Interface Development: Visual Studio's drag-and-drop control design reduces the need to learn extra HTML/CSS and JavaScript.
 Integrated Development Environment: Development, debugging, and UI design are all done on the same platform, which reduces tool-switching complexity.
 2). Transactional Support and Security: The built-in TransactionScope and parameterized queries provide effective transaction management and SQL injection protection.
 3). ADO.NET supports direct connections to popular databases such as SQL Server and MySQL, which reduces setup costs.
 These qualities make VB.NET a good option for creating desktop database-driven apps, especially when requiring quick iteration and direct user involvement.
 
-Development of Visual Basic
+**NET Development Platform**
 
-Basic, established in the 1960s, stands for 'generic symbolic instruction code for beginners.' It consists of a dozen statements, is simple to learn, and allows for man-machine conversation and debugging. It quickly achieved widespread use.
-The basic programming language evolved and matured with Microsoft, and the two are closely tied. In the early 1980s, while Microsoft was still developing DOS, it developed Basic, followed by Quick Basic, which had an organized design idea. When Microsoft created the Windows operating system, it improved Basic to Visual Basic, incorporating visual tools into the interface design. It is built on a structured Basic language and has an event-driven operating system. Its birth signals a new era in software design and development. At the same time, Microsoft increased Visual Basic's functionality: VBA (Visual Basic Application) is used in Office as a macro language. In contrast, VBScript and ASP are used for dynamic web page construction.
-As Internet technology matured and became more widely used, it eventually became the focal point of the programming sector. To react to this new circumstance, Microsoft suggested the 'anyone, anywhere, at any time, using any device to access services on the Internet' approach in 2000 and introduced the Microsoft.NET development platform. VB.NET was the first programming language offered under this development platform, and it has shown to be an effective tool for designing and implementing database applications.
+The .NET development platform comprises the .NET framework (.NET Framework),. .NET programming technologies, and .NET development tools. The Figure below shows that the.NET framework, including the Common Language Runtime (CLR) and the Base Class Library, is the backbone for the whole development platform. .NETT development technology introduces a new database access mechanism. ADO.NET and Web Application Development Technology ASP.NET, which uses XML technology, has paved the way for a new generation of electronic data exchange standards and enabled network computing. In terms of development tools,.NET supports a variety of languages, including Visual Basic, Visual C++, Visual C#, and Visual J# (also known as VB, C++, C#, and J#), and Visual Studio.NET is a development tool that fully supports.NET.
 
-NET Development Platform
-
-The.NET development platform comprises the.NET framework (.NETT Framework),. .NET programming technologies, and .NET development tools. Figure 7.1.1 shows that the.NET framework, including the Common Language Runtime (CLR) and the Base Class Library, is the backbone for the whole development platform. .NETT development technology introduces a new database access mechanism. ADO.NET and Web Application Development Technology ASP.NET, which uses XML technology, has paved the way for a new generation of electronic data exchange standards and enabled network computing. In terms of development tools,.NET supports a variety of languages, including Visual Basic, Visual C++, Visual C#, and Visual J# (also known as VB, C++, C#, and J#), and Visual Studio.NET is a development tool that fully supports.NET.
 ![image](https://github.com/user-attachments/assets/702e1645-d6a7-41ce-8629-ccb0987536c7)
 
+**NET Developer Platform Characteristics**
 
-Why Might Choose VB.NET Over Python and Database Tools
+* Support for many programming languages: Programmers may utilize their preferred programming language or a combination of languages while developing an application. Modules created in many languages may be readily merged.
+* Multi-application development: Multiple apps may be produced in Visual Studio.NET using any language programming environment, including Windows applications and ASP.NET programs, which are also known as .NET programs.
+* Use the same base class library: In conventional language programming environments, various languages have distinct function libraries, and the calling techniques vary. Therefore, the function libraries of multiple languages are incompatible. Modern programming depends significantly on reusable code from libraries, and object-oriented languages make it easier to create class libraries. The .NET framework offers hundreds of reusable classes, and both VB and C++ utilize the same fundamental class library to develop numerous applications.
+* Common Language Runtime (CLR): The runtime library offers program execution services and a unified programming language implementation. NET programs must be built twice before they may be executed on the CPU. They are first compiled into a CPU-independent intermediate language (MSIL) program; with the help of the CLR, the intermediate language program is then converted into a program consisting of native CPU instructions to achieve. NET's cross-platform operation.
+
+
+# **Why Might Choose VB.NET Over Python and Database Tools?**
 
 Python is a popular tool for constructing database-driven applications, particularly when paired with SQLite or PostgreSQL. However, VB.NET thrives in specific contexts owing to its inherent advantages:
 
@@ -30,7 +32,7 @@ Comparative Analysis
 
 ![image](https://github.com/user-attachments/assets/588cf73c-049f-41da-8bb8-19cdaad8ed7c)
 
-Unique Features of VB.NET
+## Unique Features of VB.NET
 
 1. Visual Studio's drag-and-drop tool simplifies UI construction, eliminating the need for HTML/CSS or frontend framework experience.
    - VB.NET outperforms Python's Tkinter and PyQt regarding development speed and usability.
@@ -45,9 +47,9 @@ Unique Features of VB.NET
 
 ---
 
-Using VB.NET for Database Course Project: 
+# Using VB.NET for Database Course Project: 
 
-The Project Context
+## The Project Context
 
 As a hypothetical example, imagine we are building a  Library Management System for the W4111 project to demonstrate how VB.NET manages the creation of a database-driven desktop application.
 
@@ -61,7 +63,7 @@ As a hypothetical example, imagine we are building a  Library Management System 
    - The built-in support for VB.NET simplifies transaction-centric operations.
    - Visual Studio's drag-and-drop capabilities considerably reduce the development time.
 
-Steps
+## Steps
 
 1. Database design and implementation
 

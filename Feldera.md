@@ -7,8 +7,11 @@
 
 Feldera is a specialized streaming query engine which has been developed for handling fast, complex, and dynamic datasets. It allows users to create SQL programs that specify data sources (input tables) and results after computation (views). Its unique feature is the Incremental View Maintenance, which updates the computed outcomes solely based on the modifications in the input (instead of re-computing the entire data again), making it efficient as compared to traditional database systems or streaming engines. This way, Feldera is able to handle millions of records each second and provide query results in milliseconds even after input modifications.
 
-* How does the technology solve the problem?
-* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+Feldera basically queries at lightning speed:
+
+![image](https://github.com/user-attachments/assets/8d4f59e6-ddaf-4f9b-ac60-810d57531e9d)
+
+### The problem Feldera solves
 
 ### How Feldera relates to concepts we learnt in COMS 4111  
 
@@ -57,6 +60,18 @@ WHERE OrderTimestamp > CURRENT_TIMESTAMP - INTERVAL '1 day';
 5. For recovery, we learnt that traditional systems follow the ACID properties and guarantee strong durability, meaning it "promises" that no data is lost after a crash. Feldera does the same, but it implements stream checkpoints and distributed logs to recover state from failures. It can resume stream processing without requiring a full restart, and it offers configurable recovery options (it differs from case to case, but is mostly based on requirements of throughput and latency).
 
 So we can say that traditional models (and standard SQL) work efficiently with well-defined (mostly static) datasets, and it may be difficult to use them for real-time analytics and stream processing without external integrations. Feldera, on the other hand, is ideal for real-time data pipelines, stream analytics, and scenarios which require quick insights from data streaming dynamically. It is good for combining transactional and streaming workloads.
+
+### The alternatives, and the pros and cons of Feldera compared with alternatives
+
+| **Feature**                  | **Traditional SQL (PostgreSQL/MySQL)** | **Kafka** | **Google Spanner** | **Feldera**                 |
+|------------------------------|---------------------------------------------|-----------------|-------------------------------|-----------------------------|
+| **Data Model**               | Relational, fixed schema                   | Event-driven (Streams) | Relational, distributed | Hybrid: Relational + Streams |
+| **Schema**       | Rigid, predefined schema                   | Schema-less     | Fixed schema, distributed     | Flexible schema with dynamic views |
+| **Real-Time Data Processing**| Limited to batch updates        | Excellent (Event-driven) | Good (Strong consistency)     | Excellent (Stream-based + SQL) |
+| **Transactions**             | ACID-compliant                             | Eventual Consistency | Global ACID transactions      | ACID-compliant + Real-time streaming |
+| **Best For**                 | Structured, static data                    | Event-driven architectures | Cloud-native, globally distributed systems | Hybrid workloads requiring real-time processing and transactions |
+
+### What makes Feldera unique?
 
 ### Example and Tutorial
 
@@ -121,14 +136,10 @@ WHERE timestamp > NOW() - INTERVAL '1 MINUTE'
 GROUP BY location;
 ```
 
-### Tutorial
-
-**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
-
-#### Example
-
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
-
 #### Tutorial
 
 Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+
+### References
+
+1. [Feldera Documentation](https://docs.feldera.com/)

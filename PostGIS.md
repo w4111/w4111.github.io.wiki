@@ -11,13 +11,13 @@ Relational databases such as PostgreSQL, while powerful, face limitations when d
 
 * Spatial queries
 
-   - Operations like finding the nearest neighbor or checking containment are not natively supported.
+   - Operations like finding the nearest neighbor or checking containment are not natively supported
 
-   - Implementing these queries manually adds complexity and slows down the performance.
+   - Implementing these queries manually adds complexity and slows down the performance
 
 * Geometric objects
 
-   - Databases lack native support for spatial data types, making it difficult to represent objects like points (e.g., GPS locations), lines (e.g., highways), and polygons (e.g., location boundaries).
+   - Databases lack native support for spatial data types, making it difficult to represent objects like points (e.g., specific GPS locations), lines (e.g., highways), and polygons (e.g., broader location boundaries)
 
    - Without a specialized framework, developers are forced to store spatial data in separate files or as unstructured text fields, leading to inefficiency and difficulty in querying.
 
@@ -25,7 +25,7 @@ Relational databases such as PostgreSQL, while powerful, face limitations when d
 
    - Calculating distances between two points considering the Earth’s curvature or finding the area of a polygon, are mathematically complex.
 
-   - Traditional databases lack built-in functionality to perform these calculations efficiently and accurately.
+   - Traditional databases lack built-in functionality to perform these calculations efficiently and accurately
 
 #### How does PostGIS solve the problem?
 

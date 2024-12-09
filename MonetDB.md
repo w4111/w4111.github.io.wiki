@@ -72,6 +72,7 @@ default password: monetdb
 
 #### Example motivated from Crime-insight (Jeewon project) [The content and type of data is a little different]
 
+**Results are pure query traversal time, excluding insert time. More details and reasons are mentioned above.**
 
 ### Example1: sqlite vs monetDB  (Row-based vs column-based)
 

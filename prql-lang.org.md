@@ -34,7 +34,7 @@ PRQL's pipeline structure naturally mirrors internal query execution plans in da
 
 #### Example
 
-For the example, take a SQL database for a scheduler/class tracking application. The following SQL query is rewritten using PRQL.
+For the example, take a SQL database for a scheduler/class-tracking application. The following SQL query is rewritten using PRQL.
 
 ```sql
 SELECT Students.sid AS student_id, Students.name AS student_name, Classes.name AS class_name
@@ -48,4 +48,24 @@ WHERE Replies.date_created <= Posts.date_created + INTERVAL '1 week' AND Replies
 
 PRQL is a language that often needs to be compiled into SQL to be used to work with databases. There are several ways to do this, such as the built in bindings PRQL offers for several languages (eg Python: pip install prql-py), or the PRQL CLI where users install the CLI, write a file with the .prql suffix, and then compile the file to SQL. 
 
-For the example, 
+For actually writing in PRQL, the workflow typically follows this workflow: identify the table, do the necessary joins, filter by the criteria, then select the necessary information. For this example, the replies table is identified, then joined with posts, students, and classes. Then the criteria are used as the filters, in this case ensuring replies are created after the post and the reply was within a week of the post date. Finally, the wanted columns are selected, student_id, student_name, and class_name. 
+
+```prql
+from replies
+join posts (
+    pid == replies.pid
+)
+join students (
+    sid == replies.sid
+)
+join classes (
+    cid == posts.cid
+)
+filter replies.date_created > posts.date_created
+filter replies.date_created <= (posts.date_created + days 7)
+select {
+    student_id = students.sid,
+    student_name = students.name,
+    class_name = classes.name
+}
+```

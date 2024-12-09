@@ -85,9 +85,20 @@ DuckDB and Modin may be more suitable options under different circumstances. Duc
 
 ### Polars and DBMS concepts
 Polars has become a powerful tool, given its integration of several important database management concepts: 
-* Polars is optimized for executing operations such as filtering, joining, and selecting, which are highly similar to relational algebra operations
-* Polars enforces a consistent schema as DataFrame columns take fixed data types
-* Lazy evaluation ensures that operations can be rearranged for efficiency, which is comparable to query optimization
+
+**Polars Relates to Relational Algebra** 
+* **Filtering:** Similar to the `SELECT` and `WHERE` clauses in SQL, Polars can filter rows based on specified conditions.  
+* **Joining:** Polars can join multiple DataFrames, analogous to performing `JOIN` operations on tables in a relational database.  
+* **Selecting Columns:** Polars allows the projection of specific columns, mirroring the `SELECT` operation in SQL that returns only desired attributes.
+
+**Polars Still Relies on Schema Enforcement**  
+* **Fixed Data Types:** Each column in a Polars DataFrame has a defined data type, ensuring type consistency.  
+* **Integrity Constraints:** While Polars does not enforce advanced relational integrity constraints (such as primary keys, foreign keys, or unique constraints), its strict column typing ensures that data remains consistent at a fundamental level.
+
+### Lazy Evaluation and Query Optimization
+
+* **Reordering of Operations:** Similar to a DBMS query optimizer, Polars can rearrange the logical plan of transformations to reduce unnecessary computations.  
+* **Performance Enhancements:** By pushing filters down before expensive operations (such as joins) or eliminating redundant steps, Polars optimizes query performance in a manner conceptually similar to a database optimizer.
 
 It's important to note that certain aspects of DBMS are still absent from Polars, such as the ability to perform multiple user transactions, ACID compliance, and data persistence. The gap between DBMS and Polars is mainly because Polars supports in-memory tasks. We can better understand why the two differ by explaining how DBMS and Polars maintain (or don't) persistence.
 

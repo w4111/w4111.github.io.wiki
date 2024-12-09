@@ -47,7 +47,7 @@ Comparative Analysis
 
 ---
 
-# Using VB.NET for Database Course Project: 
+# Using VB.NET for W4111 Project: 
 
 ## The Project Context
 

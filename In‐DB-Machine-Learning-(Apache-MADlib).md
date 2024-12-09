@@ -1,19 +1,22 @@
-**FOLLOW THIS TEMPLATE BY COPYING IT INTO YOUR OWN PAGE**
-
 Up to five students can be part of a team that contributes to a page.
 List the UNI and names of your team members, and what each person contributed in sufficient detail that the staff can identify your contributions.
 
 * jmy2134 Jessica Ye
-  * Initial Commmit
+  * Initial Commit
 * jj3390 Joseph Jojoe
 
 ## In-DB Machine Learning (Apache MADlib)
+[Apache MADlib](http://madlib.apache.org/) is an open-source library for scalable in-database analytics. It provides parallel implementations of mathematical, statistical, graph, and machine learning methods and functions, supporting both structured and unstructured data. MADlib runs on Greenplum database (GPDB) and and PostgreSQL.
+
+![High-level Overview of MADlib's Architecture](https://cwiki.apache.org/confluence/download/attachments/61328388/madlib%20architecture.png?version=1&modificationDate=1447463231000&api=v2)
+_Figure 1. Madlib Architecture has three primary components: 1. the Python driver functions, 2. C++ implementation functions, 3. C++ database abstraction layer_
 
 ### The Problem and Solution
 * Explain the problem that it solves.
 * How does the technology solve the problem?
 
 #### Problem
+Currently, data scientists (adn
 
 #### Solution
 

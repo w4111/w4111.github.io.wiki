@@ -66,7 +66,7 @@ As a hypothetical example, imagine we are building a  Library Management System 
 
 ## Steps
 
-1. Database design and implementation
+### 1. Database design and implementation
 
 During the database design phase, the library management system's key entities and relationships are established using relational models. This includes:
 
@@ -80,7 +80,7 @@ Example SQL table structure:
 
 ---
 
-2. Implementation using VB.NET
+### 2. Implementation using VB.NET
 
 UI Design
 

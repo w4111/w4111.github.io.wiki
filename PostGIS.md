@@ -24,9 +24,7 @@ Relational databases such as PostgreSQL, while powerful, face limitations when d
 PostGIS extends PostgreSQL with powerful geospatial capabilities, solving these challenges through:
 
 * Spatial queries
-   - Provides hundreds of built-in spatial functions to execute queries such as `ST_Distance` (calculates the distance between two points)
-     - `ST_Within`: Determine if one geometry is contained within another.
-   - Supports spatial joins and filtering, allowing users to combine spatial and non-spatial data seamlessly.
+   - Provides hundreds of built-in spatial functions to execute queries such as `ST_Distance` (returns the distance between two geometries) and `ST_Within` (returns if one geometry is contained within another)
 
 * Support for spatial data types (such as geometric objects):
    - PostGIS introduces new data types, such as `geometry` and `geography`, enabling the storage and manipulation of spatial data directly in the database.

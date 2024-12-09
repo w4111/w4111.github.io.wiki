@@ -45,7 +45,16 @@ PostGIS extends PostgreSQL with powerful geospatial capabilities, solving these 
 
 * Built-in geographic calculations
   * Handles complex geographic computations with precision, such as great-circle distances (shortest distance on Earth's surface).
-  * Example: Calculating the total area of a city's parks using `ST_Area` to sum up the polygons' areas.
+  * Example: Calculating the total area of a city's parks using `ST_Area` to sum up the polygons' areas:
+    ```sql
+    SELECT cities.name AS city_name, SUM(ST_Area(parks.boundary)) AS total_park_area
+    FROM cities
+    JOIN parks
+    ON ST_Within(parks.boundary, cities.boundary)
+    GROUP BY cities.name;
+    ```
+    This query calculates the total area of parks contained within each city by summing the areas of park polygons (`ST_Area`) and grouping by city.
+
 
 #### Relation to concepts from 4111
 

@@ -72,7 +72,7 @@ How It Works:
 
 #### Collaboration Features
 Hex is designed for teams, making it easy to work together on data projects. Multiple people can edit a Hex project simultaneously, similar to Google Docs. Team members can leave comments on SQL queries, Python code, or visualizations to ask questions or suggest changes.
-Version Control: Hex automatically saves versions of your projects. You can Track changes made over time and Restore earlier versions if needed.
+Hex automatically saves versions of your projects. You can track changes made over time and restore earlier versions if needed.
 
 ### Tutorial
 
@@ -84,20 +84,66 @@ Set Up Your Database in Hex:
 Test the Connection:
 * Use Hex’s interface to run a simple query and ensure the connection is working
 
+[Video tutorial](https://vimeo.com/1037314291)
+
 <img width="367" alt="Screenshot 2024-12-08 at 10 11 23 PM" src="https://github.com/user-attachments/assets/4c04bf70-cffa-49a3-9e64-aaadd794bba3">
 <img width="876" alt="Screenshot 2024-12-08 at 10 11 40 PM" src="https://github.com/user-attachments/assets/9f96d075-3cdc-48a1-ad45-ba4bfecdcdc7">
 
-#### Step 2: Query Data
-You can query from table by clicking on Query table of a table or create sql query frame from notebook
-<img width="1395" alt="Screenshot 2024-12-08 at 10 33 18 PM" src="https://github.com/user-attachments/assets/c11a260e-0c8c-49cf-8af8-6e49f31f6117">
 
+#### Step 2: Query Data
+You can query a table by clicking on the Query Table option for a table, or by creating an SQL query frame from the notebook
+<img width="1395" alt="Screenshot 2024-12-08 at 10 33 18 PM" src="https://github.com/user-attachments/assets/c11a260e-0c8c-49cf-8af8-6e49f31f6117">
+```
 Example: Fetch how many players are associated with each team in descending order:
 SELECT t.team_id, t.team_name, COUNT(*) AS c 
 FROM team t JOIN team_player tp ON t.team_id = tp.team_id 
 GROUP BY t.team_id 
 ORDER BY c desc
-
+```
 Result:
 
 <img width="1057" alt="Screenshot 2024-12-08 at 10 34 55 PM" src="https://github.com/user-attachments/assets/3065ad4e-fb0b-4ee1-9b6b-ada613735706">
 
+#### Step 3: Create Visualizations
+Example Query: Get Top 5 Rated Players
+```
+SELECT 
+    p.player_name, 
+    AVG(ur.score) AS avg_rating
+FROM 
+    kg3159.player as p
+JOIN 
+    kg3159.user_rating as ur ON p.player_id = ur.player_id
+GROUP BY 
+    p.player_name
+ORDER BY 
+    avg_rating DESC
+LIMIT 5;
+```
+After running the query, go to the Chart tab where you can select a chart type, such as Column, Bar, Line, etc. Once you select a chart type, specify the required chart inputs, such as the x-axis and y-axis, and the visualization will be displayed.
+<img width="1091" alt="Screenshot 2024-12-08 at 10 58 40 PM" src="https://github.com/user-attachments/assets/5eb66edb-31c3-402d-b13a-4f60cc831db4">
+
+#### Step 4: Use Writeback to Update Data
+Hex’s Writeback feature lets you modify data directly from your interface.
+Example Use Case: Update Player Information
+Let’s say a player's points value needs to be corrected. You can use a query like this:
+```
+UPDATE kg3159.player 
+SET points = 50
+WHERE player_id = 22;
+```
+
+Enable Writeback for your database in Hex (this requires administrator permissions).
+Execute the query above to update the player's stats.
+
+<img width="1068" alt="Screenshot 2024-12-08 at 11 03 17 PM" src="https://github.com/user-attachments/assets/bd242a13-721f-4fe0-bf31-f71758041423">
+
+#### Step 5: Build a Collaborative Dashboard
+Once your queries and visualizations are complete, you can build a dashboard in Hex for your team to explore:
+* Add interactive filters, such as team_name and avg_rating, to allow users to explore data dynamically.
+* Customize the dashboard by adding titles, descriptions, and explanations for your visualizations.
+* Generate a shareable link or embed the dashboard in a web application.
+
+[Example video](https://vimeo.com/1037323768?share=copy)
+
+<img width="1440" alt="Screenshot 2024-12-08 at 11 13 11 PM" src="https://github.com/user-attachments/assets/09c26087-97ce-45ef-afb5-8a6bb29a2d4f">

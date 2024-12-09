@@ -21,7 +21,6 @@ NET Development Platform
 The.NET development platform comprises the.NET framework (.NETT Framework),. .NET programming technologies, and .NET development tools. Figure 7.1.1 shows that the.NET framework, including the Common Language Runtime (CLR) and the Base Class Library, is the backbone for the whole development platform. .NETT development technology introduces a new database access mechanism. ADO.NET and Web Application Development Technology ASP.NET, which uses XML technology, has paved the way for a new generation of electronic data exchange standards and enabled network computing. In terms of development tools,.NET supports a variety of languages, including Visual Basic, Visual C++, Visual C#, and Visual J# (also known as VB, C++, C#, and J#), and Visual Studio.NET is a development tool that fully supports.NET.
 ![image](https://github.com/user-attachments/assets/702e1645-d6a7-41ce-8629-ccb0987536c7)
 
---
 
 Why Might Choose VB.NET Over Python and Database Tools
 
@@ -60,7 +59,7 @@ As a hypothetical example, imagine we are building a  Library Management System 
    - The built-in support for VB.NET simplifies transaction-centric operations.
    - Visual Studio's drag-and-drop capabilities considerably reduce the development time.
 
---
+Steps
 
 1. Database design and implementation
 
@@ -71,6 +70,8 @@ During the database design phase, the library management system's key entities a
 - Borrow Record Table: Records book borrowing and return operations, connecting books to users.
 
 Example SQL table structure: 
+![image](https://github.com/user-attachments/assets/b09d3cad-bba3-4795-9ca5-2384ae541d41)
+
 
 ---
 
@@ -84,11 +85,16 @@ We rapidly developed the application's interface using Visual Studio's drag-and-
 
 Core Code Examples
 
-1). Loading Book Data: 
+1). Loading Book Data:
+![image](https://github.com/user-attachments/assets/f7df849a-e1b3-45d4-ac0a-63e2ababf79c)
+ 
 
 2). Creating a New Book: 
+![image](https://github.com/user-attachments/assets/5aad91b4-f05a-4d75-8e01-8aa0ecb48351)
+
 
 3). Transaction Support for Borrowing Books:
+![image](https://github.com/user-attachments/assets/f310cd37-ace1-4c26-b72b-e8c6fe2a43f7)
 
 
 ---

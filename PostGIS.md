@@ -69,12 +69,12 @@ PostGIS relates directly to several core database concepts covered during the le
 
 * Joins
   * PostGIS enables joins between different tables with the join key being the spatial relationship itself.
-  * Example: Finding all parks within a 5-kilometer radius of a city center:
+  * Example: Finding all parks within a 10-kilometer radius of a city center:
     ```sql
     SELECT parks.name
     FROM parks
     JOIN cities
-    ON ST_DWithin(parks.location, cities.center, 5000);
+    ON ST_DWithin(parks.location, cities.center, 10000);
     ```
     This query finds parks near each city using spatial joins based on distance.
 

@@ -11,7 +11,7 @@ Relational databases such as PostgreSQL, while powerful, face limitations when d
 
 * Spatial queries
 
- - Operations like finding the nearest neighbor or checking containment are not natively supported
+    - Operations like finding the nearest neighbor or checking containment are not natively supported
 
  - Implementing these queries manually adds complexity and slows down the performance
 

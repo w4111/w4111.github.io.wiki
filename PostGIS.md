@@ -38,7 +38,7 @@ PostGIS extends PostgreSQL with powerful geospatial capabilities, solving these 
    - PostGIS introduces new data types, such as `geometry` and `geography`, enabling the storage and manipulation of spatial data directly in the database.
 
 * Built-in geographic calculations
-   - Handles complex geographic computations with precision such as great-circle distances (shortest distance on Earth’s surface).
+   - Handles complex geographic computations with precision such as great-circle distances (shortest distance on Earth's surface).
 
 
 

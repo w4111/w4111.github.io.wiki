@@ -6,7 +6,7 @@ List the UNI and names of your team members, and what each person contributed in
 * jk4864 Jeewon Kim
   * wrote the template, solve, relationship with 4111, and tutorials.
 * sk3394 Syklar jung
-  * Wrote the problem, alternatives, and tutorials feedback
+  * Wrote the problem, alternatives, and tutorial feedback.
 
 
 ## MonetDB - Column-store database management system
@@ -46,15 +46,36 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 [the example of this will be given in tutorial]
 
 ## Tutorial
+### basic tutorial How to use (Installation instructions are in the GitHub link at the very bottom)
+1. Start new farm
+shell> monetdbd create /path/to/mydbfarm
 
+shell> monetdbd start /path/to/mydbfarm
+
+2. Create and release a Database (default in maintenance mode)
+
+ shell> monetdb create yourdbname
+shell> monetdb release yourdbname
+
+3. Connect to the database with the following credentials:
+
+shell> mclient -u monetdb -d yourdbname
+
+
+default user: monetdb
+
+default password: monetdb
+
+
+## Examples
 **Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
 
 #### Example motivated from Crime-insight (Jeewon project) [The content and type of data is a little different]
 
 
-### Example1&2: sqlite vs monetDB  (Row-based vs column-based)
+### Example1: sqlite vs monetDB  (Row-based vs column-based)
 
-[source codes are :compare_sqlite.py]
+[Source code: compare_sqlite.py]
 
 ### Example1:
 
@@ -75,10 +96,10 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 
 ### Example2&3:duckDB vs monetDB (Column-based vs Column-based)
 
-[compare.py and compare2.py]
+[Sourcecode: compare.py and compare2.py]
 
 
-**DATA for Example2 and 3**
+**DATA for Example 2 and 3**
 
 [num_rows = 100000]
 

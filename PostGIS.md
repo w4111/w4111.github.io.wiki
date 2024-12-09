@@ -19,7 +19,7 @@ Relational databases such as PostgreSQL, while powerful, face limitations when d
 
    - Databases lack native support for spatial data types, making it difficult to represent objects like points (e.g., specific GPS locations), lines (e.g., highways), and polygons (e.g., broader location boundaries)
 
-   - Without a specialized framework, developers are forced to store spatial data in separate files or as unstructured text fields, leading to inefficiency and difficulty in querying.
+   - Without a specialized framework, developers are forced to store spatial data in separate files or as unstructured text fields, leading to inefficiency and difficulty in querying
 
 * Geographic calculations
 

@@ -67,6 +67,8 @@ Furthermore, MADlib can streamline
 
 #### Example
 
+In this example, we're extending upon our Project 1, where we created a platform for users to curate their own "Collections" - a webpage of "Exhibits" (images, videos, text, and links). We wanted to build a recommendation engine, so that users can find exhibits that may be interesting to them, based on the exhibits they've posted.
+
 There is an Exhibits table that holds media items for your multimedia curation app. Each record in the table has a name, content url, certain metadata attributes, and a textual summary of the media. There is also a Saved table which similarly contains media items that the end user has saved because they like the content. The task is to build a basic recommendation engine (estimating the likelihood of the user liking an exhibit based on what they have previously saved) using logistic regression.
 
 #### Tutorial

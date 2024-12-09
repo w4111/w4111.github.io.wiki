@@ -6,10 +6,22 @@ List the UNI and names of your team members, and what each person contributed in
 * jj3390 Joseph Jojoe
 
 ## In-DB Machine Learning (Apache MADlib)
-[Apache MADlib](http://madlib.apache.org/) is an open-source library for scalable in-database analytics. It provides parallel implementations of mathematical, statistical, graph, and machine learning methods and functions, supporting both structured and unstructured data. MADlib runs on Greenplum database (GPDB) and and PostgreSQL.
+[Apache MADlib](http://madlib.apache.org/) is an open-source library for scalable in-database analytics. It provides parallel implementations of mathematical, statistical, graph, and machine learning methods and functions, supporting both structured and unstructured data. MADlib runs on Greenplum database (GPDB) and PostgreSQL.
 
 ![High-level Overview of MADlib's Architecture](https://cwiki.apache.org/confluence/download/attachments/61328388/madlib%20architecture.png?version=1&modificationDate=1447463231000&api=v2)
 _Figure 1. MADlib Architecture has three primary components: 1. the Python driver functions, 2. C++ implementation functions, 3. C++ database abstraction layer_
+
+#### Features
+
+The following are features of MADlib that can be implemented using the library.
+1. Classification
+2. Regression
+3. Deep Learning
+4. Clustering
+5. Topic Modeling
+6. Association Rule Mining
+7. Descriptive Statistics
+8. Validation
 
 ### The Problem and Solution
 * Explain the problem that it solves.
@@ -32,6 +44,8 @@ Currently, data scientists (adn
 Remember, the more detailed and thorough you contrast the technology with the topics in class the better.
 We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.
 
+MADlib allows 
+
 ### Tutorial
 
 **Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
@@ -44,6 +58,6 @@ Construct and describe a compelling example for the technology that is motivated
 
 Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
 
-#### Sources
-[MADlib Wiki](https://cwiki.apache.org/confluence/display/MADLIB/Apache+MADlib)
-[MADlib Documentation](https://madlib.apache.org/docs/latest/index.html)
+### Sources
+* [MADlib Wiki](https://cwiki.apache.org/confluence/display/MADLIB/Apache+MADlib)
+* [MADlib Documentation](https://madlib.apache.org/docs/latest/index.html)

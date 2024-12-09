@@ -3,10 +3,11 @@ List the UNI and names of your team members, and what each person contributed in
 
 * jmy2134 Jessica Ye
   * Overview
-  * Problem & Solution
   * Alternatives (Pros & Cons)
   * Relation to W4111
 * jj3390 Joseph Jojoe
+  * Problem & Solution
+  * Example/Tutorial
 
 ## In-DB Machine Learning (Apache MADlib)
 [Apache MADlib](http://madlib.apache.org/) is an open-source library for scalable in-database analytics. It provides parallel implementations of mathematical, statistical, graph, and machine learning methods and functions, supporting both structured and unstructured data. MADlib runs on Greenplum database (GPDB) and PostgreSQL.

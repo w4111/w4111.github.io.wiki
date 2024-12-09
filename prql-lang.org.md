@@ -48,7 +48,7 @@ WHERE Replies.date_created <= Posts.date_created + INTERVAL '1 week' AND Replies
 
 PRQL is a language that often needs to be compiled into SQL to be used to work with databases. There are several ways to do this, such as the built in bindings PRQL offers for several languages (eg Python: pip install prql-py), or the PRQL CLI where users install the CLI, write a file with the .prql suffix, and then compile the file to SQL. 
 
-For actually writing in PRQL, the workflow typically follows this workflow: identify the table, do the necessary joins, filter by the criteria, then select the necessary information. For this example, the replies table is identified, then joined with posts, students, and classes. Then the criteria are used as the filters, in this case ensuring replies are created after the post and the reply was within a week of the post date. Finally, the wanted columns are selected, student_id, student_name, and class_name. 
+For actually writing in PRQL, the workflow typically follows this workflow: identify the table, do the necessary joins, filter by the criteria, then select the necessary information. For this example, the replies table is identified, then joined with posts, students, and classes. Then the criteria are used as the filters, in this case ensuring replies are created after the post and the reply was within a week of the post date. Finally, the desired columns are selected, student_id, student_name, and class_name. 
 
 ```prql
 from replies

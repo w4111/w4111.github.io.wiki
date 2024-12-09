@@ -12,55 +12,61 @@
 Relational databases such as PostgreSQL, while powerful, face limitations when dealing with spatial data. These limitations include:
 
 * Lack of built-in spatial queries
-
-    * Operations like finding the nearest neighbor or checking containment are not natively supported
-
-    * Implementing these queries manually adds complexity and slows down the performance
+  * Operations like finding the nearest neighbor or checking containment are not natively supported.
+  * Implementing these queries manually adds complexity and slows down performance.
 
 * No support for spatial data types
-
-    * Databases lack native support for spatial data types, making it difficult to represent objects like points (e.g., specific GPS locations), lines (e.g., highways), and polygons (e.g., park boundaries)
-
-    * Without a specialized framework, developers are forced to store spatial data in separate files or as unstructured text fields, leading to inefficiency and difficulty in querying
+  * Databases lack native support for spatial data types, making it difficult to represent objects like points (e.g., specific GPS locations), lines (e.g., highways), and polygons (e.g., park boundaries).
+  * Without a specialized framework, developers are forced to store spatial data in separate files or as unstructured text fields, leading to inefficiency and difficulty in querying.
 
 * No integrated geographic calculations
-
-    * Calculating distances between two points considering the Earth’s curvature or finding the area of a polygon, are mathematically complex.
-
-    * Relational databases such as PostgreSQL lack built-in functionality to perform these calculations efficiently and accurately
+  * Calculating distances between two points considering the Earth’s curvature or finding the area of a polygon is mathematically complex.
+  * Relational databases such as PostgreSQL lack built-in functionality to perform these calculations efficiently and accurately.
 
 #### How does PostGIS solve the problem?
 
 PostGIS extends PostgreSQL with powerful geospatial capabilities, solving these challenges through:
 
 * Spatial queries
-
-    * Provides hundreds of built-in spatial functions to execute queries such as `ST_Distance` (returns the distance between two geometries) and `ST_Within` (returns true if one geometry is contained within another)
+  * Provides hundreds of built-in spatial functions to execute queries such as `ST_Distance` (returns the distance between two geometries) and `ST_Within` (returns true if one geometry is contained within another).
+  * Example: Identifying which parks are completely contained within city boundaries:
+    ```sql
+    SELECT cities.name, parks.name
+    FROM cities
+    JOIN parks
+    ON ST_Contains(cities.boundary, parks.boundary);
+    ```
+    This query finds all cities where the entire park boundary falls within the city's boundary.
 
 * Support for spatial data types
-
-    * PostGIS introduces new data types, such as `geometry` and `geography`, enabling the storage and manipulation of spatial data directly in the database
+  * PostGIS introduces new data types, such as `geometry` and `geography`, enabling the storage and manipulation of spatial data directly in the database.
+  * These data types allow for representing points, lines, polygons, and more, facilitating direct integration of geospatial data.
 
 * Built-in geographic calculations
-
-    * Handles complex geographic computations with precision such as great-circle distances (shortest distance on Earth's surface)
+  * Handles complex geographic computations with precision, such as great-circle distances (shortest distance on Earth's surface).
+  * Example: Calculating the total area of a city's parks using `ST_Area` to sum up the polygons' areas.
 
 #### Relation to concepts from 4111
 
 PostGIS relates directly to several core database concepts covered during the lectures:
 
 * Schema design and data types
-
-    * PostGIS extends the relational model with spatial data types such as `geometry` and `geography`, while supporting schemas that store spatial and non-spatial data together
+  * PostGIS extends the relational model with spatial data types such as `geometry` and `geography`, while supporting schemas that store spatial and non-spatial data together.
 
 * Indexing and query optimization
+  * PostGIS employs GiST (Generalized Search Tree) spatial indexing, as opposed to B-tree indexing, covered during the lecture, which is less useful for spatial data.
+  * Spatial indexing significantly improves performance for queries involving geospatial relationships.
 
-    * PostGIS employs GiST (Generalized Search Tree) spatial indexing, as opposed to B-tree indexing, covered during the lecture, which is less useful for spatial data
-
-* Joins 
-
-    * PostGIS enables joins between different tables with join key being the spatial relationship itself
-
+* Joins
+  * PostGIS enables joins between different tables with the join key being the spatial relationship itself.
+  * Example: Finding all parks within a 5-kilometer radius of a city center:
+    ```sql
+    SELECT parks.name
+    FROM parks
+    JOIN cities
+    ON ST_DWithin(parks.location, cities.center, 5000);
+    ```
+    This query finds parks near each city using spatial joins based on distance.
 
 PostGIS builds upon PostgreSQL by focusing specifically on geospatial data. People who work in the GIS (Geographic Information System) sphere often work with large amounts of spatial data, and require a streamlined way to work with and analyze this data. This is especially difficult to do by default using Postgres, since much of GIS data is in geometric form (i.e. points, lines, polygons) in both 2D and 3D.
 

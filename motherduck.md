@@ -1,7 +1,6 @@
 
-nn2622 Natal Negusu 
-Did the tutorial 
-vo2195 Victor Odom## ## # 
+nn2622 Natal Negusu did the tutorial 
+vo2195 Victor Odom
 Wrote the problem, alternatives, and relationship with 4111
 
 MotherDuck
@@ -32,12 +31,6 @@ Centralized data management, where instead of one end user querying and managing
 MotherDuck utilizes the cloud data warehouse to alleviate workload on smaller machines as well as a caching layer to process data faster. 
 
 It also utilizes DuckDB Wasm in order to have the client-side JavaScript run faster locally, moreso if the data is moved locally, requiring minimum interactions with the cloud server. 
-
-## Tutorial
-Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.
-
-## Example
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
 
 ## Tutorial
 ### Getting Started

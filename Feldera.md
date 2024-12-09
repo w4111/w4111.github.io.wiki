@@ -7,7 +7,58 @@
 
 Feldera is a specialized streaming query engine which has been developed for handling fast, complex, and dynamic datasets. It allows users to create SQL programs that specify data sources (input tables) and results after computation (views). Its unique feature is the Incremental View Maintenance, which updates the computed outcomes solely based on the modifications in the input (instead of re-computing the entire data again), making it efficient as compared to traditional database systems or streaming engines. This way, Feldera is able to handle millions of records each second and provide query results in milliseconds even after input modifications.
 
-### The Problem and Solution
+* How does the technology solve the problem?
+* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
+
+### How Feldera relates to concepts we learnt in COMS 4111  
+
+In class, we learnt concepts which apply to traditional database systems. Here I've listed how similar and different Feldera's features are to what we've learnt this semester:
+
+1. Like we learnt about relational models in class, Feldera also follows that to maintain structured data, but it also works with streaming data by allowing integration of streams and batch data, which may be tougher to do with traditional SQL. In Feldera the schema can adapt to different streaming contexts without manual intervention, so it also supports semi-structured data.
+2. In standard SQL we have operations like joins, aggregations, nested queries, window functions, etc. Feldera has these as well, but it further supports these features for real-time stream queries like windowing and time-based operations. It has continuous query execution, so results update as new data comes in.
+
+For example, we can do the following in Feldera in real-time:
+
+Standard SQL
+
+```
+SELECT CustomerID, COUNT(*) AS TotalOrders
+FROM Orders
+GROUP BY CustomerID;
+```
+
+Feldera
+
+```
+SELECT CustomerID, COUNT(*) AS TotalOrders
+FROM Orders
+GROUP BY CustomerID
+TUMBLE(INTERVAL '10 minutes');
+```
+3. Standard SQL has predefined query plans and indexes, as we learnt in class. The static optimization is based on query analysis before execution, and it relies heavily on disk I/O and indexing for performance. Feldera uses incremental view maintenance to update only the affected portions of a query, minimizing overhead. So it can dynamically adapt query plans during execution, which is particularly beneficial for streaming data with fluctuating patterns. It often operates in-memory for low-latency execution.
+4. We learnt about primary keys, foreign keys, unique, not null, and check constraints in standard SQL, which enforce constraints at the point of data insertion or update. Feldera also supports these constraints for static datasets, but it has real-time validation during when the data streams. So it implements constraints dynamically for continuous data streams, such as window-based constraints, like ensuring values within a time window meet specific conditions. 
+
+For example, in standard SQL we apply constraints statically:
+
+```
+ALTER TABLE Orders
+ADD CONSTRAINT chk_order_date CHECK (OrderDate >= '2020-01-01');
+```
+
+In Feldera we can have window-based constraints for streaming:
+
+```
+CREATE VIEW RecentOrders AS
+SELECT * 
+FROM Orders
+WHERE OrderTimestamp > CURRENT_TIMESTAMP - INTERVAL '1 day';
+```
+
+5. For recovery, we learnt that traditional systems follow the ACID properties and guarantee strong durability, meaning it "promises" that no data is lost after a crash. Feldera does the same, but it implements stream checkpoints and distributed logs to recover state from failures. It can resume stream processing without requiring a full restart, and it offers configurable recovery options (it differs from case to case, but is mostly based on requirements of throughput and latency).
+
+So we can say that traditional models (and standard SQL) work efficiently with well-defined (mostly static) datasets, and it may be difficult to use them for real-time analytics and stream processing without external integrations. Feldera, on the other hand, is ideal for real-time data pipelines, stream analytics, and scenarios which require quick insights from data streaming dynamically. It is good for combining transactional and streaming workloads.
+
+### Example and Tutorial
 
 In this section, I've described a problem scenario and outlined the challenges the corresponding system might face without incorporating Feldera, and how it will become efficient upon utilizing it. This way, we can understand what Feldera is by putting its usability into context.
 
@@ -16,23 +67,59 @@ In this section, I've described a problem scenario and outlined the challenges t
 Let's imagine that there is an emergency response agency which has to coordinate aid during natural disasters like hurricanes or wildfires. Their system must do the following:
 
 1. Track incoming reports, such as affected locations and resource needs, from diverse sources such as social media and field reports
-2. Analyze and update response plans in real-time as new information is reported.
+2. Analyze and update response plans in real-time as new information is reported
 3. Notify teams of urgent changes, for instance if there's a spike in medical supply requests or blocked evacuation routes
 4. Dynamically scale to handle surges in data during peak crises
 
 If the agency incorporates a traditional DBMS, they may face challenges like:
 
-- Low latency as processing millions of data records in real-time is challenging
-- High complexity as a lot of customization may be required to integrate data received from various sources (diverse formats)
-- Complex resource allocation as determining their priorities could be computationally intensive
+1. Low latency as processing millions of data records in real-time is challenging
+2. High complexity as a lot of customization may be required to integrate data received from various sources (diverse formats)
+3. Complex resource allocation as determining their priorities could be computationally intensive
 
-* How does the technology solve the problem?
-* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
-* How it relates to concpts from 4111.  
-* **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
+So, Feldera may be more efficient here as:
 
-Remember, the more detailed and thorough you contrast the technology with the topics in class the better.
-We've discussed the relational model, constraints, SQL features, transactions, query execution and optimization, and recovery.   Pick a subset of topics to really dive deep and compare and contrast the similarities and differences between our discussion in class and the technology.
+1. It can connect to real-time data sources like APIs and Kafka streams, and process millions of updates per second using its streaming SQL engine. Its Incremental View Maintenance will ensure only updated portions of the data are processed, which reduces computational overhead
+2. It can reflect changes immediately as data flows in by dynamically using SQL views
+3. Its computational efficiency would minimizes costs as compared to systems which recompute the data entirely
+
+* **Tutorial**
+
+Data may come from various sources in this scenario, so we can first create a table to collate it:
+
+```
+CREATE TABLE emergency_reports (
+    report_id INT,
+    location VARCHAR,
+    resource_type VARCHAR,
+    resource_need INT,
+    timestamp TIMESTAMP
+);
+```
+Views in Feldera can handle and process real-time incoming data much more efficiently as compared to traditional DB systems because it only processes and updates the parts of the view which are affected by data changes, and this reduces the computational cost and latency. So here we can use views in the following ways:
+
+We can compute resource demand per region:
+```
+CREATE VIEW resource_demand AS
+SELECT location, resource_type, SUM(resource_need) AS total_need
+FROM emergency_reports
+GROUP BY location, resource_type;
+```
+We can detect critical resource shortages:
+```
+CREATE VIEW critical_shortages AS
+SELECT location, resource_type
+FROM resource_demand
+WHERE total_need > 1000;
+```
+We can monitor report trends:
+```
+CREATE VIEW report_trends AS
+SELECT location, COUNT(*) AS reports_per_minute
+FROM emergency_reports
+WHERE timestamp > NOW() - INTERVAL '1 MINUTE'
+GROUP BY location;
+```
 
 ### Tutorial
 

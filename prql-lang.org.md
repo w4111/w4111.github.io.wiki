@@ -70,7 +70,7 @@ select {
 }
 ```
 
-Further examples can be found here [PRQL Playground](https://prql-lang.org/playground/). 
+Further examples can be found here in the [PRQL Playground](https://prql-lang.org/playground/). 
 
 ### Sources
 * https://prql-lang.org/

@@ -37,7 +37,7 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
  * It excels in parallel execution environments, leveraging CPU-tuned execution and advanced optimizers to deliver consistently high performance, especially on powerful multi-core CPUs. •	
 * Its design is well-suited to large-scale data processing, making it ideal for big data analytics and data warehouse environments.
 
-### Tutorial
+## Tutorial
 
 **Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
 

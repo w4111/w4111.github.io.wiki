@@ -94,6 +94,8 @@ default password: monetdb
 
 ![example1_result](https://github.com/user-attachments/assets/af422a92-9b0d-4c25-be28-9f3450cac688)
 
+Group by aggregation with large data
+
 MONET DB is 14 times faster than Sqlite.
 
 ### Example2:duckDB vs monetDB (Column-based vs Column-based)

@@ -51,15 +51,15 @@ PostGIS relates directly to several core database concepts covered during the le
 
 * Schema design and data types
 
-    * PostGIS extends the relational model with spatial data types such as `geometry` and `geography`, while supporting schemas that store spatial and non-spatial data together.
+    * PostGIS extends the relational model with spatial data types such as `geometry` and `geography`, while supporting schemas that store spatial and non-spatial data together
 
 * Indexing and query optimization
 
-    * PostGIS employs GiST (Generalized Search Tree) spatial indexing, as opposed to B-tree indexing, covered during the lecture, which is less useful for spatial data.
+    * PostGIS employs GiST (Generalized Search Tree) spatial indexing, as opposed to B-tree indexing, covered during the lecture, which is less useful for spatial data
 
 * Joins 
 
-    * PostGIS enables joins between different tables with join key being the spatial relationship
+    * PostGIS enables joins between different tables with join key being the spatial relationship itself
 
 
 PostGIS builds upon PostgreSQL by focusing specifically on geospatial data. People who work in the GIS (Geographic Information System) sphere often work with large amounts of spatial data, and require a streamlined way to work with and analyze this data. This is especially difficult to do by default using Postgres, since much of GIS data is in geometric form (i.e. points, lines, polygons) in both 2D and 3D.

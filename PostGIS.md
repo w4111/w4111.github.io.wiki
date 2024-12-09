@@ -17,7 +17,7 @@ Relational databases such as PostgreSQL, while powerful, face limitations when d
    - Without a specialized framework, developers are forced to store spatial data in separate files or as unstructured text fields, leading to inefficiency and difficulty in querying.
 
 3. Geographic calculations
-   - Geographic computations, such as calculating distances between two points considering the Earth’s curvature or finding the area of a polygon, are mathematically complex.
+   - Calculating distances between two points considering the Earth’s curvature or finding the area of a polygon, are mathematically complex.
    - Traditional databases lack built-in functionality to perform these calculations efficiently and accurately.
 
 

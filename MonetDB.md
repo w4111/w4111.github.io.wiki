@@ -33,9 +33,17 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 
 ### Pros of MonetDB:
 
- * Because it’s column-oriented, MonetDB retrieves only the necessary columns, significantly improving efficiency for analytical queries. •	 
+ * Because it’s column-oriented, MonetDB retrieves only the necessary columns, significantly improving efficiency for analytical queries. 	 
  * It excels in parallel execution environments, leveraging CPU-tuned execution and advanced optimizers to deliver consistently high performance, especially on powerful multi-core CPUs. •	
 * Its design is well-suited to large-scale data processing, making it ideal for big data analytics and data warehouse environments.
+
+### Cons of MonetDB
+
+ * Insert operations may be slower compared to row-based systems, as updating columnar storage can be more complex. 
+ * For smaller or medium-sized datasets, alternatives like DuckDB may occasionally outperform MonetDB. This is reminiscent of the idea that 
+  certain optimizers (e.g., Selinger-optimizer [from Lecture]) may not always choose the absolute best plan for smaller workloads. 
+ Thus, for less complex or smaller datasets, DuckDB might sometimes be the better choice. 
+[the example of this will be given in tutorial]
 
 ## Tutorial
 

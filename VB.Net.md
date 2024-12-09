@@ -40,6 +40,7 @@ Unique Features of VB.NET
 
 3. End-to-End Integration: Visual Studio combines coding, UI design, and debugging into a unified experience.
    - Python programming often requires moving between IDEs (such as PyCharm) and database administration tools (such as pgAdmin), complicating the process.
+
 ![image](https://github.com/user-attachments/assets/7e69cf48-83a7-49b9-b602-ed5b5beac220)
 
 ---

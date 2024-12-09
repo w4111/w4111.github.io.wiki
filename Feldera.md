@@ -63,9 +63,10 @@ So we can say that traditional models (and standard SQL) work efficiently with w
 
 ### The alternatives, and the pros and cons of Feldera compared with alternatives
 
-| **Feature**                  | **Traditional SQL (PostgreSQL/MySQL)** | **Kafka** | **Google Spanner** | **Feldera**                 |
+We can compare Feldera with its alternatives in different domains, like traditional relational databases like PostgreSQL, streaming systems like Apache Kafka, and distributed SQL databases like Google Spanner. I have drawn a comparison amongst these (through sources online- mentioned in the references section at the end).
+
+| **Feature**                  | **PostgreSQL** | **Kafka** | **Google Spanner** | **Feldera**                 |
 |------------------------------|---------------------------------------------|-----------------|-------------------------------|-----------------------------|
-| **Data Model**               | Relational, fixed schema                   | Event-driven (Streams) | Relational, distributed | Hybrid: Relational + Streams |
 | **Schema**       | Rigid, predefined schema                   | Schema-less     | Fixed schema, distributed     | Flexible schema with dynamic views |
 | **Real-Time Data Processing**| Limited to batch updates        | Excellent (Event-driven) | Good (Strong consistency)     | Excellent (Stream-based + SQL) |
 | **Transactions**             | ACID-compliant                             | Eventual Consistency | Global ACID transactions      | ACID-compliant + Real-time streaming |
@@ -143,3 +144,10 @@ Write a short tutorial on how to use the technology to solve the example.  It ma
 ### References
 
 1. [Feldera Documentation](https://docs.feldera.com/)
+2. [Feldera's GitHub](https://github.com/feldera/feldera)
+
+Used for drawing comparison:
+
+1. [PostgreSQL](https://www.postgresql.org/docs/current/)
+2. [Kafka](https://kafka.apache.org/intro)
+3. [Google Spanner](https://cloud.google.com/spanner/docs)

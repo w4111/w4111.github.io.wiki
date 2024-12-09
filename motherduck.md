@@ -1,9 +1,10 @@
 
-nn2622 Natal Negusu did the tutorial 
+nn2622 Natal Negusu 
+ - did the tutorial 
 vo2195 Victor Odom
-Wrote the problem, alternatives, and relationship with 4111
+ - Wrote the problem, alternatives, and relationship with 4111
 
-MotherDuck
+# MotherDuck
 ## The Problem and Solution
 The problem: Having multiple databases/information in different locations. 
 The solution: When data is stored on different machines or remote locations, MotherDuck operates in the cloud in order to provide the end user with a source that can handle queries requesting data that are in the different locations. 

@@ -1,8 +1,9 @@
 * Bane Trajkovic (bt2639)
   * Wrote the problem, the solution, and the relationship with 4111
 * Andrew Yang (asy2130)
+  * Summary, alternatives
 * Christopher Henry (cch2201)
-* * Tutorial
+  * Tutorial
 
 ## PostGIS
 

@@ -32,7 +32,6 @@
 ### How does the technology solve the problem? - Zian / Annie
 
 Ibis provides a unified Python dataframe API that abstracts the backend-specific query languages and APIs. Here's how it addresses some of the issues:
-Here’s the content formatted into a table:
 
 | **Feature**                  | **Description**                                                                                                                                                                                                                                                                                  |
 |-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

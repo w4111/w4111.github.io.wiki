@@ -46,11 +46,11 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 
 ### Example1&2: sqlite vs monetDB  (Row-based vs column-based)
 
-[source codes are :compare_sqlite.py and compare_sqlite2.py]
+[source codes are :compare_sqlite.py]
 
 ### Example1:
 
-**DATA for Example 1 and 2**
+**DATA for Example 1**
 
 ![example1_data](https://github.com/user-attachments/assets/42177e26-c0ac-4c4e-8cd1-5b2227a273c0)
 
@@ -63,27 +63,27 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 ![example1_result](https://github.com/user-attachments/assets/af422a92-9b0d-4c25-be28-9f3450cac688)
 
 
-### Example3&4:duckDB vs monetDB (Column-based vs Column-based)
+### Example2&3:duckDB vs monetDB (Column-based vs Column-based)
 
 [compare.py and compare2.py]
 
 
-**DATA for Example3 and 4**
+**DATA for Example2 and 3**
 
-![example3 4_data](https://github.com/user-attachments/assets/d8b6522e-2829-477c-848c-be1b1f1d33a1)
+![example2_data](https://github.com/user-attachments/assets/d8b6522e-2829-477c-848c-be1b1f1d33a1)
 
 [num_rows = 100000]
 
+**Example 2 query:** "SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"
+
+**Example 2 Result:**
+
+![example2_result](https://github.com/user-attachments/assets/277e4fe5-ec03-4a9b-9b81-3481cd5fad68)
+
+
 **Example 3 query:** "SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"
 
-**Example 3 Result:**
-
-![example3_result](https://github.com/user-attachments/assets/277e4fe5-ec03-4a9b-9b81-3481cd5fad68)
-
-
-**Example 4 query:** "SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"
-
-![example4_result](https://github.com/user-attachments/assets/baeec6a2-e611-44d0-8348-ff07bc1d3752)
+![example3_result](https://github.com/user-attachments/assets/baeec6a2-e611-44d0-8348-ff07bc1d3752)
 
 
 #### Github Link for tutorial 

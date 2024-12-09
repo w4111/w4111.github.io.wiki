@@ -115,29 +115,6 @@ In addition, PostGIS allows users to derive specific features of geometric data,
       * Oracle's solution may make sense for people with larger budgets (i.e. enterprise customers) and for people that are already within the Oracle ecosystem.
       * PostGIS has the advantage of being an established open source project, which means that there is a greater chance that it will be maintained in the future, while also reducing upfront costs.
 
-## TODO:
-* Explain the problem that it solves.
-**Expands postgres to allow for the handling of spatial data via new spatial datatypes, spatial indexing, and spatial functions. Therefore, the relational model underlying SQL can be applied to spatial data.
-* How does the technology solve the problem?
-** (TODO)
-* What are the alternatives, and what are the pros and cons of the technology compared with alternatives?  (what makes it unique?)
-**The real power of POSTGIS is due to it's ability to handle "big data". Cursory internet research and comparison to the popular GIS software (like QGIS and arcGIS) shows that they tend to struggle as the databases get large. However, Postgis can rely on the speed and optimization from postgres, and so scales well. 
-* How it relates to concepts from 4111.
-**I (chris) plan to tackle at least part of this, but I'm okay if anyone wants to slice it up some. I added some topics to explore to make divvying up the work easier. 
-**TOPICS TO COVER:
-***lec 11: beyond classic relational DBMS's 
-***spatial indexing: compare and contrast to the indexing styles we studied in class like B+ tree
-***spatial datatypes: compare and contrast
-* **NOTE: illustrating the relationship with concepts from this class IS BY FAR THE MOST IMPORTANT ASPECT of this extra credit assignment**
-
-### Tutorial
-** Chris plans to do this. My project 1 was related to libraries in the Manhattan area, so I can run a GIS query on those addresses to get some interesting results etc etc
-**Note: Installation is less relevant than a tutorial highlighting the main concepts as they relate to 4111.**
-
-#### Example
-
-Construct and describe a compelling example for the technology that is motivated by one member's project 1 application. The example and tutorial must be original.
-
 #### Tutorial
 Colab Notebook tutorial (⌐■_■): https://colab.research.google.com/drive/1DyH-hNTOldGNIneofR8i6hzylH9xbHdv?usp=sharing 
 

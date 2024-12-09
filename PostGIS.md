@@ -78,27 +78,31 @@ PostGIS relates directly to several core database concepts covered during the le
     ```
     This query finds parks near each city using spatial joins based on distance.
 
+#### Overview
+
 PostGIS builds upon PostgreSQL by focusing specifically on geospatial data. People who work in the GIS (Geographic Information System) sphere often work with large amounts of spatial data, and require a streamlined way to work with and analyze this data. This is especially difficult to do by default using Postgres, since much of GIS data is in geometric form (i.e. points, lines, polygons) in both 2D and 3D.
 
 PostGIS not only allows for the storage of different types of spatial data, but also allows users to query that data.
 
 In addition, PostGIS allows users to derive specific features of geometric data, such as calculating distances, areas, intersections, and more.
 
-
-
-
 #### Alternatives
-1. **Postgres**
-- One of the alternatives to PostGIS is using Postgres itself, which can be sufficient in some use cases, especially when the data is basic, and the need to perform complex mathematical operations isn't present. 
-    - Specifically, Postgres only supports basic data types like floats, which means that it is sufficient for basic information like points and lines in 2D space. However, more complex geometric operations like calculating the area of a polygon, or computing a buffer is significantly more difficult to do without PostGIS, which takes advantage of additional spatial types.
-2. **NoSQL solutions**
-- PostGIS is the de facto SQL solution for working with GIS data, but geohashes (which allows the encoding of a location to a hash) make it possible to perform geospatial queries. 
-- MongoDB's 2d and 2dsphere types use geohashes, allowing for geospatial queries like "find all restaurants in a specific radius" or "calculate the distance between two points."
-    - This approach falls apart when trying to perform geometric operations like calculating areas or doing complex transformations.
-    - NoSQL options like MongoDB are more easily scalable
-- Elasticsearch, which although it isn't a database solution in itself, it provides powerful geospatial query tools that can be used for GIS data.
-    - Elasticsearch supports specialized field types like geo_point and geo_shape for storing and indexing geographic data. Similar to MongoDB's 2d/2dsphere, it supports queries like “find all documents within this bounding box,” “return documents within this polygon,” or “calculate the nearest point.”
-    - The limitations are similar to MongoDB in the sense that complex geospatial operations are not supported.
+
+1. Postgres
+
+  * One of the alternatives to PostGIS is using Postgres itself, which can be sufficient in some use cases, especially when the data is basic, and the need to perform complex mathematical operations isn't present. 
+
+  * Specifically, Postgres only supports basic data types like floats, which means that it is sufficient for basic information like points and lines in 2D space. However, more complex geometric operations like calculating the area of a polygon, or computing a buffer is significantly more difficult to do without PostGIS, which takes advantage of additional spatial types.
+
+2. NoSQL solutions
+
+  * PostGIS is the de facto SQL solution for working with GIS data, but geohashes (which allows the encoding of a location to a hash) make it possible to perform geospatial queries. 
+  * MongoDB's 2d and 2dsphere types use geohashes, allowing for geospatial queries like "find all restaurants in a specific radius" or "calculate the distance between two points."
+    * This approach falls apart when trying to perform geometric operations like calculating areas or doing complex transformations.
+    * NoSQL options like MongoDB are more easily scalable
+  * Elasticsearch, which although it isn't a database solution in itself, it provides powerful geospatial query tools that can be used for GIS data.
+    * Elasticsearch supports specialized field types like geo_point and geo_shape for storing and indexing geographic data. Similar to MongoDB's 2d/2dsphere, it supports queries like “find all documents within this bounding box,” “return documents within this polygon,” or “calculate the nearest point.”
+    * The limitations are similar to MongoDB in the sense that complex geospatial operations are not supported.
 
 ## TODO:
 * Explain the problem that it solves.

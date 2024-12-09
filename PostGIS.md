@@ -30,7 +30,7 @@ PostGIS extends PostgreSQL with powerful geospatial capabilities, solving these 
 
 * Spatial queries
   * Provides hundreds of built-in spatial functions to execute queries such as `ST_Distance` (returns the distance between two geometries) and `ST_Within` (returns true if one geometry is contained within another).
-  * Example: Identifying which parks are completely contained within city boundaries:
+  * PostGIS in-action: Identifying which parks are completely contained within city boundaries:
     ```sql
     SELECT cities.name, parks.name
     FROM cities
@@ -45,7 +45,7 @@ PostGIS extends PostgreSQL with powerful geospatial capabilities, solving these 
 
 * Built-in geographic calculations
   * Handles complex geographic computations with precision, such as great-circle distances (shortest distance on Earth's surface).
-  * Example: Calculating the total area of a city's parks using `ST_Area` to sum up the polygons' areas:
+  * PostGIS in-action: Calculating the total area of a city's parks using `ST_Area` to sum up the polygons' areas:
     ```sql
     SELECT cities.name AS city_name, SUM(ST_Area(parks.boundary)) AS total_park_area
     FROM cities

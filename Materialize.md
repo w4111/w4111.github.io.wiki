@@ -59,7 +59,7 @@ Using delta joins allows Materialize to perform joins on streaming data. Unlike 
 
 By avoiding the replication of the entire dataset in an index and instead storing only the mapping between the indexed columns and the primary key, Materialize reduces storage overhead. This approach is akin to the use of narrow indexes, where indexing only the necessary attributes instead of the entire data set results in faster access times and lower memory usage. Late materialization also reduces redundancy, as it focuses on indexing primary and foreign keys rather than entire tables, echoing the best practices for minimizing data duplication in database design.
 
-#Memory and Cost#
+# Memory and Cost #
 
 Materialize’s approach to memory optimization is very different to how traditional relational databases manage memory and indexing. In the relational model, the primary focus is on efficiently organizing and querying data. Secondary storage, like disk storage, is crucial for handling large datasets that cannot be entirely held in memory. Hash indexing, as we discussed in class, uses a hash function to efficiently look up records based on key values, often stored in secondary storage when memory limits are reached. In this way, disk storage in traditional systems allows for scaling, but access times are slower than memory access.
 

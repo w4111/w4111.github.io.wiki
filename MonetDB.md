@@ -26,12 +26,13 @@ For more details, refer to MonetDB’s documentation:
 https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb/key-concepts/
 
 ## 3. Alternatives and Comparative Pros & Cons
-Alternatives:
+ ### Alternatives:
 
  * Traditional row-based databases (MySQL, SQLite) are simpler but inefficient for analytical queries due to excessive I/O. 
  * DuckDB, also column-based, is excellent for small to medium datasets and easy in-memory analytics, but it may not always scale as well to massive parallel workloads.
 
-Pros of MonetDB:
+### Pros of MonetDB:
+
  * Because it’s column-oriented, MonetDB retrieves only the necessary columns, significantly improving efficiency for analytical queries. •	 
  * It excels in parallel execution environments, leveraging CPU-tuned execution and advanced optimizers to deliver consistently high performance, especially on powerful multi-core CPUs. •	
 * Its design is well-suited to large-scale data processing, making it ideal for big data analytics and data warehouse environments.

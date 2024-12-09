@@ -80,11 +80,11 @@ PostGIS relates directly to several core database concepts covered during the le
     This query finds parks near each city using spatial join based on distance.
 * Spatial Indexing 
   * Like the classic DBMS, postGIS allows for the creation of indices for query optimization.
-    '''sql
+    ```sql
     CREATE INDEX nyc_census_blocks_geom_idx
     ON nyc_census_blocks
     USING GIST (geom);
-    '''
+    ```
   * Here, GIST is the spatial index framework (one of three), and geom is the underlying spatial datatype (line, point, polygon, etc).
   * ![R-tree Index](https://postgis.net/workshops/postgis-intro/_images/index-01.png)
   * However, unlike the indices studied in class, the spatial indexing is unable to construct an index based on the geometric object itself. 

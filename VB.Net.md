@@ -110,5 +110,5 @@ The preceding sample highlights VB.NET's unique features in:
 
 We chose VB.NET because of its integrated ecosystem, which allows us to easily construct a feature-rich database application. This makes it an ideal option for desktop applications that need direct database contact.
 
-Tutorial Resources: https://www.youtube.com/@VBToolbox
-Download for free: https://microsoft-visual-basic.en.softonic.com/download
+* Tutorial Resources: https://www.youtube.com/@VBToolbox
+* Download for free: https://microsoft-visual-basic.en.softonic.com/download

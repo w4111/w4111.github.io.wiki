@@ -29,7 +29,7 @@ Python is a popular tool for constructing database-driven applications, particul
 
 Comparative Analysis
 
-
+![image](https://github.com/user-attachments/assets/588cf73c-049f-41da-8bb8-19cdaad8ed7c)
 
 Unique Features of VB.NET
 

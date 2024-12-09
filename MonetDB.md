@@ -50,7 +50,7 @@ https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb
 
 ### Example1:
 
-**data:  **
+**DATA**
 ![example1_data](https://github.com/user-attachments/assets/42177e26-c0ac-4c4e-8cd1-5b2227a273c0)
 
 **query:**"SELECT State, AVG(Severity) AS Avg_Severity FROM crime GROUP BY State"

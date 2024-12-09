@@ -78,7 +78,32 @@ PostGIS relates directly to several core database concepts covered during the le
     ON ST_DWithin(parks.location, cities.center, 10000);
     ```
     This query finds parks near each city using spatial join based on distance.
-
+* Spatial Indexing 
+  * Like the classic DBMS, postGIS allows for the creation of indices for query optimization.
+    '''sql
+    CREATE INDEX nyc_census_blocks_geom_idx
+    ON nyc_census_blocks
+    USING GIST (geom);
+    '''
+  * Here, GIST is the spatial index framework (one of three), and geom is the underlying spatial datatype (line, point, polygon, etc).
+  * ![R-tree Index](https://postgis.net/workshops/postgis-intro/_images/index-01.png)
+  * However, unlike the indices studied in class, the spatial indexing is unable to construct an index based on the geometric object itself. 
+    Instead, they index the boundary boxes surrounding the object. 
+    ![Boundary Box Example](https://postgis.net/workshops/postgis-intro/_images/bbox.png)
+  * In this example, we ask about which of the lines are intersecting the star. If we construct a spatial index then run the query, the query 
+    optimizer will use a 2-step plan: 
+        1. If a line's boundary box intersects the star's boundary box, feed it to the next query. If not, return false. 
+        2. Check if the line in question actually intersects the star. 
+  * The GIST framework leverages an R-tree hierarchy (which is coincidentally extremely similar to the B-tree studied in class) which constructs a height-balanced tiered hierarchy of boundary boxes  using a dynamic algorithm, with leaf nodes containing pointers to the spatial data 
+objects. 
+  * **INSERTION:** when a leaf node is inserted, begin at root. Traverse the tree, choosing whichever branch's boundary box needs to be expanded 
+    the _least_ to accommodate the new leaf. Repeat until a sibling leaf node is found 
+  * **SEARCH:** create a boundary box around the spatial object being queried, S. Begin at root node, label T. For all T's children, if that boundary box intersects S, label the child T and repeat. If not, then you know for sure that **none** of it's children can intersect S, so that branch of the tree can be ignored safely. 
+  * For further reading, this is the original R-Tree search index paper published in 1984: https://postgis.net/docs/support/rtree.pdf
+  * For the sake of completeness, there are two other possible search indices when querying spatial objects: SP-GIST and BRIN. 
+  * SP-GIST (space-partitioning) creates non-overlapping, distinct boundary boxes. It is generally faster to both build and query for non-overlapping data sets. It also tends to struggle when the number of spatial objects starts to hit the millions, which is when most switch to GIST.
+  * BRIN is a little weird. It's designed for sorted tables and builds "boxes" around the spatial objects based on their adjacency within the table itself (?). It is extremely fast to build the index within this narrow context, though, and handily beats the other two when it comes to using memory space.
+  * For Further Reading: https://postgis.net/docs/using_postgis_dbmanagement.html#brin_indexes
 #### Summary
 
 PostGIS builds upon PostgreSQL by focusing specifically on geospatial data. People who work in the GIS (Geographic Information System) sphere often work with large amounts of spatial data, and require a streamlined way to work with and analyze this data. This is especially difficult to do by default using Postgres, since much of GIS data is in geometric form (i.e. points, lines, polygons) in both 2D and 3D.

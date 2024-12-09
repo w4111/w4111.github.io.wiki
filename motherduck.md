@@ -55,8 +55,7 @@ USE tutorial_db;
 CREATE OR REPLACE TABLE iowa AS SELECT * FROM read_csv_auto(['iowa.csv']);
 ```
 
-![[Pasted image 20241208181140.png]]
-
+![Pasted image 20241208181140](https://github.com/user-attachments/assets/8d61dc79-a895-45c6-9f77-4de024160c50)
 
 ### Python
 

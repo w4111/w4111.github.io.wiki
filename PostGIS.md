@@ -23,9 +23,9 @@ Relational databases such as PostgreSQL, while powerful, face limitations when d
 
 * Geographic calculations
 
-   - Calculating distances between two points considering the Earth’s curvature or finding the area of a polygon, are mathematically complex.
+- Calculating distances between two points considering the Earth’s curvature or finding the area of a polygon, are mathematically complex.
 
-   - Traditional databases lack built-in functionality to perform these calculations efficiently and accurately
+- Traditional databases lack built-in functionality to perform these calculations efficiently and accurately
 
 #### How does PostGIS solve the problem?
 
@@ -46,11 +46,11 @@ PostGIS ties directly to several foundational database concepts covered during t
 
 * Schema design and data types
 
-PostGIS extends the relational model with spatial data types (`geometry`, `geography`) and supports schemas that store spatial and non-spatial data together.
+- PostGIS extends the relational model with spatial data types (`geometry`, `geography`) and supports schemas that store spatial and non-spatial data together.
 
 * Indexing and query optimization
 
-PostGIS employs GiST (Generalized Search Tree) spatial indexing, as opposed to B-tree indexing, covered during the lecture, which is less useful for spatial data.
+- PostGIS employs GiST (Generalized Search Tree) spatial indexing, as opposed to B-tree indexing, covered during the lecture, which is less useful for spatial data.
 
 * Joins 
 PostGIS enables joins between different tables with join key being the spatial relationship

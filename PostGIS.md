@@ -97,9 +97,12 @@ In addition, PostGIS allows users to derive specific features of geometric data,
 2. NoSQL solutions
 
     * PostGIS is the de facto SQL solution for working with GIS data, but geohashes (which allows the encoding of a location to a hash) make it possible to perform geospatial queries. 
+
     * MongoDB's 2d and 2dsphere types use geohashes, allowing for geospatial queries like "find all restaurants in a specific radius" or "calculate the distance between two points."
+
        * This approach falls apart when trying to perform geometric operations like calculating areas or doing complex transformations.
        * NoSQL options like MongoDB are more easily scalable
+
     * Elasticsearch, which although it isn't a database solution in itself, it provides powerful geospatial query tools that can be used for GIS data.
        * Elasticsearch supports specialized field types like geo_point and geo_shape for storing and indexing geographic data. Similar to MongoDB's 2d/2dsphere, it supports queries like “find all documents within this bounding box,” “return documents within this polygon,” or “calculate the nearest point.”
        * The limitations are similar to MongoDB in the sense that complex geospatial operations are not supported.

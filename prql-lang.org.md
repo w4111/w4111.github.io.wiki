@@ -36,7 +36,7 @@ PRQL's pipeline structure naturally mirrors internal query execution plans in da
 
 For the example, take a SQL database for a scheduler/class tracking application. The following SQL query is rewritten using PRQL.
 
-```
+```sql
 SELECT Students.sid AS student_id, Students.name AS student_name, Classes.name AS class_name
 FROM Replies JOIN Posts ON Replies.pid = Posts.pid
 JOIN Students ON Replies.sid = Students.sid
@@ -46,4 +46,6 @@ WHERE Replies.date_created <= Posts.date_created + INTERVAL '1 week' AND Replies
 
 #### Tutorial
 
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+PRQL is a language that often needs to be compiled into SQL to be used to work with databases. There are several ways to do this, such as the built in bindings PRQL offers for several languages (eg Python: pip install prql-py), or the PRQL CLI where users install the CLI, write a file with the .prql suffix, and then compile the file to SQL. 
+
+For the example, 

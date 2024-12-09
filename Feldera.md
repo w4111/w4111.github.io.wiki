@@ -76,6 +76,8 @@ We can compare Feldera with its alternatives in different domains, like traditio
 | **Transactions**             | ACID-compliant                             | Eventual Consistency | Global ACID transactions      | ACID-compliant with real-time streaming |
 | **Best For**                 | Structured, static data                    | Event-driven architectures | Cloud-native, globally distributed systems | Hybrid workloads requiring real-time processing and transactions |
 
+From the comparison we can see that Feldera works best when both transactional consistency and real-time streaming are required unlike its alternatives, which either excel in transactional or streaming domains separately.
+
 **Pros of Feldera over others:**
 
 1. It combines the best features of traditional relational databases and streaming platforms like Kafka, so it eliminates the need for separate systems for transactional and analytical workloads. For example it can handle transactional updates while simultaneously running real-time analytics.
@@ -90,7 +92,7 @@ We can compare Feldera with its alternatives in different domains, like traditio
 
 ### What makes Feldera unique?
 
-1. Its queries event-aware which enables real-time processing and decision-making without requiring external tools like Kafka.
+1. Its queries are event-aware which enables real-time processing and decision-making without requiring external tools like Kafka.
 2. It combines relational and streaming data models, allowing users to work with both static datasets and continuous data streams using a unified SQL interface.
 3. It supports dynamic, real-time materialized views that automatically update as underlying data changes, optimizing for hybrid workloads.
 4. It has stream-specific indexing strategies to improve the performance of streaming queries compared to traditional indexing.
@@ -159,10 +161,29 @@ FROM emergency_reports
 WHERE timestamp > NOW() - INTERVAL '1 MINUTE'
 GROUP BY location;
 ```
+We can create a table for routes then identify blocked routes:
+```
+CREATE TABLE route_status (
+    route_id INT,
+    location VARCHAR,
+    status VARCHAR, -- "open", "blocked", "delayed"
+    timestamp TIMESTAMP
+);
 
-#### Tutorial
+CREATE VIEW blocked_routes AS
+SELECT route_id, location, status
+FROM route_status
+WHERE status = 'blocked';
+```
+We can identify routes with delays over 15 minutes:
+```
+CREATE VIEW delayed_routes AS
+SELECT route_id, location, status
+FROM route_status
+WHERE status = 'delayed' AND timestamp > NOW() - INTERVAL '15 MINUTES';
+```
 
-Write a short tutorial on how to use the technology to solve the example.  It may help to link to a working example (github repo or colab notebook), or a Loom tutorial video.
+This way the agency can deploy the pipeline and connect Feldera to their real-time dashboard and alert system. It may be difficult for alternatives like traditional databases or streaming platforms to perform as efficiently in this scenario as databases fail to handle real-time updates efficiently and streaming platforms require substantial engineering effort and lack SQL’s simplicity. So Feldera's features make it uniquely suited for such an example where real-time data processing is necessary.
 
 ### References
 

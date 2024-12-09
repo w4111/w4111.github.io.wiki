@@ -1,7 +1,7 @@
-* Elif Sakalli es3951
-* Ella Mihailoff em3772
-* Valentina Sartori Rodriguez vgs2114
-* Zian Xu zx2514
+* **es3951**, Elif Sakalli
+* **em3772**, Ella Mihailoff
+* **vgs2114**, Valentina Sartori Rodriguez
+* **zx2514**, Zian Xu (Annie)  
 
 # Ibis - the portable Python dataframe library
 “Ibis defines a Python dataframe API that executes on any query engine – the frontend for any backend data platform, with nearly 20 backends today. This allows Ibis to have excellent performance – as good as the backend it is connected to – with a consistent user experience” https://ibis-project.org/why
@@ -27,55 +27,74 @@
 |                            | **Performance Optimization**                            | SQL optimization requires understanding backend-specific query plans and indexes. Generic queries often perform poorly without tuning, making optimization time-consuming and error-prone.                                    |
 |                            | **Consistent User Experience**                          | SQL debugging and error handling vary significantly across databases, requiring adaptation to different environments, increasing the overhead for developers.                                                                 |
 
+---
 
-
-### How does the technology solve the problem? - Annie
+### How does the technology solve the problem? - Zian / Annie
 
 Ibis provides a unified Python dataframe API that abstracts the backend-specific query languages and APIs. Here's how it addresses some of the issues:
-- **Backend-Agnostic API**: Ibis defines a common API that users can interact with, regardless of the underlying backend. This eliminates the need to learn multiple query languages or backend-specific APIs, streamlining workflows across different systems.
-- **Push-Down Computation**: Instead of transferring data to the local environment for processing (as with pandas), Ibis translates Python dataframe operations into efficient backend-native queries. This ensures computations are performed on the backend, leveraging its full power and minimizing data transfer.
-- **Performance Optimization**: By delegating computation to the backend, Ibis achieves performance that matches the capabilities of the connected backend. For example, connecting Ibis to a distributed engine like Apache Spark enables distributed computation without additional code changes.
-- **Consistent User Experience**: Developers use the same Ibis API across nearly 20 supported backends, making it easier to write and maintain code that can seamlessly switch between backends as needed.
+Here’s the content formatted into a table:
+
+| **Feature**                  | **Description**                                                                                                                                                                                                                                                                                  |
+|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Backend-Agnostic API**      | Ibis defines a common API that users can interact with, regardless of the underlying backend. This eliminates the need to learn multiple query languages or backend-specific APIs, streamlining workflows across different systems.                                                              |
+| **Push-Down Computation**     | Instead of transferring data to the local environment for processing (as with pandas), Ibis translates Python dataframe operations into efficient backend-native queries. This ensures computations are performed on the backend, leveraging its full power and minimizing data transfer.               |
+| **Performance Optimization** | By delegating computation to the backend, Ibis achieves performance that matches the capabilities of the connected backend. For example, connecting Ibis to a distributed engine like Apache Spark enables distributed computation without additional code changes.                                  |
+| **Consistent User Experience**| Developers use the same Ibis API across nearly 20 supported backends, making it easier to write and maintain code that can seamlessly switch between backends as needed.                                                                                                                        |
+
+
 ![newplot (1)](https://github.com/user-attachments/assets/2d6f112d-c516-499d-ba0d-3a8fdcd67758)
 
 
 ### Alternatives and What Makes Ibis Unique - Ella 
 What are the alternatives, and what are the pros and cons of the technology compared with alternatives? What makes it unique)
 
-#### Pandas
-- **Description:** A Python library used for data manipulation and analysis.
+
+#### Alternatives
+- **Pandas**
+- **Dask DataFrame**
+
+---
+
+### Why Ibis? The Pros and Cons of Alternatives Compared to Ibis
+
+#### **Pandas**  
+A Python library used for data manipulation and analysis.
 
 ##### Pros Compared to Ibis:
-- **API:** Comprehensive functionality for in-memory data manipulation, with many community-driven extensions.
-- **Easy to use:** Syntax is simple and beginner-friendly.
-- **Integration:** Easily integrates with other Python libraries.
+- **API**: Comprehensive functionality for in-memory data manipulation, with many community-driven extensions.
+- **Easy to Use**: Syntax is simple and easy for beginners to pick up.
+- **Integration**: Easily integrates with other Python libraries.
 
 ##### Cons Compared to Ibis:
-- **Scalability is limited:**
-  - Pandas loads datasets into the computer's memory. This works well for small to medium-scale data but struggles with very large datasets.
-  - **What makes Ibis unique:** Ibis interacts directly with backends like SQL databases, which handle large datasets efficiently, avoiding the need to load all data into memory at once.
-- **No native multi-backend support:**
-  - Pandas operates on local CSV files, Excel sheets, or in-memory data structures. Switching to a database or cloud-based system requires significant code changes.
-  - **What makes Ibis unique:** Ibis provides a single API that works across various backends (e.g., DuckDB, PostgreSQL, BigQuery). This allows you to write code once and run it on different systems with minimal changes.
-- **Local-only execution**: Pandas data operations are processed on your local machine, meaning it works only on the data stored locally on RAM or disk. This becomes a problem when datasets are stored somewhere else like in a database or a cloud storage system because getting the data to transfer locally can be inefficient or not even possible for very large datasets
-  - **What makes Ibis unique:** Ibis lets you execute data manipulation directly on remote systems. For example, say you’re using BigQuery, Ibis will translate your operations into SQL and executed directly in BigQuery's cloud environment, so that you don’t need to move any data locally
+- **Scalability**: Pandas loads the dataset into the computer's memory. While this works well for small to medium-scale data, it can become difficult for very large datasets.  
+  - **What Makes Ibis Unique**:  
+    Ibis interacts directly with backends like SQL databases, which are designed to handle large datasets efficiently. This avoids the need to load all of the data into memory at once.
+- **No Native Multi-Backend Support**: Pandas operates on local CSV files, Excel sheets, or in-memory data structures. Switching from working with a CSV file to a database or a cloud-based data system requires significant code changes.  
+  - **What Makes Ibis Unique**:  
+    Ibis provides a single API that works across various backends (e.g., DuckDB, PostgreSQL, BigQuery), allowing you to write code once and run it on different systems without significant changes.
+- **Local-Only Execution**: Pandas processes data on your local machine, which can be inefficient or impossible for datasets stored elsewhere (e.g., databases or cloud storage systems).  
+  - **What Makes Ibis Unique**:  
+    Ibis executes data manipulation directly on remote systems. For example, using BigQuery, Ibis translates operations into SQL and executes them in BigQuery’s cloud environment, eliminating the need to transfer data locally.
 
-#### Dask DataFrame
-- **Description:** A parallelized implementation of Pandas, designed for processing large tabular data and datasets larger than memory.
+---
+
+#### **Dask DataFrame**  
+A parallelized implementation of Pandas, meant for processing large tabular data and larger-than-memory datasets.
 
 ##### Pros Compared to Ibis:
-- **Familiar API:** Dask DataFrame uses the same API as Pandas, and because it's all in Python, it’s straightforward and easy for beginners.
-- **Handles large datasets:** Supports out-of-core processing, meaning the system processes data in smaller chunks as needed.
-- **Cluster computing:** Works well with cluster-computing frameworks.
+- **API Familiarity**: Uses the same API as Pandas, and because it's all in Python, it’s straightforward and easy for beginners.
+- **Handles Large Datasets**: Processes data larger than available memory by using out-of-core processing, processing data in smaller chunks as needed.
+- **Cluster Computing**: Works well with cluster-computing frameworks.
 
 ##### Cons Compared to Ibis:
-- **Ecosystem-specific scalability:**
-  - Dask focuses on scalability within its ecosystem. Users must follow Dask-specific ways of doing things, which limits flexibility with other data systems.
-  - **What makes Ibis unique:** Ibis combines backend abstraction with SQL integration, offering portability across systems.
-- **Distributed execution requires setup:**
-  - Setting up distributed execution in Dask requires additional configuration.
-  - **What makes Ibis unique:** Ibis allows for seamless transitions between backends, simplifying workflows.
+- **Ecosystem-Specific**: Dask focuses more on scalability within its own ecosystem, requiring the user to follow Dask-specific workflows. It doesn’t provide a single interface to work with different types of data systems.  
+  - **What Makes Ibis Unique**:  
+    Ibis combines backend abstraction with SQL integration, offering portability across systems.
+- **Additional Setup for Distributed Execution**: Requires additional setup.  
+  - **What Makes Ibis Unique**:  
+    Allows for seamless transition between backends.
 
+---
 
 
 ### What is the connection Between Ibis and COMS 4111? - Elif
@@ -90,20 +109,20 @@ Ibis relates to key database concepts covered in COMS 4111, particularly data mo
 | **Declarative Programming in Relational Algebra** | The relational algebra foundation (Lecture 4) and its mapping to SQL explain how declarative programming simplifies data operations and encourages logical data manipulation.                                            | Ibis functions as a declarative API that abstracts the complexities of relational algebra into Python syntax. Operations like filtering (`filter`), projecting (`select`), and joining (`join`) are directly mapped to underlying relational database operations, demonstrating practical applications of the lecture's concepts.                                                                      |
 | **Physical Design and Storage Optimization** | Lectures on physical database design and storage discuss indexing, memory usage, and efficient access methods to optimize database performance.                                     | Ibis relies on the storage and indexing efficiencies of its backends (e.g., DuckDB for local execution or BigQuery for distributed systems). Its approach of pushing execution to the backend aligns with lecture discussions on minimizing in-memory computations and leveraging backend optimizations.                                                                                                                 |
 
+---
 
 
-
-## Part 2 - Tutorial
+## Part 2 - Tutorial (ALL)
 
 #### Why Is Ibis Easier to Use Than Raw SQL?
 
-- **Pythonic Syntax for SQL-Like Queries**  
+- Pythonic Syntax for SQL-Like Queries  
 - Ibis provides a clean Python interface for querying the schema. For example, finding restaurants without a user's allergens becomes straightforward:  
 - We can avoid nested subqueries and write the logic naturally in Python, reducing errors and improving readability.
 
 ---
 
-We will use queries from our Project 1 Part 2 to illustrate this:  
+#### We will use queries from our Project 1 Part 2 to illustrate this: (Zian / Annie) 
 
 Instead of constructing a raw SQL query like:
 
@@ -131,7 +150,7 @@ safe_restaurants = restaurants.filter(
 
 ---
 
-#### Integration with Python Analysis Tools  
+#### Integration with Python Analysis Tools (Ella)
 
 Convert Results Directly to Pandas for Analysis or Visualization:
 
@@ -145,7 +164,7 @@ Eliminates manual data transformation steps between SQL and Python workflows.
 
 ---
 
-### Effortless Aggregations and Joins
+#### Effortless Aggregations and Joins (Valentina)
 
 Combine tables and compute summaries like average restaurant ratings:
 
@@ -162,7 +181,7 @@ No need to write `JOIN` or `GROUP BY` clauses; chaining simplifies operations.
 
 ---
 
-### Install Ibis
+#### Install Ibis (Elif)
 
 Install the `ibis-framework` package with DuckDB support (recommended for local data operations):
 
@@ -176,7 +195,7 @@ import ibis
 
 ---
 
-### Connect to the Database
+#### Connect to the Database (Elif)
 
 Using DuckDB as the backend and set up the restaurant dataset from Project 1.
 
@@ -186,8 +205,9 @@ con = ibis.connect("duckdb://restaurant_data.ddb")  # Check this part
 ```
 
 ---
+### Queries (All)
 
-### 1. Tutorial Workflow
+#### 1. Tutorial Workflow (Elif)
 
 #### Projections: Selecting Columns  
    Use `select` to specify the columns you need.
@@ -203,7 +223,7 @@ restaurants.select("rest_name", "loc", "cuisineType").head()
 
 ---
 
-#### 2. Filtering: WHERE Clauses
+#### 2. Filtering: WHERE Clauses (Ella)
 
 Use `filter` to narrow down rows based on conditions.
 
@@ -217,7 +237,7 @@ vegetarian_restaurants.head()
 
 ---
 
-#### 3. Aggregation: GROUP BY
+#### 3. Aggregation: GROUP BY (Valentina)
 
 Summarize data with aggregates.
 
@@ -233,7 +253,7 @@ avg_ratings.order_by("avg_rating", ascending=False).head()
 
 ---
 
-#### 4. Sorting: ORDER BY
+#### 4. Sorting: ORDER BY (Zian / Annie)
 
 Rearrange rows based on column values.
 
@@ -245,7 +265,7 @@ sorted_restaurants.head()
 
 ---
 
-#### 5. Top-K Operations
+#### 5. Top-K Operations (Elif)
 
 Use `limit` to get the top results.
 
@@ -257,7 +277,7 @@ top_restaurants.head()
 
 ---
 
-#### 6. Joins
+#### 6. Joins (Ella)
 
 Combine data from multiple tables.
 
@@ -273,7 +293,7 @@ safe_restaurants.head()
 
 ---
 
-#### 7. Subqueries
+#### 7. Subqueries (Valentina) 
 
 Use subqueries to nest expressions.
 
@@ -292,7 +312,7 @@ safe_restaurants.head()
 
 ---
 
-#### 8. Date/Time Data
+#### 8. Date/Time Data (Zian / Annie) 
 
 Work with date fields to filter data.
 

@@ -20,11 +20,21 @@ Traditional row-based storage systems (e.g., MySQL, SQLite) read all columns of 
 
 ## 2. How MonetDB Solves the Problem
 
-content
+As a column-oriented database, MonetDB overcomes the core drawbacks of row-based systems by reading only the needed columns. This approach significantly reduces I/O overhead. Beyond simply being a column-store, MonetDB introduces several advanced features—vertical fragmentation, CPU-tuned execution, tactical optimizers, adaptive indexing—that enable it to remain efficient even when dealing with very large datasets. These optimizations make MonetDB adept at handling large-scale data warehouses and complex analytical workloads. While DuckDB also benefits from a columnar format, MonetDB’s depth of optimizations often leads to better performance in massive, parallelized computing environments. 
+
+For more details, refer to MonetDB’s documentation: 
+https://www.monetdb.org/documentation-Aug2024/user-guide/introduction-to-monetdb/key-concepts/
 
 ## 3. Alternatives and Comparative Pros & Cons
+Alternatives:
 
-content
+ * Traditional row-based databases (MySQL, SQLite) are simpler but inefficient for analytical queries due to excessive I/O. 
+ * DuckDB, also column-based, is excellent for small to medium datasets and easy in-memory analytics, but it may not always scale as well to massive parallel workloads.
+
+Pros of MonetDB:
+ * Because it’s column-oriented, MonetDB retrieves only the necessary columns, significantly improving efficiency for analytical queries. •	 
+ * It excels in parallel execution environments, leveraging CPU-tuned execution and advanced optimizers to deliver consistently high performance, especially on powerful multi-core CPUs. •	
+* Its design is well-suited to large-scale data processing, making it ideal for big data analytics and data warehouse environments.
 
 ### Tutorial
 

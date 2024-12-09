@@ -9,6 +9,11 @@
   * Transaction
   * Recovery
   * Concurrency Control
+* shp2156 Sarah Park
+  * Relating Kafka to W4111
+     * Storage and Files: Data Storage Design; How Kafka Brokers Handle Data; How Clients Access Kafka Design; Memory Access and Caching
+     * Indexing
+     * Security/Privacy
 * zz3306 Lucas Zheng
   * Tutorial 2: Producing Streaming Data Using Kafka API (Follows after Tutorial: A client streaming data using Kafka API)
   * Alternatives (RabbitMQ; Amazon Kinesis; Apache Pulsar; ActiveMQ; Redis Streams)

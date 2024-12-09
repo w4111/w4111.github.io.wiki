@@ -32,9 +32,10 @@ The following are features of MADlib that can be implemented using the library.
 * How does the technology solve the problem?
 
 #### Problem
-Currently, data scientists (and other s
+Datasets grow ever larger (from GB to TB to PB) and become more complex in terms of an increasing number of input and output features. Traditional machine learning workflows are not robust enough to cope with this because the paradigm of loading all data into memory (RAM) to train and evaluate machine learning models does not suffice when there is more data than RAM has capacity to score. Exporting datasets from databases to external tools for preprocessing causes significant latency and causes a complex mesh of tooling dependencies (e.g. doing some preprocessing with one tool or library, and then other data cleaning with another) which is difficult to keep track of.
 
 #### Solution
+Apache MADlib allows you to compute machine learning and data preprocessing steps directly within the database without having to export the data out to more specialized tools. This allows bandwidth to be saved (if processing is done over a remote connection as is common with many ML datasets as they are stored in the Cloud) and promotes efficient processing of large datasets. It is also scalable as it interfaces to common database types like PostgreSQL which can work across multiple nodes (machines) for data reliability. It has a library of built-in machine learning algorithms such as regression and classification but also supports arbitrarily complex neural networks via TensorFlow/Keras for both training and inference using just Python and base SQL.
 
 ### Alternatives (Pros & Cons)
 MADlib stands out from other alternatives—typically offered by cloud data storage providers—by allowing deployment on user-configured, locally scalable distributed systems (on-premises servers). This allows greater flexibility with server and model hosting and querying.

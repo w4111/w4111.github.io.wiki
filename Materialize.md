@@ -86,7 +86,7 @@ pip3 install -U redfin-scraper
 
 Download the CSV file of zip codes from the Redfin Scraper repository. This file contains a list of zip codes that will be used to fetch real estate data.
 
-Step 3: Set Up and Run \`test.py\`
+## Step 3: Set Up and Run \`test.py\`
 
 You will need to modify and run the test.py script to scrape real estate data. The following code demonstrates how to set up the scraper and send data to Kafka through localhost, after setting it up. I have disabled multiprocessing for simplicity. Be sure to install confluent kaka on terminal as well.
 
@@ -113,7 +113,7 @@ producer.produce('real_estate_topic', key='omaha_listing', value=json.dumps(scra
 producer.flush()
 ```
 
-Step 5. Using Materialize
+## Step 5. Using Materialize
 
 Here we create a Kafka source to process the data using SQL queries. The following SQL will allow you to create a source from the Kafka topic. I did this process incorrectly so many times that I ran out of their free trial clusters. Therefore, I have no idea if this is correct, but will continue my tutorial for the sake of explanations.
 
@@ -124,7 +124,7 @@ CREATE SOURCE real_estate_source
   ENVELOPE NONE;
 ```
 
-Step 6. Querying Time!!
+## Step 6. Querying Time!!
 
 Here we can run example queries to determine information about the real estate market in NY, which should be constantly updating.
 ```
